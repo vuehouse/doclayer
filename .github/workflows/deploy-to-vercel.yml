@@ -95,6 +95,7 @@ jobs:
         env:
           # GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
           DL_META_DOMAIN: ${{ vars.DL_META_DOMAIN }}
+          DL_META_ROBOTS: ${{ vars.DL_META_ROBOTS }}
           DL_API_URL: ${{ vars.DL_API_URL }}
           DL_API_TOKEN: ${{ vars.DL_API_TOKEN }}
           DL_SEARCH_ASSISTANT: ${{ vars.DL_SEARCH_ASSISTANT }}
