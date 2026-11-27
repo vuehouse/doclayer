@@ -29,9 +29,6 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
 
-      - name: Install eslint
-        run: pnpm install -g eslint
-
       - name: Get pnpm store directory
         shell: bash
         run: |
@@ -46,11 +43,11 @@ jobs:
             ${{ runner.os }}-pnpm-store-
 
       - name: Install dependencies
-        # env:
-        #   GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
         run: |
           pnpm install --frozen-lockfile
-          pnpm build:package
+
+      - name: Run packages build
+        run: pnpm build:package
 
       - name: Run type check
         run: pnpm lint:typecheck
