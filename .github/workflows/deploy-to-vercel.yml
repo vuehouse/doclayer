@@ -123,6 +123,7 @@ jobs:
         env:
           # PROD_FLAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production' && '--prod' || '' }}
           PROD_FLAG: ${{ github.ref == 'refs/heads/develop' && '--prod' || '' }}
+          VERCEL_SUPPORT_LARGE_FUNCTIONS: 1
         run: |
           cd apps/docs
 
