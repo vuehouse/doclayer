@@ -112,7 +112,7 @@ jobs:
 
           cd apps/docs
           pnpm prepare:app
-          pnpm build:app:vercel
+          pnpm build:vercel
 
       - name: Install Vercel CLI
         run: npm install -g vercel@latest
