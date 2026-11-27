@@ -1,0 +1,44 @@
+@source './';
+
+@import './utilities.css';
+@import './theme.css';
+@import './base.css';
+
+@import '@nuxt/ui';
+
+@theme {
+  --ui-primary: var(--app-secondary);
+  --ui-secondary: var(--app-primary);
+}
+.dark {
+  --ui-primary: var(--app-primary);
+  --ui-secondary: var(--app-secondary);
+}
+html {
+  @apply w-full font-(--app-text-weight-default);
+  /*
+    LightningCSS rewrites `light-dark()` (used in theme.css) to:
+    - `var(--lightningcss-light, ...)`
+    - `var(--lightningcss-dark, ...)`,
+    but the replacement that defines those vars is often omitted from the CSS chunk. 
+    Keep them on `html` so @nuxtjs/color-mode `.dark` toggles match the polyfill.
+  */
+  color-scheme: light;
+  --lightningcss-light: initial;
+  --lightningcss-dark: ;
+}
+html.dark {
+  color-scheme: dark;
+  --lightningcss-light: ;
+  --lightningcss-dark: initial;
+}
+body {
+  font-family: var(--app-font-family);
+  font-size: var(--app-text-size);
+
+  --ui-bg: var(--app-bg);
+  --ui-border: var(--app-border-color);
+  --ui-rounded: var(--app-radius);
+  --ui-text: var(--app-text-color-default);
+  --ui-container: var(--app-layout-container-max-width);
+}

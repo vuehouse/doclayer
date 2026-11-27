@@ -1,0 +1,144 @@
+minimumReleaseAge: 0
+minimumReleaseAgeExclude:
+  - '@vuehouse/*'
+
+virtualStoreType: global
+verifyDepsBeforeRun: warn
+
+packages:
+  - apps/docs
+  - packages/**
+  - catalog/**
+
+catalogs:
+  global:
+    '@actions/core': ^1.11.1
+    '@actions/github': ^6.0.1
+    '@commitlint/cli': ^19.8.1
+    '@commitlint/config-conventional': ^19.8.1
+    '@shikijs/transformers': ^4.4
+    '@shikijs/engine-oniguruma': ^4.4
+    '@types/node': ^25.9.12
+    '@typescript-eslint/parser': ^8.56
+    '@typescript-eslint/eslint-plugin': ^8.56
+    '@tiptap/y-tiptap': ^3.0
+    '@vueuse/core': ^14.4
+    changelogen: ^0.6.2
+    comark: ^0.2
+    consola: ^3.4
+    citty: ^0.2
+    dexie: ^4.4
+    defu: ^6.1
+    knip: ^6.48.0
+    eslint: ^10.15.0
+    eslint-config-prettier: ^10.1
+    h3: ^2.0
+    hookable: ^6.0
+    husky: ~9.1.7
+    '@iconify-json/lucide': ^1.2
+    '@iconify-json/vscode-icons': ^1.2
+    '@iconify-json/bi': ^1.2
+    jiti: ^2.7.0
+    markdownlint: ^0.40
+    'markdownlint-cli': ^0.49.1
+    mdast-util-from-markdown: ^2.0
+    mdast-util-to-hast: ^13.2
+    hast-util-to-html: ^9.0
+    minimark: ^0.2
+    ofetch: ^1.5
+    playwright: ^1.56
+    prettier: ^3.10.1
+    resend: ^6.9
+    reka-ui: ^2.10
+    rimraf: ^6.1.4
+    rolldown: ~1.2
+    rolldown-plugin-dts: ^0.28.8
+    rollup: ^4.60
+    sharp: ^0.32
+    shiki: ^4.0
+    terser: ^5.43
+    ts-node: ^10.9
+    turbo: ^2.11.13
+    typescript: ^5.9.3
+    unbuild: ^3.5
+    oxc-parser: ^0.140
+    onnxruntime-node: 1.24.3
+    vite: ^8.3
+    # vite: npm:rolldown-vite@latest
+    vite-plugin-checker: ^0.12
+    vitest: ^4.1
+    zod: ^4.3
+  doclayer:
+    better-sqlite3: ~12.5
+    vue-component-type-helpers: ^3.0
+  modules:
+    '@huggingface/transformers': ^3.7
+    fuse.js: ^7.1
+    json5: ^2.2
+    jsonrepair: ^3.12
+    node-sql-parser: ^5.3
+  nuxt:
+    '@nuxt/content': ~3.16
+    '@nuxt/eslint': ^1.17
+    '@nuxt/eslint-config': ^1.17.0
+    '@nuxt/fonts': ^0.14
+    '@nuxt/icon': ^2.5
+    '@nuxt/image': ^2.2
+    '@nuxt/kit': ~4.6.0
+    '@nuxt/module-builder': ^1.0
+    '@nuxt/schema': ~4.6.0
+    '@nuxt/ui': ~4.11
+    '@nuxtjs/color-mode': ^3.5
+    '@nuxtjs/critters': ^0.9
+    '@nuxtjs/mdc': ^0.23
+    '@nuxtjs/sitemap': ^8.0
+    nitropack: ^2.13
+    nuxt: ~4.6.0
+    nuxt-llms: ^0.2
+    nuxt-schema-org: ^6.0
+    nuxt-security: ~2.7.0
+    nuxt-site-config: ^5.0
+    vue: ~3.5.34
+    vue-eslint-parser: ^10.0
+    vue-tsc: ~3.3.14
+  tailwind:
+    '@tailwindcss/node': ~4.1
+    '@tailwindcss/postcss': ~4.1
+    '@tailwindcss/vite': ~4.1
+    tailwindcss: ~4.1
+  vuehouse:
+    '@vuehouse/cli': ^0.1.1
+
+overrides:
+  tailwindcss: catalog:tailwind
+  '@tailwindcss/node': catalog:tailwind
+  '@tailwindcss/postcss': catalog:tailwind
+  '@tailwindcss/vite': catalog:tailwind
+  '@tiptap/y-tiptap': catalog:global
+  nuxt: catalog:nuxt
+  '@nuxt/kit': catalog:nuxt
+  '@nuxt/schema': catalog:nuxt
+  defu: catalog:global
+  nitropack: catalog:nuxt
+  oxc-parser: catalog:global
+  onnxruntime-node: catalog:global
+  rolldown: catalog:global
+  sharp: catalog:global
+  vite: catalog:global
+  vue: catalog:nuxt
+  vite-plugin-checker: catalog:global
+  vue-component-type-helpers: catalog:doclayer
+
+onlyBuiltDependencies:
+  - better-sqlite3
+  - sharp
+  - vue-demi
+
+allowBuilds:
+  better-sqlite3: true # for @nuxt/content
+  sharp: true # for @nuxt/image
+  vue-demi: true
+  esbuild: true
+  onnxruntime-node: true
+  protobufjs: true
+  unrs-resolver: true

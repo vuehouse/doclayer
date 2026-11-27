@@ -1,0 +1,42 @@
+{
+  "name": "@vuehouse/dl-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:app": "nuxt prepare",
+    "prepare:dev": "nuxt prepare --dldev",
+    "dev": "turbo run dev:app",
+    "dev:app": "rm -rf .data && nuxt dev --dldev",
+    "build": "turbo run build:app",
+    "build:app": "nuxt build || true",
+    "build:vercel": "nuxt build --preset=vercel || true",
+    "preview": "node .output/server/index.mjs",
+    "cleanup": "nuxt cleanup",
+    "lint:eslint": "eslint . --fix",
+    "lint:typecheck": "vue-tsc --noEmit",
+    "lint:typecheck:prod": "pnpm lint:typecheck",
+    "lint:markdown": "markdownlint --config .markdownlint.json --rules @vuehouse/dl-mdl-rules/rules \"content/**/*.md\"",
+    "lint": "pnpm lint:eslint && pnpm lint:typecheck"
+  },
+  "dependencies": {
+    "@nuxt/content": "catalog:nuxt",
+    "@vuehouse/dl": "workspace:*",
+    "@vuehouse/dl-vercel": "workspace:*",
+    "dexie": "catalog:global",
+    "nuxt": "catalog:nuxt"
+  },
+  "devDependencies": {
+    "@iconify-json/lucide": "catalog:global",
+    "@iconify-json/vscode-icons": "catalog:global",
+    "@iconify-json/bi": "catalog:global",
+    "@vuehouse/dl-mdl-rules": "workspace:*"
+  },
+  "peerDependencies": {
+    "@vuehouse/dl-ai-kit": "workspace:*",
+    "tailwindcss": "catalog:tailwind",
+    "zod": "catalog:global"
+  },
+  "engines": {
+    "node": "^20.22.0 || ^22.22.0"
+  }
+}

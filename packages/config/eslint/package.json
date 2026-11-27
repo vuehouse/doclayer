@@ -1,0 +1,58 @@
+{
+  "name": "@vuehouse/eslint-config",
+  "version": "0.1.1",
+  "author": "@vuehouse",
+  "description": "ESLint config for DocLayer (doclayer.dev)",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "nuxt",
+    "doclayer",
+    "vuehouse",
+    "eslint",
+    "config"
+  ],
+  "type": "module",
+  "main": "index.base.mjs",
+  "exports": {
+    ".": {
+      "import": "./lib/index.base.js",
+      "types": "./lib/index.base.d.ts"
+    },
+    "./nuxt": {
+      "import": "./lib/nuxt.base.js",
+      "types": "./lib/nuxt.base.d.ts"
+    }
+  },
+  "files": [
+    "/lib",
+    "/CHANGELOG.md"
+  ],
+  "scripts": {
+    "prepublishOnly": "pnpm build",
+    "build": "rimraf lib && rolldown -c",
+    "build:package": "pnpm build",
+    "dev": "rolldown -w -c",
+    "dev:package": "pnpm dev",
+    "npm:stage": "pnpm stage publish --access public"
+  },
+  "dependencies": {
+    "@nuxt/eslint": "catalog:nuxt",
+    "@typescript-eslint/parser": "catalog:global",
+    "@typescript-eslint/eslint-plugin": "catalog:global",
+    "eslint-config-prettier": "catalog:global",
+    "eslint": "catalog:global",
+    "vue-eslint-parser": "catalog:nuxt",
+    "vue-tsc": "catalog:nuxt"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vuehouse/doclayer.git"
+  },
+  "engines": {
+    "node": "^20.22.0 || ^22.22.0"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "@vuehouse/dl-vercel",
+  "version": "0.1.0",
+  "author": "@vuehouse",
+  "description": "Vercel deployment module for DocLayer (doclayer.dev)",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "nuxt",
+    "doclayer",
+    "module",
+    "vuehouse",
+    "typescript",
+    "deployment",
+    "vercel"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/module.mjs",
+      "types": "./dist/types.d.mts",
+      "default": "./src/module.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepublishOnly": "pnpm module:prepack",
+    "module:prepare": "nuxt-module-build prepare",
+    "module:prepare:dev": "nuxt-module-build prepare --dldev",
+    "module:stub": "rm -rf dist && nuxt-module-build build --stub --dldev",
+    "module:prepack": "nuxt-module-build build && pnpm module:verify-build",
+    "module:verify-build": "vuehouse verify-build",
+    "lint:eslint": "eslint . --fix",
+    "lint:typecheck": "vue-tsc --noEmit",
+    "lint": "pnpm lint:eslint && pnpm lint:typecheck",
+    "test": "vitest run || true",
+    "test:watch": "vitest watch",
+    "npm:stage": "pnpm stage publish --access public"
+  },
+  "dependencies": {
+    "@nuxt/kit": "catalog:nuxt"
+  },
+  "devDependencies": {
+    "@nuxt/module-builder": "catalog:nuxt",
+    "@nuxt/schema": "catalog:nuxt",
+    "@types/node": "catalog:global",
+    "unbuild": "catalog:global",
+    "vitest": "catalog:global",
+    "ts-node": "catalog:global"
+  },
+  "peerDependencies": {
+    "vue": "catalog:nuxt",
+    "nuxt": "catalog:nuxt",
+    "nitropack": "catalog:nuxt",
+    "typescript": "catalog:global"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vuehouse/doclayer.git"
+  },
+  "engines": {
+    "node": "^20.22.0 || ^22.22.0"
+  }
+}

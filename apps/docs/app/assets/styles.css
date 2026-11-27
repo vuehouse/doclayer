@@ -1,0 +1,13 @@
+@import '@vuehouse/dl/styles/main.css';
+
+/* Load all of the DocLayer's utility classes */
+@source '../../node_modules/@vuehouse/dl';
+@source '../../node_modules/@vuehouse/dl-ai-kit/dist/runtime/components';
+/* Load all of the utility classes used within the content files */
+@source '../../content/';
+/* Load all of the utility classes used within the app files */
+@source '../../app/';
+
+@theme {
+  --app-text-size: 15px;
+}

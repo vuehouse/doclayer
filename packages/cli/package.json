@@ -1,0 +1,46 @@
+{
+  "name": "@vuehouse/dl-cli",
+  "version": "0.1.0",
+  "author": "@vuehouse",
+  "description": "CLI for DocLayer (doclayer.dev)",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "nuxt",
+    "doclayer",
+    "vuehouse",
+    "cli"
+  ],
+  "type": "module",
+  "bin": {
+    "doclayer": "./lib/index.js"
+  },
+  "types": "./lib/index.d.ts",
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "prepublishOnly": "pnpm build",
+    "build": "rimraf lib && rolldown -c",
+    "build:package": "pnpm build",
+    "dev": "rolldown -w -c",
+    "dev:package": "pnpm dev",
+    "npm:stage": "pnpm stage publish --access public"
+  },
+  "dependencies": {
+    "citty": "catalog:global"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:global"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vuehouse/doclayer.git"
+  },
+  "engines": {
+    "node": "^20.22.0 || ^22.22.0"
+  }
+}

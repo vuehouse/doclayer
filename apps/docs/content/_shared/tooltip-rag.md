@@ -1,0 +1,1 @@
+:dl-tooltip{label="**RAG**" lock-width=true tooltip="RAG stands for Retrieval-Augmented Generation. It is an AI solution that enhances the accuracy and reliability of Large Language Models by allowing them to reference data outside their original training set when generating answers. In most cases, this data is provided locally."}

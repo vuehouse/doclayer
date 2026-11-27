@@ -1,0 +1,61 @@
+name: Publish Preview Package (pkg.pr.new)
+
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: 'Required key to trigger the workflow'
+        required: true
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  publish-preview-package:
+    runs-on: ubuntu-latest
+    # Only deploy on:
+    # - push to develop, feat/*, chore/* or fix/* (unless commit message contains skip/bot/merge keywords)
+    # if: (!contains(github.event.head_commit.message, 'bot') && !contains(github.event.head_commit.message, 'Merge branch'))
+    steps:
+      - name: Authorize dispatch event
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ "${{ github.event.inputs.key }}" != "${{ secrets.PREVIEW_RELEASE_KEY }}" ]; then
+            echo "Invalid key"
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      # - name: Configure GitHub Packages auth
+      #   env:
+      #     GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+      #   run: |
+      #     pnpm config set @vuehouse:registry https://npm.pkg.github.com
+      #     pnpm config set '//npm.pkg.github.com/:_authToken' "$GH_PACKAGES_TOKEN"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies & build modules
+        # env:
+        #   GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm module:prepack
+
+      - name: Publish preview packages to pkg.pr.new
+        run: |
+          echo "Publishing preview packages..."
+          # ./packages/modules/search was disabled (omitted) since the pkg.pr.new has publishing limit on 20MB
+          # TODO: request adding the package to the white list
+          pnpx pkg-pr-new publish --comment=update --no-template --pnpm './packages/modules/vercel' './packages/modules/dl' './packages/config/*'

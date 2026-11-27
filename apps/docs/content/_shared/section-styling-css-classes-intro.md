@@ -1,0 +1,1 @@
+Below are the CSS utility classes used by the :code[{{ $doc.componentName | 'component' }}] component. They make use of the [CSS variables](#css-variables) described above and [define the default styling](#styling) for the component's markup elements.

@@ -1,0 +1,46 @@
+name: Build
+
+on:
+  pull_request:
+    branches: [develop, release/*, patch/*]
+
+jobs:
+  build-for-feature-branch:
+    runs-on: ubuntu-latest
+    # dont run if the bot makes the action
+    if: github.actor != 'vuehouse[bot]'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      # - name: Configure GitHub Packages auth
+      #   env:
+      #     GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+      #   run: |
+      #     pnpm config set @vuehouse:registry https://npm.pkg.github.com
+      #     pnpm config set '//npm.pkg.github.com/:_authToken' "$GH_PACKAGES_TOKEN"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        # env:
+        # GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Docs (apps/docs)
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: |
+          pnpm build:package
+          pnpm module:prepack
+
+          cd apps/docs
+          pnpm prepare:app
+          pnpm build:app:vercel

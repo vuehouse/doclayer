@@ -1,0 +1,492 @@
+@import 'tailwindcss';
+
+/* SPACING UTILITIES */
+@utility u-space-m {
+  margin: var(--app-spacing);
+}
+@utility u-space-m2 {
+  margin: calc(var(--app-spacing) * 2);
+}
+@utility u-space-m/2 {
+  margin: calc(var(--app-spacing) / 2);
+}
+@utility u-space-mt {
+  margin-top: var(--app-spacing);
+}
+@utility u-space-mt/2 {
+  margin-top: calc(var(--app-spacing) / 2);
+}
+@utility u-space-mr/2 {
+  margin-right: calc(var(--app-spacing) / 2);
+}
+@utility u-space-ml/2 {
+  margin-left: calc(var(--app-spacing) / 2);
+}
+@utility u-space-mb {
+  margin-bottom: var(--app-spacing);
+}
+@utility u-space-mb/2 {
+  margin-bottom: calc(var(--app-spacing) / 2);
+}
+@utility u-space-mx {
+  margin-left: var(--app-spacing);
+  margin-right: var(--app-spacing);
+}
+@utility u-space-mx/2 {
+  margin-left: calc(var(--app-spacing) / 2);
+  margin-right: calc(var(--app-spacing) / 2);
+}
+@utility u-space-mx2 {
+  margin-left: calc(var(--app-spacing) * 2);
+  margin-right: calc(var(--app-spacing) * 2);
+}
+@utility u-space-my {
+  margin-top: var(--app-spacing);
+  margin-bottom: var(--app-spacing);
+}
+@utility u-space-my/2 {
+  margin-top: calc(var(--app-spacing) / 2);
+  margin-bottom: calc(var(--app-spacing) / 2);
+}
+@utility u-space-p {
+  padding: var(--app-spacing);
+}
+@utility u-space-p2 {
+  padding: calc(var(--app-spacing) * 2);
+}
+@utility u-space-p/2 {
+  padding: calc(var(--app-spacing) / 2);
+}
+@utility u-space-pt {
+  padding-top: var(--app-spacing);
+}
+@utility u-space-pt/2 {
+  padding-top: calc(var(--app-spacing) / 2);
+}
+@utility u-space-pb {
+  padding-bottom: var(--app-spacing);
+}
+@utility u-space-pb/2 {
+  padding-bottom: calc(var(--app-spacing) / 2);
+}
+@utility u-space-pl {
+  padding-left: var(--app-spacing);
+}
+@utility u-space-pl/2 {
+  padding-left: calc(var(--app-spacing) / 2);
+}
+@utility u-space-pr {
+  padding-right: var(--app-spacing);
+}
+@utility u-space-pr/2 {
+  padding-right: calc(var(--app-spacing) / 2);
+}
+@utility u-space-px {
+  padding-left: var(--app-spacing);
+  padding-right: var(--app-spacing);
+}
+@utility u-space-px2 {
+  padding-left: calc(var(--app-spacing) * 2);
+  padding-right: calc(var(--app-spacing) * 2);
+}
+@utility u-space-px/2 {
+  padding-left: calc(var(--app-spacing) / 2);
+  padding-right: calc(var(--app-spacing) / 2);
+}
+@utility u-space-py {
+  padding-top: var(--app-spacing);
+  padding-bottom: var(--app-spacing);
+}
+@utility u-space-py2 {
+  padding-top: calc(var(--app-spacing) * 2);
+  padding-bottom: calc(var(--app-spacing) * 2);
+}
+@utility u-space-py/2 {
+  padding-top: calc(var(--app-spacing) / 2);
+  padding-bottom: calc(var(--app-spacing) / 2);
+}
+
+/* TEXT UTILITIES */
+@utility u-text-color {
+  /* TODO: write how to change the main text color */
+  color: var(--ui-text);
+}
+@utility u-text-color-primary {
+  color: var(--ui-primary);
+}
+@utility u-text-color-secondary {
+  color: var(--ui-secondary);
+}
+@utility u-text-color-doomed {
+  color: var(--app-text-color-doomed);
+}
+@utility u-text-line-height-default {
+  line-height: calc(var(--app-spacing) * var(--app-line-height));
+}
+@utility u-text-weight-default {
+  @apply font-(--app-text-weight-default)!;
+}
+@utility u-text-weight-bold {
+  @apply font-(--app-text-weight-bold)!;
+}
+@utility u-text-weight-black {
+  @apply font-(--app-text-weight-black)!;
+}
+@utility u-text-inherit {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  word-spacing: inherit;
+}
+@utility u-link-style {
+  --tw-border-style: var(--app-link-underline-type);
+  @apply pb-[0.2rem] border-b border-(--app-link-underline-color) rounded-none transition-all;
+  &:hover {
+    @apply u-text-color-secondary!;
+  }
+  &:visited,
+  &:active {
+    color: var(--app-link-visited-color);
+  }
+  code {
+    @apply text-(--app-text);
+  }
+}
+
+/* HEADING(S) UTILITIES */
+@utility u-h1 {
+  @apply u-text-color-secondary text-[2.2rem] leading-[2.6rem];
+}
+@utility u-h2 {
+  @apply text-[1.8rem] leading-[3.2rem];
+}
+@utility u-h3 {
+  /* The leading-0 for mobile has been removed */
+  @apply text-[1.5rem] leading-[2.7rem];
+}
+@utility u-h4 {
+  @apply text-[1.2rem] leading-[2.4rem];
+}
+@utility u-h5 {
+  @apply text-[1rem] leading-[1.8rem];
+}
+@utility u-h6 {
+  @apply text-[0.7rem] leading-[1.4rem];
+}
+@utility u-heading-overflow {
+  @apply overflow-hidden text-ellipsis whitespace-nowrap;
+}
+/* @utility u-heading-overflow-adj {
+  @apply overflow-hidden text-ellipsis whitespace-normal md:overflow-visible;
+} */
+@utility u-heading-gradient {
+  @apply text-transparent bg-linear-to-br bg-clip-text
+    from-(--app-color-01)
+    to-(--app-color-02)
+    dark:from-(--app-color-02)
+    dark:to-(--app-color-04);
+}
+@utility u-page-heading-gradient {
+  @apply text-transparent bg-linear-to-r bg-clip-text
+    from-(--app-color-01)
+    to-(--app-color-02)
+    dark:from-(--app-color-03)
+    dark:to-(--app-color-04);
+}
+@utility u-page-heading-lead {
+  @apply mt-2 mb-0 text-base inline-block align-baseline leading-[2.0rem];
+}
+
+/* BACKGROUND UTILITIES */
+@utility u-background-color {
+  @apply bg-(--ui-bg);
+}
+@utility u-background-color-doomed {
+  @apply bg-(--app-bg-doomed);
+}
+@utility u-background-color-primary {
+  @apply bg-(--ui-primary);
+}
+@utility u-background-color-primary-light {
+  @apply bg-(--app-primary-light);
+}
+@utility u-background-color-secondary {
+  @apply bg-(--ui-secondary);
+}
+@utility u-background-color-secondary-light {
+  @apply bg-(--app-secondary-light);
+}
+@utility u-background-disabled {
+  @apply bg-transparent! bg-none!;
+}
+@utility u-background-blur {
+  @apply u-background-color;
+  @supports (backdrop-filter: blur()) or (-webkit-backdrop-filter: blur()) {
+    @apply bg-none! bg-transparent backdrop-blur-lg;
+  }
+}
+@utility u-background-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  @apply content-[''] 
+  -z-10 pointer-events-none
+  bg-size-[160px_160px] mix-blend-overlay contrast-[3.2] grayscale;
+  /* instead of TW classes, pure CSS notation is used for better readability */
+  mask-image: radial-gradient(ellipse 55% 50% at 72% 78%, black 0%, black 32%, transparent 100%);
+}
+
+/* BORDER UTILITIES */
+@utility u-border-color {
+  @apply border-(--app-border-color);
+}
+@utility u-border-color-primary {
+  @apply border-(--ui-primary);
+}
+@utility u-border-color-secondary {
+  @apply border-(--ui-secondary);
+}
+@utility u-border-color-doomed {
+  @apply border-(--app-border-color-doomed);
+}
+@utility u-border-radius {
+  @apply rounded-(--app-base-radius);
+}
+@utility u-border-radius-small {
+  @apply rounded-(--app-small-radius);
+}
+
+/* BOX SHADOW UTILITIES */
+@utility u-box-shadow-none {
+  box-shadow: none !important;
+}
+
+/* BUTTON UTILITIES */
+@utility u-button {
+  @apply bg-(--ui-primary);
+  @apply text-(--ui-secondary);
+}
+@utility u-button-shadow {
+  @apply shadow-[var(--app-button-shadow-size)_var(--app-button-shadow-color)];
+  &:hover {
+    @apply shadow-[var(--app-button-hover-shadow-size)_var(--app-button-shadow-color)];
+  }
+  &:active {
+    @apply shadow-[var(--app-button-active-shadow-size)_var(--app-button-shadow-color)];
+  }
+}
+
+/* LISTS UTILITIES */
+@utility u-list-circle {
+  list-style-type: circle;
+}
+
+/* GLOBAL UTILITIES */
+@utility u-vanish {
+  @apply hidden invisible opacity-0 text-[0rem] origin-[-1000%];
+}
+
+/* BLOCK UTILITIES */
+@utility u-block-ring {
+  @apply ring-2 ring-(--ui-primary) ring-offset-2 ring-offset-(--ui-bg);
+}
+@utility u-block-shadow {
+  @apply shadow-(--app-item-shadow) dark:shadow-(--app-item-shadow-dark);
+}
+
+/* LAYOUT UTILITIES */
+@utility uc-layout-container-top-glow {
+  &:after,
+  &:before {
+    @apply fixed top-(--app-layout-header-height) left-0 right-0 -z-10;
+  }
+  &:after {
+    @apply u-background-grain 
+      right-[50%] top-(--app-layout-header-height) w-[150vw] h-screen 
+      opacity-10;
+    /* instead of TW classes, pure CSS notation is used for better readability */
+    mask-image: radial-gradient(ellipse 55% 50% at 72% 8%, black 0%, black 32%, transparent 100%);
+  }
+  &::before {
+    @apply content-[''] 
+    bg-linear-to-b
+    h-(--app-layout-container-inner-shadow-height)
+    from-(--app-layout-container-inner-shadow-color)
+    to-transparent opacity-50;
+  }
+}
+@utility uc-layout-container-bottom-glow {
+  &:before {
+    @apply u-background-grain 
+      absolute right-0 bottom-10 w-[90vw] h-[60vh] 
+      opacity-5;
+  }
+  &::after {
+    background: radial-gradient(
+      ellipse at 100% 100%,
+      light-dark(rgb(var(--app-color-rgb-02) / 0.15), rgb(var(--app-color-rgb-02) / 0.1)) 0%,
+      light-dark(rgb(var(--app-color-rgb-03) / 0.15), rgb(var(--app-color-rgb-01) / 0.1)) 20%,
+      transparent 70%
+    );
+    @apply content-[''] 
+    absolute right-0 md:right-[-10vw] bottom-20 w-[90vw] h-[50vh] -z-10
+    pointer-events-none
+    blur-[50px] origin-bottom-right;
+  }
+}
+@utility uc-layout-nav-skeleton-bg {
+  @apply bg-(--app-layout-nav-skeleton-bg);
+}
+@utility uc-layout-header-shadow {
+  @apply shadow-(--app-layout-header-shadow);
+}
+@utility uc-layout-nav-active-state-indicator-bg {
+  @apply bg-(--app-layout-nav-active-state-indicator-bg);
+}
+/* Will affects the navigation loading spinner color */
+@utility uc-layout-nav-loading-state-indicator-border {
+  @apply bg-(--app-layout-nav-loading-state-indicator-border)
+         border-t-(--app-layout-nav-loading-state-indicator-bg)
+         border-l-(--app-layout-nav-loading-state-indicator-bg)
+         bg-transparent!;
+}
+
+/* CODE UTILITIES */
+@utility u-code-inline-bg {
+  @apply bg-(--app-code-inline-bg);
+}
+@utility u-code-inline-border {
+  @apply border-(--app-code-inline-border) border border-solid;
+}
+
+/* NATIVE ELEMENTS UTILITIES */
+@utility u-table-head-bg {
+  @apply bg-linear-(--app-table-head-bg);
+}
+
+/* COMPONENTS UTILITIES */
+@utility uc-code-block-bg {
+  @apply bg-(--app-code-block-bg);
+}
+@utility uc-code-block-border {
+  @apply border-(--app-code-block-border);
+}
+@utility uc-code-block-pre-bg {
+  @apply bg-(--app-code-block-pre-bg);
+}
+@utility uc-code-block-tabs-bg {
+  @apply bg-linear-(--app-code-block-tabs-bg);
+}
+@utility uc-code-block-bottom-shade {
+  &._fn-cl::after {
+    @apply content-['']
+    pointer-events-none absolute inset-x-0 bottom-0 z-3 rounded-b-[inherit]
+    h-(--app-code-block-bottom-shade-height)
+    bg-linear-(--app-code-block-bottom-shade-bg);
+  }
+}
+
+/* FeaturesGrid tile hover shadow */
+@utility uc-features-grid-tile-shadow {
+  @apply shadow-(--app-features-grid-tile-box-shadow) transition-shadow duration-300;
+}
+/* FeaturesGrid tile dots and shade background pattern. */
+@utility uc-features-grid-tile-background {
+  /* instead of TW classes, pure CSS notation is used for better readability */
+  background:
+    linear-gradient(to left bottom, var(--app-features-grid-tile-bg), transparent 20rem),
+    radial-gradient(var(--app-features-grid-tile-dots-color) 0.05rem, transparent 0.1rem) 0 0 / 0.5rem 0.5rem;
+  @apply u-border-radius bg-(--ui-bg) absolute top-0 left-0 w-full h-full -z-1;
+}
+/* Feature Grid tile hover overlay - animated, gradient border effect */
+@utility uc-features-grid-tile-overlay {
+  /* pixes were used for better precision and */
+  @apply w-[calc(100%+2px)] h-[calc(100%+2px)] -top-px -left-px
+         u-border-radius absolute -z-2 transition-[background-image] duration-300;
+  @apply bg-(image:--app-features-grid-tile-overlay-bg);
+}
+@utility uc-features-grid-tile-hover-overlay {
+  @apply bg-(image:--app-features-grid-tile-overlay-bg-hover)
+         bg-size-(--app-features-grid-tile-overlay-bg-size)
+         bg-no-repeat;
+}
+
+/* Hero background grid pattern */
+@utility uc-hero-background {
+  &::before {
+    @apply content-[''] 
+    uc-hero-background-grid 
+    absolute top-0 left-0 right-0 bottom-0 z-[-1] origin-bottom
+    opacity-80 pointer-events-none 
+    transform scale-110;
+  }
+}
+@utility uc-hero-background-grid {
+  /* instead of TW classes, pure CSS notation is used for better readability */
+  background:
+    repeating-linear-gradient(
+      to right,
+      transparent,
+      transparent var(--app-hero-bg-grid-line-gap),
+      var(--app-hero-bg-grid-line-01),
+      var(--app-hero-bg-grid-line-02)
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent var(--app-hero-bg-grid-line-gap),
+      var(--app-hero-bg-grid-line-01),
+      var(--app-hero-bg-grid-line-02)
+    );
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+}
+@utility uc-hero-background-glow {
+  &::after {
+    @apply content-[''] 
+      absolute top-1/2 left-1/2 -translate-x-3/10 -translate-y-5/10
+      w-[min(100%,44rem)] h-[min(72vh,30rem)] -z-2
+      pointer-events-none blur-[3.5rem] opacity-90;
+    background: radial-gradient(
+      ellipse 85% 75% at 50% 42%,
+      light-dark(rgb(var(--app-color-rgb-03) / 0.3), rgb(var(--app-color-rgb-02) / 0.1)) 0%,
+      light-dark(rgb(var(--app-color-rgb-04) / 0.3), rgb(var(--app-color-rgb-03) / 0.05)) 40%,
+      transparent 72%
+    );
+  }
+}
+@utility uc-hero-height {
+  @apply min-h-(--app-hero-height-mobile) md:min-h-(--app-hero-height);
+}
+@utility uc-hero-title-size {
+  @apply text-(length:--app-hero-title-mobile-size) md:text-(length:--app-hero-title-size)
+         leading-(--app-hero-title-mobile-line-height) md:leading-(--app-hero-title-line-height);
+}
+@utility uc-hero-lead-size {
+  @apply text-(length:--app-hero-lead-mobile-size) md:text-(length:--app-hero-lead-size) leading-8;
+}
+@utility uc-hero-button-size {
+  @apply text-(length:--app-hero-button-text-size)!
+         leading-(--app-hero-button-line-height)!
+         font-(--app-hero-button-font-weight)!
+         h-(--app-hero-button-height)!;
+}
+
+@utility uc-tooltip-border-color {
+  border-color: var(--app-tooltip-border-color);
+}
+@utility uc-tooltip-appearance {
+  @apply min-w-[20rem] max-w-[20rem] h-auto whitespace-normal;
+  span {
+    @apply u-space-p/2 whitespace-normal leading-[1.7rem];
+    /* helps prevent unwanted width shrinking */
+    text-overflow: unset !important;
+  }
+  ul,
+  li {
+    @apply mt-0 pt-0;
+  }
+}
+
+@utility uc-heading-size {
+  @apply text-(length:--app-lead-heading-size-mobile)! md:text-(length:--app-lead-heading-size)!
+         leading-(--app-lead-heading-line-height-mobile)! md:leading-(--app-lead-heading-line-height)!;
+}

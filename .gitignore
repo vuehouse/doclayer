@@ -1,0 +1,110 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules
+node_modules/.bin
+.pnp
+.pnp.js
+~
+~/*
+**/~
+.yarn
+
+# npm
+.npmrc 
+
+# testing
+coverage
+_debug-*
+
+# build
+.cache
+cache
+cache/*
+out/
+build
+dist/
+lib/
+.turbo
+.history
+
+# misc & editors
+.DS_Store
+.idea
+*.pem
+.fleet
+.husky/_
+# .zed
+
+# local env files
+.env
+.env.*
+.env.production
+!.env.example
+!.env.export.sh
+.envrc
+
+# Nuxt dev / build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+.vite
+.temp
+
+# logs
+*.log*
+pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# cloudflare
+/functions
+.wrangler/
+
+# python
+__pycache__/
+.venv/
+
+# DocLayer
+.dl/
+.doclayer
+_doclayer
+__doclayer
+
+# DocLayer components
+!components/_doclayer
+!components/.doclayer
+
+# Doclayer builds and/or runtime
+packages/modules/dl/app
+packages/modules/dl/public
+packages/modules/dl/content.config.ts
+apps/docs/app/.doclayer
+apps/docs/app/modules
+
+# DocLayer search (debug data)
+data/_*.json
+packages/modules/search/src/runtime/data
+packages/modules/search/src/runtime/_data
+
+# DocLayer symlinks
+packages/modules/dl-ai-kit
+
+# Vercel
+.vercel
+**/.vercel/project.json
+**/.vercel/config.json
+**/.vercel/output/
+
+# Prepacks
+*.tgz
+**/*.tgz
+**/**/*.tgz
+
+# Config gen(s)
+.markdownlint.json

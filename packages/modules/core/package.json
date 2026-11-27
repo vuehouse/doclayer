@@ -1,0 +1,101 @@
+{
+  "name": "@vuehouse/dl-core",
+  "version": "0.1.0",
+  "author": "@vuehouse",
+  "description": "Core Nuxt module, utilities, and composables for DocLayer (doclayer.dev)",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "nuxt",
+    "doclayer",
+    "module",
+    "vuehouse",
+    "utilities",
+    "core"
+  ],
+  "type": "module",
+  "main": "./dist/module.mjs",
+  "typesVersions": {
+    "*": {
+      ".": [
+        "./dist/types.d.mts"
+      ],
+      "exports": [
+        "./src/runtime/exports.ts"
+      ],
+      "utils": [
+        "./src/runtime/utils/index.ts"
+      ],
+      "composables": [
+        "./src/runtime/composables/index.ts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/module.d.mts",
+      "import": "./dist/module.mjs",
+      "default": "./dist/module.mjs"
+    },
+    "./exports": {
+      "types": "./dist/runtime/exports.d.ts",
+      "import": "./dist/exports.js",
+      "default": "./src/runtime/exports.ts"
+    },
+    "./utils": {
+      "types": "./src/runtime/utils/index.ts",
+      "import": "./dist/runtime/utils/index.ts",
+      "default": "./dist/runtime/utils/index.ts"
+    },
+    "./composables": {
+      "types": "./src/runtime/composables/index.ts",
+      "import": "./dist/runtime/composables/index.ts",
+      "default": "./dist/runtime/composables/index.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepublishOnly": "pnpm module:prepack",
+    "module:prepare": "nuxt-module-build prepare",
+    "module:prepare:dev": "nuxt-module-build prepare --dldev",
+    "module:stub": "rm -rf dist && nuxt-module-build build --stub --dldev",
+    "module:prepack": "nuxt-module-build build && pnpm module:verify-build",
+    "module:verify-build": "vuehouse verify-build --import ./dist/exports.js",
+    "lint:eslint": "eslint . --fix",
+    "lint:typecheck": "vue-tsc --noEmit",
+    "lint": "pnpm lint:eslint && pnpm lint:typecheck",
+    "npm:stage": "pnpm stage publish --access public"
+  },
+  "dependencies": {
+    "@nuxt/kit": "catalog:nuxt",
+    "comark": "catalog:global",
+    "consola": "catalog:global"
+  },
+  "devDependencies": {
+    "@nuxt/module-builder": "catalog:nuxt",
+    "@nuxt/schema": "catalog:nuxt",
+    "@types/node": "catalog:global",
+    "unbuild": "catalog:global"
+  },
+  "peerDependencies": {
+    "dexie": "catalog:global",
+    "mdast-util-from-markdown": "catalog:global",
+    "mdast-util-to-hast": "catalog:global",
+    "hast-util-to-html": "catalog:global",
+    "minimark": "catalog:global",
+    "nuxt": "catalog:nuxt",
+    "vue": "catalog:nuxt"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vuehouse/doclayer.git"
+  },
+  "engines": {
+    "node": "^20.22.0 || ^22.22.0"
+  }
+}

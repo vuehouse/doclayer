@@ -1,0 +1,86 @@
+name: Create Release PR
+
+on:
+  create:
+    branches: [release/*, patch/*]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  create-release-pr:
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/heads/patch/')
+    env:
+      VERSION_TYPE: ${{ startsWith(github.ref, 'refs/heads/patch/') && 'patch' || 'minor' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      # - name: Configure GitHub Packages auth
+      #   env:
+      #     GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+      #   run: |
+      #     pnpm config set @vuehouse:registry https://npm.pkg.github.com
+      #     pnpm config set '//npm.pkg.github.com/:_authToken' "$GH_PACKAGES_TOKEN"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Generate Installation Bot token
+        id: bot-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.RELEASE_BOT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Set workflow variables
+        id: vars
+        run: |
+          BRANCH_NAME=${GITHUB_REF#refs/heads/}
+          RELEASE_VERSION=$(echo $BRANCH_NAME | sed -E 's/^(release|patch)\///')
+          echo "BRANCH_NAME=$BRANCH_NAME" >> $GITHUB_ENV
+          echo "RELEASE_VERSION=$RELEASE_VERSION" >> $GITHUB_ENV
+          echo "branch_name=$BRANCH_NAME" >> $GITHUB_OUTPUT
+          echo "release_version=$RELEASE_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Update Changelog (root) & bump version
+        run: pnpx changelogen --bump --no-output --${{ env.VERSION_TYPE }}
+
+      - name: Update Changelog (packages) & bump versions
+        run: |
+          pnpx changelogen --bump --no-output --${{ env.VERSION_TYPE }} --dir packages/modules/dl
+          pnpx changelogen --bump --no-output --${{ env.VERSION_TYPE }} --dir packages/modules/core
+          pnpx changelogen --bump --no-output --${{ env.VERSION_TYPE }} --dir packages/modules/search
+          pnpx changelogen --bump --no-output --${{ env.VERSION_TYPE }} --dir packages/modules/ai-kit
+          pnpx changelogen --bump --no-output --${{ env.VERSION_TYPE }} --dir packages/modules/vercel
+
+      - name: Create release pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ steps.bot-token.outputs.token }}
+          # `` is used to present release version as an code block, e.g. `1.0.0` (it's not an any type of interpolation)
+          title: 'chore(release): `${{ steps.vars.outputs.release_version }}`'
+          commit-message: 'chore(release): bump packages version [bot]'
+          committer: vuehouse <vuehouse@users.noreply.github.com> # Use the email from the bot app
+          # Using bot author not to report commit along with the Changelog
+          author: vuehouse <vuehouse@users.noreply.github.com> # Use the email from the bot app
+          signoff: false
+          body: |
+            Automated release PR for `${{ steps.vars.outputs.branch_name }}`, will be replaced with the actual changelog.
+          branch: ${{ steps.vars.outputs.branch_name }}
+          base: develop
+          draft: false
+          labels: release, bot

@@ -1,0 +1,31 @@
+name: 🙋 Question / Support
+description: Ask a question or request support.
+title: '[Question]: '
+labels: [question]
+assignees: [lukasborawski]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ####
+        ### Question? We're glad to talk! 🫡
+        Please fill out the details below to share your question.
+
+        *For better readability, please try not to use headings higher than `####` (H4) in your report.*
+
+        ---
+  - type: textarea
+    id: question
+    attributes:
+      label: ❓ Your question
+      description: Be as detailed as possible so we can help you quickly.
+      placeholder: 'How do I...?'
+    validations:
+      required: true
+  - type: textarea
+    id: additional
+    attributes:
+      label: 📚 Additional context
+      description: Anything else we should know?
+    validations:
+      required: true

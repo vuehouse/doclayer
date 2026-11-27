@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# DocLayer — keep policy in AGENTS.md; this file covers review workflow only.
+
+language: en-US
+
+tone_instructions: |
+  pnpm + Nuxt monorepo (@vuehouse/dl). Prefer module primitives over apps/docs duplication;
+  scoped diffs; skip style nits covered by ESLint or markdownlint.
+
+reviews:
+  profile: chill
+  poem: false
+
+  merge_risk_instructions: |
+    High: breaking module APIs, schema/navigation changes, CI/deploy edits, major deps without docs.
+    Low: content-only or typo fixes under apps/docs/content.
+
+  path_filters:
+    - "!**/node_modules/**"
+    - "!**/{dist,.nuxt,.output,.turbo,.vercel}/**"
+    - "!**/pnpm-lock.yaml"
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "^feat/.*$"
+      - "^chore/.*$"
+      - "^fix/.*$"
+    labels:
+      - "!wip"
+      - "!do-not-review"
+    ignore_title_keywords:
+      - "WIP"
+      - "[skip review]"
+    ignore_usernames:
+      - "dependabot[bot]"
+      - "vuehousebot"
+      - "vuehouse[bot]"
+      - "github-actions[bot]"
+      - "renovate[bot]"
+
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: Conventional Commits (type(scope): summary) per .github/pull_request_template.md.
+
+  tools:
+    eslint:
+      config_file: eslint.config.mjs
+
+knowledge_base:
+  code_guidelines:
+    filePatterns:
+      - AGENTS.md
+      - files: apps/docs/content/AGENTS.md
+        applyTo: apps/docs/content/**

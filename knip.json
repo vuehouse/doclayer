@@ -1,0 +1,51 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "rules": {
+    "files": "warn",
+    "duplicates": "off"
+  },
+  "tags": ["-knipignore", "-lintignore", "-ts-ignore"],
+  "ignore": [
+    "**/*.ignore.*",
+    "packages/*/dist/**",
+    "packages/*/lib/**",
+    ".github/workflows/**",
+    "**/.*.js",
+    "**/.*.json",
+    "**/*data/**/*"
+  ],
+  "ignoreBinaries": ["vuehouse", "vercel"],
+  "ignoreDependencies": [
+    "@actions/+",
+    "@iconify-+",
+    "@vuehouse/cli",
+    "@nuxt/schema",
+    "@nuxt/kit",
+    "consola",
+    "dexie",
+    "nuxt-site-config",
+    "ts-node"
+  ],
+  "ignoreMembers": ["defineNuxtModule", "DefineDoclayerModuleInterface"],
+  "ignoreExportsUsedInFile": true,
+  "ignoreIssues": {
+    "**/package.json": ["optionalPeerDependencies"],
+    "**/eslint/package.json": ["dependencies"],
+    "**/(.nuxt|.doclayer)/**": ["unlisted", "unresolved"],
+    "**/*.vue": ["unlisted"],
+    "**/components/**/*.vue": ["files"],
+    "**/(composables|utils)/*.ts": ["exports"],
+    "**/(*.server|content).ts": ["exports"],
+    "**/module.ts": ["exports", "types", "files"],
+    "**/runtime/**": ["files"],
+    "**/runtime/static/*": ["exports", "types"],
+    "**/config/**": ["devDependencies"],
+    "**/*.config.ts": ["files"],
+    "**/exports.ts": ["exports"]
+  },
+  "workspaces": {
+    "packages/*": {
+      "project": ["**/*.{ts,mts,vue,js,json}"]
+    }
+  }
+}

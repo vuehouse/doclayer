@@ -1,0 +1,131 @@
+name: Update Release PR Description
+
+on:
+  push:
+    branches:
+      - 'release/*'
+      - 'patch/*'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-release-pr-description:
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/heads/patch/')
+    env:
+      VERSION_TYPE: ${{ startsWith(github.ref, 'refs/heads/patch/') && 'patch' || 'minor' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # For release branches, fetch full history to generate changelog and tags to determine the previous version
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      # - name: Configure GitHub Packages auth
+      #   env:
+      #     GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+      #   run: |
+      #     pnpm config set @vuehouse:registry https://npm.pkg.github.com
+      #     pnpm config set '//npm.pkg.github.com/:_authToken' "$GH_PACKAGES_TOKEN"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Generate Installation Bot token
+        id: bot-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.RELEASE_BOT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      # - name: Debug token access
+      #   env:
+      #     GITHUB_TOKEN: ${{ steps.bot-token.outputs.token }}
+      #   run: |
+      #     echo "Checking repo access..."
+      #     curl -s -H "Authorization: token $GITHUB_TOKEN" https://api.github.com/installation/repositories | jq
+
+      - name: Set workflow variables
+        id: vars
+        run: |
+          BRANCH_NAME=${GITHUB_REF#refs/heads/}
+          RELEASE_VERSION=$(echo $BRANCH_NAME | sed -E 's/^(release|patch)\///')
+          echo "BRANCH_NAME=$BRANCH_NAME" >> $GITHUB_ENV
+          echo "RELEASE_VERSION=$RELEASE_VERSION" >> $GITHUB_ENV
+          echo "branch_name=$BRANCH_NAME" >> $GITHUB_OUTPUT
+          echo "release_version=$RELEASE_VERSION" >> $GITHUB_OUTPUT
+
+      - name: Install dependencies
+        # env:
+        #   GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+        run: pnpm install --frozen-lockfile
+
+      # - name: Remove current version section from CHANGELOG.md
+      #   run: |
+      #     if [ -f CHANGELOG.md ]; then
+      #       awk 'BEGIN{p=1}/^## v/{if(p){p=0;next}}/^## /{if(!p){p=1}}p' CHANGELOG.md > CHANGELOG.tmp && mv CHANGELOG.tmp CHANGELOG.md
+      #       cat CHANGELOG.md
+      #     fi
+
+      # - name: Generate Changelog
+      #   run: |
+      #     pnpx changelogen --output CHANGELOG.md -r ${{ steps.vars.outputs.release_version }}
+      #     cat CHANGELOG.md
+
+      # - name: Remove bot changelog entries
+      #   run: |
+      #     grep -E -i -v "\[bot\]|vuehouse" CHANGELOG.md > CHANGELOG.tmp
+      #     mv CHANGELOG.tmp CHANGELOG.md
+
+      - name: Generate Changelog and set as output (filtered, skip first 2 lines)
+        id: changelog
+        run: |
+          echo "changelog<<EOF" >> $GITHUB_OUTPUT
+          pnpx changelogen --no-output -r ${{ steps.vars.outputs.release_version }} | tail -n +2 | grep -E -i -v "\[bot\]|vuehousebot|^- vuehouse( |$)" | sed -E 's/[[:space:]]*--skip-deploy//g' >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      # - name: Upload changelog artifact
+      #   uses: actions/upload-artifact@v4
+      #   with:
+      #     name: changelog-${{ github.run_id }}
+      #     path: CHANGELOG.md
+
+      # TODO: move this step to the script
+      - name: Find release pull request number
+        id: find_pr
+        run: pnpm jiti .github/workflows/scripts/get-pull-request-number.js
+        env:
+          GITHUB_TOKEN: ${{ steps.bot-token.outputs.token }}
+
+      - name: Update or create bot PR description with changelog
+        if: steps.find_pr.outputs.pr != ''
+        run: pnpm jiti .github/workflows/scripts/update-release-pr-description.js
+        env:
+          GITHUB_TOKEN: ${{ steps.bot-token.outputs.token }}
+          PR_NUMBER: ${{ steps.find_pr.outputs.pr }}
+          PR_TITLE: ${{ steps.find_pr.outputs.prTitle }}
+          CHANGELOG: ${{ steps.changelog.outputs.changelog }}
+
+      # TODO: write about using concurrent jobs to handle required jobs while committing,
+      #       you might need to grant write permissions to the bots
+      # - name: Commit and push Changelog
+      #   env:
+      #     GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+      #   run: |
+      #     git status
+      #     git config user.name "github-actions[bot]"
+      #     git config user.email "github-actions[bot]@users.noreply.github.com"
+      #     git add CHANGELOG.md
+      #     git commit --no-verify --author="github-actions[bot] <github-actions[bot]@users.noreply.github.com>" --message="chore(changelog): update changelog [bot]" || echo "No changes to commit"
+      #     git push

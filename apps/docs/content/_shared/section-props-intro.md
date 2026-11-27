@@ -1,0 +1,1 @@
+Here are the properties you can use with the :code[{{ $doc.componentName }}] component. Each property should be set on an individual component instance; they do not affect the global configuration. More about defining properties in MDC components :dl-link[$docs-guidelines-writing-content]{label="you can read here" hash="defining-properties"}.

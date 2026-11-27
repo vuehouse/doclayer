@@ -1,0 +1,250 @@
+@theme {
+  /* APP Color Palette - RGB Codes */
+  --app-color-rgb-01: 136 46 69;
+  --app-color-rgb-02: 231 43 96;
+  --app-color-rgb-03: 255 179 193;
+  --app-color-rgb-04: 255 204 213;
+
+  /* APP Color Palette - RGB Definitions */
+  --app-color-01: rgb(var(--app-color-rgb-01));
+  --app-color-02: rgb(var(--app-color-rgb-02));
+  --app-color-03: rgb(var(--app-color-rgb-03));
+  --app-color-04: rgb(var(--app-color-rgb-04));
+
+  /* APP Gray-scale Palette - RGB Codes */
+  --app-color-gray-rgb: 0 0 0;
+  --app-color-gray-rgb-bal: 255 255 255;
+  --app-color-gray-rgb-rev: 128 128 128;
+
+  /* APP Gray-scale Colors - RGB Definitions */
+  --app-color-gray-light: rgb(var(--app-color-gray-rgb) / 0.05);
+  --app-color-gray-dark: rgb(var(--app-color-gray-rgb-rev) / 0.05);
+  --app-color-gray-shallow: rgb(var(--app-color-gray-rgb-bal) / 0.15);
+  --app-color-gray-deep: rgb(var(--app-color-gray-rgb) / 0.1);
+
+  /* APP UI Colors */
+  --app-primary: var(--app-color-01);
+  --app-primary-light: var(--app-color-02);
+  --app-primary-doomed: rgb(var(--app-color-rgb-01) / 0.1);
+  --app-primary-doomed-light: rgb(var(--app-color-rgb-02) / 0.05);
+  --app-primary-doomed-dark: rgb(var(--app-color-rgb-02) / 0.05);
+  --app-secondary: var(--app-color-03);
+  --app-secondary-light: var(--app-color-04);
+  --app-secondary-doomed: rgb(var(--app-color-rgb-03) / 0.1);
+  --app-secondary-doomed-light: rgb(var(--app-color-rgb-04) / 0.1);
+  --app-secondary-doomed-dark: rgb(var(--app-color-rgb-04) / 0.5);
+
+  /* APP Typography */
+  --app-font-family: 'Montserrat', sans-serif;
+  /* Be caution while changing the font size as it may affect some layout shifts. */
+  --app-text-size: 16px; /* 1rem */
+  --app-code-text-size: var(--text-sm);
+  --app-text-weight-default: 400;
+  --app-text-weight-bold: 700;
+  --app-text-weight-black: 900;
+  --app-text-color-default: light-dark(var(--app-text-color-light), var(--app-text-color-dark));
+  --app-text-color-light: var(--color-gray-800);
+  --app-text-color-dark: white;
+  --app-text-color-doomed: light-dark(var(--color-gray-500), var(--color-gray-400));
+
+  --app-line-height: 1.6;
+  --app-code-text-line-height: 1.5;
+
+  --app-link-underline-color: var(--ui-secondary);
+  --app-link-visited-color: var(--app-text);
+  --app-link-underline-type: dotted;
+
+  /* APP Visuals */
+  --app-bg-light: white;
+  --app-bg-dark: rgb(var(--app-color-gray-rgb) / 0.98);
+  --app-bg: light-dark(var(--app-bg-light), var(--app-bg-dark));
+  --app-bg-doomed: light-dark(var(--app-color-gray-light), var(--app-color-gray-dark));
+
+  --app-radius: 0.2rem;
+  --app-base-radius: calc(var(--app-radius) * 2);
+  --app-small-radius: var(--radius-sm);
+
+  --app-border-color: light-dark(var(--color-gray-300), var(--color-gray-800));
+  --app-border-color-doomed: light-dark(var(--color-gray-300), var(--color-gray-800));
+
+  --app-block-bg: light-dark(var(--color-gray-50), var(--color-gray-950));
+
+  --app-shadow-color: light-dark(var(--color-gray-200), var(--color-gray-950));
+  --app-shadow-top-color: light-dark(var(--color-gray-100), var(--color-gray-850));
+  --app-shadow-size: 0 5px 15px 1px;
+  --app-shadow-top-size: 0 -5px 15px 1px;
+  --app-shadow: var(--app-shadow-size) var(--app-shadow-color);
+  --app-shadow-top: var(--app-shadow-top-size) var(--app-shadow-top-color);
+
+  --app-item-shadow: 0 5px 20px 0px rgb(0 0 0 / 0.05), 0 10px 50px 5px rgb(var(--app-color-rgb-01) / 0.1);
+  --app-item-shadow-dark: 0 10px 50px 10px var(--color-black), 0 10px 50px 0px rgb(var(--app-color-rgb-02) / 0.1);
+
+  /* App Spacing */
+  --app-spacing-factor: 5;
+  --app-spacing: calc(var(--spacing) * var(--app-spacing-factor));
+
+  /* App Layout */
+  --app-layout-container-max-width: 1340px;
+  --app-layout-container-height-factor: 18;
+  --app-layout-container-height: calc(100vh - var(--app-layout-header-height));
+  --app-layout-container-inner-shadow-height: 20rem;
+  --app-layout-container-inner-shadow-color: light-dark(var(--color-gray-100), var(--color-gray-900));
+  --app-layout-content-min-height: calc(var(--app-layout-container-height) - var(--app-layout-header-height));
+
+  --app-layout-header-height: calc(var(--spacing) * var(--app-layout-container-height-factor));
+  --app-layout-header-shadow: var(--app-shadow-size) var(--app-shadow-color);
+
+  --app-layout-nav-active-state-indicator-bg: light-dark(var(--color-gray-200), var(--color-gray-700));
+  --app-layout-nav-loading-state-indicator-border: light-dark(var(--color-gray-300), var(--color-gray-700));
+  --app-layout-nav-loading-state-indicator-bg: light-dark(var(--color-gray-200), var(--color-gray-700));
+  --app-layout-nav-skeleton-bg: light-dark(var(--color-gray-300), var(--color-gray-700));
+  --app-layout-nav-line-height: 2rem;
+
+  /* App Components */
+  --app-table-head-bg: var(--app-code-block-tabs-bg);
+  --app-table-head-text-color: light-dark(var(--color-gray-700), var(--color-gray-200));
+  --app-table-body-text-color: light-dark(var(--color-gray-700), var(--color-gray-200));
+
+  --app-button-shadow-size: 0 0.3rem 0 0;
+  --app-button-shadow-color: light-dark(var(--color-gray-200), var(--color-gray-900));
+  --app-button-hover-shadow-size: 0 0.5rem 0 0;
+  --app-button-active-shadow-size: 0 0.1rem 0 0;
+
+  --app-search-input-overlay-color: light-dark(var(--color-gray-300), var(--color-gray-700));
+
+  /* 
+  --app-image-padding-factor: 1;
+  --app-image-padding: calc(var(--app-spacing) * var(--app-image-padding-factor)); 
+  */
+
+  --app-code-inline-bg: light-dark(var(--color-gray-100), var(--color-gray-900));
+  --app-code-inline-border: var(--app-border-color-doomed);
+
+  --app-code-block-bg: var(--app-block-bg);
+  --app-code-block-highlight-bg: light-dark(var(--color-gray-100), var(--color-gray-900));
+  --app-code-block-text-size: var(--app-code-text-size);
+  --app-code-block-text-line-height: var(--app-code-text-line-height);
+  --app-code-block-diff-add-bg: color-mix(
+    in srgb,
+    light-dark(var(--color-green-300), var(--color-green-800)) 20%,
+    transparent
+  );
+  --app-code-block-diff-add-text-color: var(--color-green-600);
+  --app-code-block-diff-remove-bg: color-mix(
+    in srgb,
+    light-dark(var(--color-amber-200), var(--color-amber-800)) 20%,
+    transparent
+  );
+  --app-code-block-diff-remove-text-color: var(--color-amber-500);
+  --app-code-block-blur-factor: 2px;
+  /* -app-code-block-border: light-dark(var(--color-gray-300), var(--color-gray-700)); */
+  --app-code-block-border: var(--app-border-color);
+  --app-code-block-border-radius: var(--app-base-radius);
+  --app-code-block-tabs-bg:
+    to bottom right, light-dark(var(--color-gray-100), var(--app-bg-dark)),
+    light-dark(var(--app-bg-light), var(--color-gray-950));
+  --app-code-block-pre-bg: light-dark(var(--color-white), #050505);
+  --app-code-block-bottom-shade-bg: to bottom, transparent, var(--app-code-block-pre-bg);
+  --app-code-block-bottom-shade-height: 5rem;
+
+  /* TODO: Consider using the rgba with color codes; color-mix might be better for variables. */
+  --app-callout-shadow-size: 0 1px 10px;
+  --app-callout-info-border: light-dark(var(--color-green-400), var(--color-green-800));
+  --app-callout-info-text: var(--color-green-500);
+  --app-callout-info-bg:
+    to right bottom, color-mix(in srgb, light-dark(var(--color-green-50), var(--color-green-800)) 20%, transparent) 10%,
+    color-mix(in srgb, light-dark(var(--color-green-300), var(--color-green-900)) 10%, transparent) 90%;
+  --app-callout-info-shadow: var(--app-callout-shadow-size) light-dark(var(--color-green-200), var(--color-green-950));
+  --app-callout-note-border: light-dark(var(--color-sky-400), var(--color-sky-900));
+  --app-callout-note-text: var(--color-sky-600);
+  --app-callout-note-bg:
+    to right bottom, color-mix(in srgb, light-dark(var(--color-sky-100), var(--color-sky-800)) 20%, transparent) 10%,
+    color-mix(in srgb, light-dark(var(--color-sky-300), var(--color-sky-900)) 10%, transparent) 90%;
+  --app-callout-note-shadow: var(--app-callout-shadow-size) light-dark(var(--color-sky-200), var(--color-sky-900));
+  --app-callout-warning-border: light-dark(var(--color-amber-300), var(--color-amber-800));
+  --app-callout-warning-text: var(--color-amber-500);
+  --app-callout-warning-bg:
+    to right bottom, color-mix(in srgb, light-dark(var(--color-amber-50), var(--color-amber-800)) 20%, transparent) 10%,
+    color-mix(in srgb, light-dark(var(--color-amber-200), var(--color-amber-900)) 10%, transparent) 90%;
+  --app-callout-warning-shadow: var(--app-callout-shadow-size)
+    light-dark(var(--color-amber-100), var(--color-amber-950));
+  --app-callout-alert-border: light-dark(var(--color-rose-300), var(--color-rose-900));
+  --app-callout-alert-text: var(--color-rose-500);
+  --app-callout-alert-bg:
+    to right bottom, color-mix(in srgb, light-dark(var(--color-rose-50), var(--color-rose-800)) 20%, transparent) 10%,
+    color-mix(in srgb, light-dark(var(--color-rose-300), var(--color-rose-900)) 10%, transparent) 90%;
+  --app-callout-alert-shadow: var(--app-callout-shadow-size) light-dark(var(--color-rose-200), var(--color-rose-950));
+
+  --dl-badge-info-border: var(--app-callout-info-border);
+  --dl-badge-info-text: var(--app-callout-info-text);
+  --dl-badge-info-bg: var(--app-callout-info-bg);
+  --dl-badge-note-border: var(--app-callout-note-border);
+  --dl-badge-note-text: var(--app-callout-note-text);
+  --dl-badge-note-bg: var(--app-callout-note-bg);
+  --dl-badge-warning-border: var(--app-callout-warning-border);
+  --dl-badge-warning-text: var(--app-callout-warning-text);
+  --dl-badge-warning-bg: var(--app-callout-warning-bg);
+  --dl-badge-alert-border: var(--app-callout-alert-border);
+  --dl-badge-alert-text: var(--app-callout-alert-text);
+  --dl-badge-alert-bg: var(--app-callout-alert-bg);
+
+  --app-features-grid-tile-overlay-bg:
+    linear-gradient(to left top, rgba(255, 255, 255, 0.01) 0%),
+    linear-gradient(to left bottom, rgba(255, 255, 255, 0.1) 0%, transparent 10rem);
+  --app-features-grid-tile-overlay-bg-hover: linear-gradient(
+    90deg,
+    var(--app-color-01),
+    var(--app-color-02),
+    var(--app-color-03),
+    var(--app-color-04)
+  );
+  --app-features-grid-tile-overlay-bg-size: 300% 300%;
+  --app-features-grid-tile-bg: light-dark(var(--app-primary-doomed-light), var(--app-primary-doomed-dark));
+  --app-features-grid-tile-box-shadow: 0 0 15px 2px var(--app-primary-doomed-light);
+  --app-features-grid-tile-dots-color: color-mix(
+      in srgb,
+      light-dark(var(--color-gray-300), var(--color-gray-700)) 20%,
+      transparent
+    )
+    10%;
+
+  --app-lead-heading-size: 2.5rem;
+  --app-lead-heading-size-mobile: 2rem;
+  --app-lead-heading-line-height: 2.8rem;
+  --app-lead-heading-line-height-mobile: 2.5rem;
+
+  --app-hero-height: 50rem;
+  --app-hero-height-mobile: calc(80vh - var(--app-layout-header-height));
+  --app-hero-title-size: 4.5rem;
+  --app-hero-title-mobile-size: 2.5rem;
+  --app-hero-title-line-height: 5rem;
+  --app-hero-title-mobile-line-height: 3rem;
+  --app-hero-lead-size: 1.3rem;
+  --app-hero-lead-mobile-size: 1.1rem;
+  --app-hero-button-text-size: 1.25rem;
+  --app-hero-button-line-height: 2.25rem;
+  --app-hero-button-height: 4.5rem;
+  --app-hero-button-font-weight: var(--app-text-weight-black);
+  --app-hero-bg-grid-line-size: 50px;
+  --app-hero-bg-grid-line-gap: 48px;
+  --app-hero-bg-grid-line-01: light-dark(
+      rgb(var(--app-color-gray-rgb-rev) / 0.1),
+      rgb(var(--app-color-gray-rgb-rev) / 0.2)
+    )
+    var(--app-hero-bg-grid-line-size);
+  --app-hero-bg-grid-line-02: light-dark(
+      rgb(var(--app-color-gray-rgb-rev) / 0.1),
+      rgb(var(--app-color-gray-rgb-rev) / 0.2)
+    )
+    var(--app-hero-bg-grid-line-size);
+
+  --app-tooltip-border-color: light-dark(var(--color-gray-300), var(--color-gray-700));
+
+  --app-stepper-trigger-border-color: light-dark(var(--color-gray-300), var(--color-gray-700));
+
+  --app-search-result-hover-bg: color-mix(
+    in srgb,
+    light-dark(var(--color-gray-200), var(--color-gray-800)) 20%,
+    transparent
+  );
+}

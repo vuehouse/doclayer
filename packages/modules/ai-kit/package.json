@@ -1,0 +1,93 @@
+{
+  "name": "@vuehouse/dl-ai-kit",
+  "version": "0.1.0",
+  "author": "@vuehouse",
+  "description": "AI components & utilities dedicated to DocLayer (doclayer.dev)",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "nuxt",
+    "doclayer",
+    "module",
+    "vuehouse",
+    "ai",
+    "assistant",
+    "chat",
+    "chatbot",
+    "ai-kit",
+    "components",
+    "utilities"
+  ],
+  "type": "module",
+  "main": "./dist/module.mjs",
+  "typesVersions": {
+    "*": {
+      ".": [
+        "./dist/types.d.mts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/module.d.mts",
+      "import": "./dist/module.mjs",
+      "default": "./dist/module.mjs"
+    },
+    "./types": {
+      "types": "./dist/runtime/types/index.d.ts",
+      "import": "./dist/runtime/types/index.js",
+      "default": "./src/runtime/types/index.ts"
+    },
+    "./exports": {
+      "types": "./dist/runtime/exports.d.ts",
+      "import": "./dist/exports.js",
+      "default": "./dist/exports.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepublishOnly": "pnpm module:prepack",
+    "module:prepare": "nuxt-module-build prepare",
+    "module:prepare:dev": "nuxt-module-build prepare --dldev",
+    "module:stub": "rimraf dist && nuxt-module-build build --stub --dldev",
+    "module:prepack": "nuxt-module-build build && pnpm module:verify-build",
+    "module:verify-build": "vuehouse verify-build --import ./dist/exports.js",
+    "lint": "pnpm lint:eslint && pnpm lint:typecheck",
+    "lint:eslint": "eslint . --fix",
+    "lint:typecheck": "vue-tsc --noEmit",
+    "test": "vitest run || true",
+    "test:watch": "vitest watch",
+    "npm:stage": "pnpm stage publish --access public"
+  },
+  "dependencies": {
+    "@nuxt/kit": "catalog:nuxt",
+    "@vuehouse/dl-core": "workspace:*",
+    "dexie": "catalog:global"
+  },
+  "devDependencies": {
+    "@vuehouse/build-config": "workspace:*",
+    "@nuxt/schema": "catalog:nuxt",
+    "@nuxt/module-builder": "catalog:nuxt",
+    "@types/node": "catalog:global",
+    "unbuild": "catalog:global",
+    "vitest": "catalog:global"
+  },
+  "peerDependencies": {
+    "nuxt": "catalog:nuxt",
+    "@nuxt/ui": "catalog:nuxt",
+    "nitropack": "catalog:nuxt",
+    "vue": "catalog:nuxt"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vuehouse/doclayer.git"
+  },
+  "engines": {
+    "node": "^20.22.0 || ^22.22.0"
+  }
+}

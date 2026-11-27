@@ -1,0 +1,109 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "postinstall": {
+      "cache": false
+    },
+    "prepare": {
+      "cache": false
+    },
+    "prepare:nuxt": {
+      "cache": false
+    },
+    "prepare:app": {
+      "cache": false,
+      "dependsOn": ["^module:prepack"]
+    },
+    "prepare:dev": {
+      "cache": false
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "dev:package": {
+      "cache": false,
+      "persistent": true
+    },
+    "dev:app": {
+      "cache": false
+    },
+    "build": {
+      "cache": true
+    },
+    "build:package": {
+      "cache": true
+    },
+    "build:app": {
+      "cache": false,
+      "dependsOn": ["prepare:app"]
+    },
+    "build:app:vercel": {
+      "cache": false,
+      "dependsOn": ["prepare:app"]
+    },
+    "module:prepack": {
+      "cache": true,
+      "dependsOn": ["module:prepare"]
+    },
+    "module:prepare": {
+      "cache": false
+    },
+    "module:prepare:dev": {
+      "cache": false
+    },
+    "module:stub": {
+      "cache": false,
+      "dependsOn": ["module:prepare:dev"]
+    },
+    "preview": {
+      "cache": true
+    },
+    "lint": {
+      "cache": false
+    },
+    "lint:eslint": {
+      "cache": false
+    },
+    "lint:typecheck": {
+      "cache": true,
+      "dependsOn": ["module:stub", "@vuehouse/dl-docs#prepare:dev"]
+    },
+    "cleanup": {
+      "cache": false
+    },
+    "test": {
+      "cache": false
+    },
+    "test:watch": {
+      "cache": false
+    },
+    "@vuehouse/dl#module:prepare": {
+      "cache": false,
+      "dependsOn": ["@vuehouse/dl-search#module:prepack"]
+    },
+    "@vuehouse/dl#module:prepare:dev": {
+      "cache": false,
+      "dependsOn": ["@vuehouse/dl-search#module:stub"]
+    },
+    "@vuehouse/dl-ai-kit#module:prepare:dev": {
+      "cache": false,
+      "dependsOn": ["@vuehouse/dl#module:stub"]
+    },
+    "@vuehouse/dl-docs#dev:app": {
+      "cache": false,
+      "dependsOn": ["^build:package", "@vuehouse/dl-docs#prepare:dev"]
+    }
+  },
+  "concurrency": "1",
+  "globalDependencies": [".env"],
+  "globalEnv": [
+    "TAG",
+    "DL_API_URL",
+    "DL_API_TOKEN",
+    "DL_SEARCH_ASSISTANT",
+    "DL_SEARCH_ASSISTANT_HFC",
+    "DL_VERCEL_PROJECT_ID",
+    "DL_VERCEL_ORG_ID"
+  ]
+}

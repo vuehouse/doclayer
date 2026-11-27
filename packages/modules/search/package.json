@@ -1,0 +1,95 @@
+{
+  "name": "@vuehouse/dl-search",
+  "version": "0.1.0",
+  "author": "@vuehouse",
+  "description": "AI-powered Search Module for DocLayer (doclayer.dev)",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "nuxt",
+    "doclayer",
+    "module",
+    "vuehouse",
+    "typescript",
+    "search",
+    "ai"
+  ],
+  "type": "module",
+  "main": "./dist/module.mjs",
+  "typesVersions": {
+    "*": {
+      ".": [
+        "./dist/types.d.mts"
+      ]
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/module.d.mts",
+      "import": "./dist/module.mjs",
+      "default": "./dist/module.mjs"
+    },
+    "./types": {
+      "types": "./dist/runtime/types/index.d.ts",
+      "import": "./dist/runtime/types/index.js",
+      "default": "./src/runtime/types/index.ts"
+    },
+    "./exports": {
+      "types": "./dist/runtime/exports.d.ts",
+      "import": "./dist/exports.js",
+      "default": "./dist/exports.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepublishOnly": "pnpm module:prepack",
+    "module:prepare": "nuxt-module-build prepare",
+    "module:prepare:dev": "nuxt-module-build prepare --dldev",
+    "module:stub": "rm -rf dist && nuxt-module-build build --stub --dldev",
+    "module:prepack": "nuxt-module-build build && rm -rf dist/runtime/data && pnpm module:verify-build",
+    "module:verify-build": "vuehouse verify-build --import ./dist/exports.js",
+    "lint:eslint": "eslint . --fix",
+    "lint:typecheck": "vue-tsc --noEmit",
+    "lint": "pnpm lint:eslint && pnpm lint:typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "npm:stage": "pnpm stage publish --access public"
+  },
+  "dependencies": {
+    "@nuxt/kit": "catalog:nuxt",
+    "consola": "catalog:global",
+    "json5": "catalog:modules",
+    "jsonrepair": "catalog:modules",
+    "node-sql-parser": "catalog:modules"
+  },
+  "devDependencies": {
+    "@vuehouse/build-config": "workspace:*",
+    "@huggingface/transformers": "catalog:modules",
+    "@nuxt/module-builder": "catalog:nuxt",
+    "@nuxt/schema": "catalog:nuxt",
+    "@types/node": "catalog:global",
+    "ts-node": "catalog:global",
+    "unbuild": "catalog:global",
+    "vitest": "catalog:global"
+  },
+  "peerDependencies": {
+    "@huggingface/transformers": "catalog:modules",
+    "@vuehouse/dl-ai-kit": "workspace:*",
+    "nuxt": "catalog:nuxt",
+    "fuse.js": "catalog:modules",
+    "typescript": "catalog:global",
+    "vue": "catalog:nuxt"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vuehouse/doclayer.git"
+  },
+  "engines": {
+    "node": "^20.22.0 || ^22.22.0"
+  }
+}

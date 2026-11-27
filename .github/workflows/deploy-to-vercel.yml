@@ -1,0 +1,182 @@
+name: Build & Deploy (Vercel)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy to'
+        required: true
+        default: 'preview'
+        type: choice
+        options:
+          - preview
+          - production
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+  deployments: write
+  pull-requests: write
+
+jobs:
+  print-github-context:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print GitHub context
+        run: |
+          echo "Commit message: ${{ github.event.head_commit.message }}"
+          echo "Ref: ${{ github.ref }}"
+          echo "Event: ${{ github.event_name }}"
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    # Only deploy on:
+    # - push to develop (unless commit message contains skip/bot/merge keywords)
+    # - workflow_dispatch on release/*, patch/*, feat/*, chore/*, or fix/*
+    if: >-
+      (
+        !contains(github.event.head_commit.message, '--skip-deploy')
+        && (
+          !contains(github.event.head_commit.message, 'bot')
+          || contains(github.event.head_commit.message, 'vuehouse')
+          || startsWith(github.event.head_commit.message, 'chore(release)')
+        )
+        && !contains(github.event.head_commit.message, 'into develop')
+        && !contains(github.event.head_commit.message, 'into release')
+        && !contains(github.event.head_commit.message, 'into patch')
+        && (
+          github.ref == 'refs/heads/develop'
+          || startsWith(github.ref, 'refs/heads/release/')
+          || startsWith(github.ref, 'refs/heads/patch/')
+          || startsWith(github.ref, 'refs/tags/')
+        )
+      )
+      || (
+        github.event_name == 'workflow_dispatch'
+        && (
+          startsWith(github.ref, 'refs/heads/feat/')
+          || startsWith(github.ref, 'refs/heads/chore/')
+          || startsWith(github.ref, 'refs/heads/fix/')
+        )
+      )
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      # - name: Configure GitHub Packages auth
+      #   env:
+      #     GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+      #   run: |
+      #     pnpm config set @vuehouse:registry https://npm.pkg.github.com
+      #     pnpm config set '//npm.pkg.github.com/:_authToken' "$GH_PACKAGES_TOKEN"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Generate Installation Bot token
+        id: bot-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.RELEASE_BOT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Docs (apps/docs)
+        env:
+          # GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+          DL_META_DOMAIN: ${{ vars.DL_META_DOMAIN }}
+          DL_API_URL: ${{ vars.DL_API_URL }}
+          DL_API_TOKEN: ${{ vars.DL_API_TOKEN }}
+          DL_SEARCH_ASSISTANT: ${{ vars.DL_SEARCH_ASSISTANT }}
+          DL_SEARCH_ASSISTANT_HFC: ${{ vars.DL_SEARCH_ASSISTANT_HFC }}
+          DL_VERCEL_PROJECT_ID: ${{ vars.DL_VERCEL_PROJECT_ID }}
+          DL_VERCEL_PROJECT_NAME: ${{ vars.DL_VERCEL_PROJECT_NAME }}
+          DL_VERCEL_ORG_ID: ${{ vars.DL_VERCEL_ORG_ID }}
+          DL_POSTHOG_TOKEN: ${{ vars.DL_POSTHOG_TOKEN }}
+          DL_GA_TAG: ${{ vars.DL_GA_TAG }}
+          NUXT_PUBLIC_SITE_URL: ${{ vars.NUXT_PUBLIC_SITE_URL }}
+          NODE_OPTIONS: --max-old-space-size=4096
+        run: |
+          pnpm build:package
+          pnpm module:prepack
+
+          cd apps/docs
+          pnpm prepare:app
+          pnpm build:app:vercel
+
+      - name: Install Vercel CLI
+        run: npm install -g vercel@latest
+
+      - name: Deploy to Vercel (prebuilt app)
+        id: deploy
+        env:
+          # PROD_FLAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production' && '--prod' || '' }}
+          PROD_FLAG: ${{ github.ref == 'refs/heads/develop' && '--prod' || '' }}
+        run: |
+          cd apps/docs
+
+          echo "🔗 Linking Vercel project"
+          if ! vercel link --yes --project ${{ vars.DL_VERCEL_PROJECT_NAME }} --token=${{ secrets.VERCEL_TOKEN }}; then
+            echo "::error::Vercel linking failed"
+            exit 1
+          fi
+
+          echo "🚀 Running Vercel deploy"
+          deploy_log=$(mktemp)
+          # errexit would abort before the CLI status can be checked, and a
+          # pipeline's status is grep/tee rather than vercel when the URL is printed.
+          set +e
+          vercel deploy \
+            --prebuilt \
+            $PROD_FLAG \
+            --yes \
+            --archive=tgz \
+            --cwd . \
+            --name ${{ vars.DL_VERCEL_PROJECT_NAME }} \
+            --token=${{ secrets.VERCEL_TOKEN }} 2>&1 | tee "$deploy_log"
+          deploy_status=${PIPESTATUS[0]}
+          set -e
+
+          if [ "$deploy_status" -ne 0 ]; then
+            echo "::error::Vercel deploy failed with exit code $deploy_status"
+            exit "$deploy_status"
+          fi
+          DEPLOYMENT_URL=$(grep -oE 'https://[^[:space:]]+\.vercel\.app' "$deploy_log" | head -n 1 || true)
+          if [ -z "$DEPLOYMENT_URL" ]; then
+            echo "::error::Vercel deploy did not return a deployment URL"
+            exit 1
+          fi
+
+          # Set deployment URL based on environment
+          if [ "$PROD_FLAG" = "--prod" ]; then
+            DEPLOYMENT_URL="${{ vars.PRODUCTION_URL }}"
+            echo "✅ Production deployment done at: $DEPLOYMENT_URL"
+          else
+            echo "✅ Preview deployment done at: $DEPLOYMENT_URL"
+          fi
+          # Output the final deployment URL
+          echo "deployment_url=$DEPLOYMENT_URL" >> $GITHUB_OUTPUT
+
+      - name: Find release pull request number
+        id: find-pr
+        run: pnpm jiti .github/workflows/scripts/get-pull-request-number.js
+        env:
+          GITHUB_TOKEN: ${{ steps.bot-token.outputs.token }}
+
+      - name: Comment PR with Preview URL
+        if: github.ref != 'refs/heads/develop'
+        run: pnpm jiti .github/workflows/scripts/add-deployment-comment.js
+        env:
+          GITHUB_TOKEN: ${{ steps.bot-token.outputs.token }}
+          PR_NUMBER: ${{ steps.find-pr.outputs.pr }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment_url }}

@@ -1,0 +1,37 @@
+// Core ESLint rules turned off when TypeScript (and `@typescript-eslint/parser`) handle them.
+export const typescriptRules = {
+  'constructor-super': 'off',
+  'getter-return': 'off',
+  'no-class-assign': 'off',
+  'no-const-assign': 'off',
+  'no-dupe-args': 'off',
+  'no-dupe-class-members': 'off',
+  'no-dupe-keys': 'off',
+  'no-func-assign': 'off',
+  'no-import-assign': 'off',
+  'no-new-native-nonconstructor': 'off',
+  'no-new-symbol': 'off',
+  'no-obj-calls': 'off',
+  'no-redeclare': 'off',
+  'no-setter-return': 'off',
+  'no-this-before-super': 'off',
+  'no-undef': 'off',
+  'no-unreachable': 'off',
+  'no-unsafe-negation': 'off',
+  'no-unused-vars': 'off',
+  'no-with': 'off',
+  'valid-typeof': 'off',
+} as const;
+
+export const ignores = [
+  `*.css`,
+  `*.md`,
+  '**/*.json',
+  'pnpm-lock.yaml',
+  '**/node_modules/**',
+  '**/dist/**',
+  '**/.nuxt/**',
+  '**/.output/**',
+  '**/*.test.*',
+  '**/*.spec.*',
+];

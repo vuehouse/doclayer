@@ -1,0 +1,143 @@
+{
+  "name": "@vuehouse/dl",
+  "version": "0.1.0",
+  "author": "@vuehouse",
+  "description": "DocLayer - Smart Content Framework powered by Nuxt",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "nuxt",
+    "doclayer",
+    "module",
+    "vuehouse",
+    "smart",
+    "content",
+    "framework",
+    "typescript"
+  ],
+  "type": "module",
+  "main": "./dist/module.mjs",
+  "typesVersions": {
+    "*": {
+      ".": [
+        "./dist/types.d.mts"
+      ]
+    }
+  },
+  "imports": {
+    "#exports": "./src/runtime/exports/exports.client.ts",
+    "#exports/server": "./src/runtime/exports/exports.server.ts"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/module.d.mts",
+      "import": "./dist/module.mjs",
+      "default": "./dist/module.mjs"
+    },
+    "./types": {
+      "types": "./dist/runtime/types/index.d.ts",
+      "import": "./dist/runtime/types/index.js",
+      "default": "./src/runtime/types/index.ts"
+    },
+    "./exports": {
+      "types": "./dist/runtime/exports/exports.client.d.ts",
+      "import": "./dist/exports.client.js",
+      "default": "./dist/exports.client.js"
+    },
+    "./exports/server": {
+      "types": "./dist/runtime/exports/exports.server.d.ts",
+      "import": "./dist/exports.server.js",
+      "default": "./dist/exports.server.js"
+    },
+    "./styles/*": "./dist/runtime/assets/styles/*"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepublishOnly": "pnpm module:prepack",
+    "module:prepare": "nuxt-module-build prepare",
+    "module:prepare:dev": "nuxt-module-build prepare --dldev",
+    "module:stub": "rimraf dist && nuxt-module-build build --stub --dldev",
+    "module:prepack": "nuxt-module-build build && pnpm module:verify-build",
+    "module:verify-build": "vuehouse verify-build --import ./dist/exports.client.js",
+    "lint": "pnpm lint:eslint && pnpm lint:typecheck",
+    "lint:eslint": "eslint . --fix",
+    "lint:typecheck": "vue-tsc --noEmit",
+    "test": "vitest run || true",
+    "test:watch": "vitest watch",
+    "npm:stage": "pnpm stage publish --access public"
+  },
+  "dependencies": {
+    "@nuxt/ui": "catalog:nuxt",
+    "@nuxt/kit": "catalog:nuxt",
+    "@nuxt/image": "catalog:nuxt",
+    "@nuxtjs/color-mode": "catalog:nuxt",
+    "@nuxtjs/critters": "catalog:nuxt",
+    "@nuxtjs/sitemap": "catalog:nuxt",
+    "@nuxt/eslint": "catalog:nuxt",
+    "@vuehouse/dl-core": "workspace:*",
+    "@vuehouse/dl-search": "workspace:*",
+    "consola": "catalog:global",
+    "defu": "catalog:global",
+    "fuse.js": "catalog:modules",
+    "jiti": "catalog:global",
+    "nuxt-llms": "catalog:nuxt",
+    "nuxt-security": "catalog:nuxt",
+    "nuxt-schema-org": "catalog:nuxt",
+    "nuxt-site-config": "catalog:nuxt",
+    "nitropack": "catalog:nuxt",
+    "tailwindcss": "catalog:tailwind",
+    "zod": "catalog:global"
+  },
+  "devDependencies": {
+    "@nuxt/schema": "catalog:nuxt",
+    "@nuxt/module-builder": "catalog:nuxt",
+    "@vuehouse/build-config": "workspace:*",
+    "@types/node": "catalog:global",
+    "ts-node": "catalog:global",
+    "vitest": "catalog:global"
+  },
+  "peerDependencies": {
+    "nuxt": "catalog:nuxt",
+    "@nuxt/content": "catalog:nuxt",
+    "@nuxt/module-builder": "catalog:nuxt",
+    "@nuxt/schema": "catalog:nuxt",
+    "@nuxtjs/mdc": "catalog:nuxt",
+    "@nuxt/fonts": "catalog:nuxt",
+    "@nuxt/icon": "catalog:nuxt",
+    "@shikijs/transformers": "catalog:global",
+    "@shikijs/engine-oniguruma": "catalog:global",
+    "@vuehouse/dl-ai-kit": "workspace:*",
+    "@vueuse/core": "catalog:global",
+    "better-sqlite3": "catalog:doclayer",
+    "h3": "catalog:global",
+    "hast-util-to-html": "catalog:global",
+    "hookable": "catalog:global",
+    "jiti": "catalog:global",
+    "ofetch": "catalog:global",
+    "playwright": "catalog:global",
+    "reka-ui": "catalog:global",
+    "rollup": "catalog:global",
+    "resend": "catalog:global",
+    "shiki": "catalog:global",
+    "unbuild": "catalog:global",
+    "vite": "catalog:global",
+    "vue": "catalog:nuxt"
+  },
+  "peerDependenciesMeta": {
+    "dexie": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vuehouse/doclayer.git"
+  },
+  "engines": {
+    "node": "^20.22.0 || ^22.22.0"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":semanticCommitTypeAll(chore)", "schedule:weekly"],
+  "semanticCommits": "enabled",
+  "semanticCommitType": "chore",
+  "rangeStrategy": "bump",
+  "automergeStrategy": "squash",
+  "ignorePaths": [
+    "node_modules/**",
+    "dist/**",
+    "build/**",
+    ".output/**",
+    ".vercel/**",
+    ".nuxt/**",
+    ".data/**",
+    ".turbo/**",
+    "coverage/**"
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["npm", "pnpm"],
+      "matchUpdateTypes": ["major"],
+      "matchDepTypes": ["engines"],
+      "minimumReleaseAge": "14 days",
+      "automerge": false
+    },
+    {
+      "groupName": "global dependencies",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchDepTypes": ["dependencies", "devDependencies"],
+      "matchPackageNames": [
+        "/^@rollup//",
+        "changelogen",
+        "comark",
+        "dexie",
+        "consola",
+        "defu",
+        "h3",
+        "hast",
+        "jiti",
+        "/^markdownlint/",
+        "minimark",
+        "ofetch",
+        "playwright",
+        "/^shiki/",
+        "/^@shiki/",
+        "/^@tailwindcss//",
+        "tailwindcss",
+        "turbo",
+        "unbuild"
+      ],
+      "automerge": false,
+      "schedule": ["0 1 * * 1"]
+    },
+    {
+      "groupName": "nuxt & vue dependencies",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchDepTypes": ["dependencies", "devDependencies"],
+      "matchPackageNames": [
+        "nuxt",
+        "/^@nuxt//",
+        "/^@nuxtjs//",
+        "/^nuxt-/",
+        "/^@vue//",
+        "/^vue/",
+        "/^vue-/",
+        "nitropack"
+      ],
+      "automerge": false,
+      "schedule": ["0 4 * * 1"]
+    },
+    {
+      "groupName": "dev dependencies",
+      "matchDepTypes": ["dependencies", "devDependencies"],
+      "matchPackageNames": [
+        "/^eslint/",
+        "/^prettier/",
+        "/^typescript/",
+        "/^@types//",
+        "/^oxc/",
+        "/^vite/",
+        "/^node-/",
+        "/^rolldown/",
+        "/^@rolldown/"
+      ]
+    }
+  ]
+}

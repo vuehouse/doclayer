@@ -1,0 +1,1 @@
+Here is a set of CSS variables you can **use to customize the appearance** of the :code[{{ $doc.componentName | 'component' }}] component globally. More about theming and styling with CSS variables, :dl-link[$docs-guidelines-theming]{label="you can read here" hash="css-variables"}.

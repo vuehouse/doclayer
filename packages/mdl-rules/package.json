@@ -1,0 +1,57 @@
+{
+  "name": "@vuehouse/dl-mdl-rules",
+  "version": "0.1.0",
+  "author": "@vuehouse",
+  "description": "Markdownlint rules for DocLayer (doclayer.dev)",
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "nuxt",
+    "doclayer",
+    "vuehouse",
+    "markdownlint",
+    "plugin",
+    "rules",
+    "content"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "require": "./lib/index.cjs"
+    },
+    "./rules": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "require": "./rules.cjs"
+    }
+  },
+  "files": [
+    "lib",
+    "rules.cjs"
+  ],
+  "scripts": {
+    "prepublishOnly": "pnpm build",
+    "build": "rimraf lib && rolldown -c",
+    "build:package": "pnpm build",
+    "dev": "rolldown -w -c",
+    "dev:package": "pnpm dev",
+    "npm:stage": "pnpm stage publish --access public"
+  },
+  "devDependencies": {
+    "markdownlint": "catalog:global"
+  },
+  "publishConfig": {
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vuehouse/doclayer.git"
+  },
+  "engines": {
+    "node": "^20.22.0 || ^22.22.0"
+  }
+}

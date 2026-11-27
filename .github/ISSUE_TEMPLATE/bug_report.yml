@@ -1,0 +1,57 @@
+name: 🐛 Bug Report
+description: File a bug report to help us improve.
+title: '[Bug]: '
+labels: [bug]
+assignees: [lukasborawski]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ####
+        ### Thank you for reporting a bug! 🫡
+        Please fill out the details below to help us fix the issue faster.
+
+        *For better readability, please try not to use headings higher than `####` (H4)  in your report.*
+
+        ---
+  - type: textarea
+    id: description
+    attributes:
+      label: 🪲 Describe the bug
+      description: A clear and concise description of what the bug is.
+      placeholder: 'When I do X, Y happens instead of Z...'
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 🚶 Steps to reproduce
+      description: How can we reproduce the behavior?
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 👍 Expected behavior
+      description: What did you expect to happen?
+      placeholder: 'I expected...'
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 💻 Environment
+      description: OS, Browser, Node version, or other relevant info.
+      placeholder: 'I can experience this on: macOS 14.0, Chrome 124, Node 18.16 ...'
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 📸 Screenshots or Logs
+      description: If applicable, add screenshots or log output to help explain your problem.
+      placeholder: '![Screenshot](URL) or paste `logs` here'

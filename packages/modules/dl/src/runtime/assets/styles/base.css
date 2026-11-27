@@ -1,0 +1,392 @@
+@import './utilities.css';
+
+/* TYPOGRAPHY */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  /* TODO: use nowrap only for mobile, header should be not wrapped when it's normal text on desktop */
+  @apply u-space-my font-bold align-top block;
+  a {
+    @apply inline u-text-weight-bold pb-[0.3rem];
+    line-height: 2;
+    &:has(code) {
+      @apply pb-[0.4rem];
+    }
+  }
+  code {
+    padding-bottom: calc(0.15em);
+    line-height: calc(1em + 0.1rem);
+    font-size: calc(1em - 0.2rem);
+    color: inherit !important;
+  }
+}
+h1 {
+  @apply u-h1;
+}
+h2 {
+  @apply u-h2 u-heading-overflow whitespace-normal;
+}
+h3 {
+  @apply u-h3 u-heading-overflow whitespace-normal;
+}
+h2,
+h3,
+h4,
+h5,
+h6 {
+  code {
+    @apply align-text-top mt-[0.01rem];
+  }
+}
+h4 {
+  @apply u-h4 u-heading-overflow whitespace-normal;
+}
+h5 {
+  @apply u-h5;
+}
+h6 {
+  @apply u-h6;
+}
+a {
+  line-height: 1;
+  @apply u-text-color u-text-weight-default transition-all;
+  span:not(.iconify) {
+    @apply u-text-inherit;
+  }
+}
+p {
+  @apply u-space-mt 
+    u-text-line-height-default text-wrap;
+  /* hyphens-auto [hyphenate-limit-chars:6_3_2]; */
+  img {
+    @apply u-space-p/2 u-border-color u-border-radius border;
+  }
+}
+strong,
+b {
+  a {
+    @apply u-text-weight-bold;
+  }
+}
+article {
+  p,
+  td,
+  ul,
+  ol {
+    & *::marker {
+      @apply u-text-color;
+    }
+    a,
+    a span {
+      @apply wrap-anywhere;
+    }
+    a {
+      @apply inline;
+      span {
+        @apply inline;
+        line-height: 1;
+      }
+      &:has(code) {
+        @apply pb-[0.45rem];
+      }
+      &:has(span):not(:has(code)) {
+        @apply inline;
+      }
+    }
+    code:not(pre code) {
+      @apply inline wrap-anywhere whitespace-normal align-baseline max-w-full;
+    }
+  }
+  li {
+    @apply pl-0;
+  }
+  > div > div:last-of-type {
+    p,
+    ul,
+    ol,
+    &:has(.uc-table-wrap) > div {
+      &:last-of-type {
+        @apply mb-0;
+      }
+    }
+  }
+  p,
+  ul,
+  ol {
+    kbd {
+      @apply align-text-bottom;
+    }
+  }
+  h2,
+  h3 {
+    @apply max-w-full;
+    code {
+      @apply u-heading-overflow;
+    }
+  }
+  table,
+  ol {
+    pre code {
+      @apply whitespace-pre!;
+    }
+  }
+  code:not(pre code) {
+    @apply u-code-inline-border;
+  }
+}
+
+/* BUTTON */
+button,
+a[role='button'] {
+  @apply u-button cursor-pointer;
+  &:hover {
+    @apply saturate-120;
+  }
+  &[type='button']:not([role='switch']):not([data-dl-type='button-ghost']):not(:is(nav button)):not(:disabled),
+  &[type='submit'] {
+    @apply u-button-shadow transition-all;
+    &:hover {
+      @apply opacity-100;
+      transform: translateY(-0.2rem);
+      &:active {
+        transform: translateY(0.05rem);
+      }
+    }
+  }
+}
+
+/* BLOCKS | LIST */
+ul,
+ol {
+  @apply u-space-mt pl-[1.1rem] list-disc;
+  &.contains-task-list {
+    @apply list-none pl-0;
+    li {
+      @apply flex flex-row items-center whitespace-pre-wrap;
+      input {
+        &[type='checkbox'],
+        &[type='radio'] {
+          @apply u-space-mr/2 w-4 h-4;
+        }
+      }
+    }
+  }
+  ul,
+  ol {
+    @apply u-list-circle u-space-mt/2;
+  }
+  li {
+    @apply u-text-line-height-default u-space-mt/2;
+    &:first-of-type {
+      @apply mt-0;
+    }
+  }
+}
+ol,
+ol > ol {
+  @apply u-space-pl -ml-[0.2rem] list-decimal;
+  ol {
+    @apply u-space-pl/2;
+  }
+}
+
+/* BLOCKS | CODE */
+pre {
+  @apply u-space-mt overflow-x-scroll;
+  code {
+    @apply bg-transparent p-0 rounded-none;
+  }
+}
+code {
+  line-height: 1.1;
+  @apply u-text-color-secondary u-code-inline-bg u-border-radius-small border-0  w-auto! px-[0.3rem] py-[0.2rem] text-[0.9em];
+}
+blockquote {
+  @apply u-space-mt u-space-pl u-border-color-primary border-l-[0.2rem];
+  p:first-of-type {
+    @apply m-0;
+  }
+}
+hr {
+  @apply u-space-my u-border-color border-t border-dashed;
+}
+
+/* FORM | INPUT */
+input {
+  @apply shadow-none;
+  &:focus,
+  &:focus-visible {
+    @apply outline-none shadow-none! drop-shadow-none!;
+  }
+}
+
+/*
+  TABLE
+  ------------------------------------------
+  Note:
+  - Tables are defined in Markdown with pipes `|` and dashes `-`.
+  - The table is automatically wrapped in a scrollable `div.uc-table-wrap` by the `wrapTable` Vite plugin.
+  - Comparison tables (empty first header cell, or only empty wrappers like `:div[]`) keep a sticky first column via `:has()`.
+*/
+table {
+  @apply u-border-radius border-0 table-auto w-full border-collapse text-sm text-left;
+  thead,
+  tbody {
+    @apply overflow-hidden;
+  }
+  thead {
+    @apply u-table-head-bg uppercase text-(--app-table-head-text-color);
+  }
+  /* TODO [docs]: write about the table body background color */
+  tbody {
+    @apply uc-code-block-pre-bg text-(--app-table-body-text-color);
+  }
+  th,
+  tr,
+  td {
+    @apply u-space-p overflow-hidden;
+  }
+  th,
+  td {
+    @apply u-border-color border-0 border-r align-middle;
+  }
+  td {
+    @apply border-t;
+    &:nth-of-type(1) {
+      @apply w-[50%];
+    }
+    p:first-of-type {
+      @apply mt-0;
+    }
+    code {
+      @apply whitespace-nowrap!;
+      font-size: inherit !important;
+    }
+  }
+  tr {
+    td:last-child,
+    th:last-child {
+      @apply border-r-0;
+    }
+  }
+  /*
+    Sticky first column when the first header cell is empty, or has a single empty child
+    (e.g. `:div[]`). Nested `:has()` is invalid in browsers, so keep this one-level.
+  */
+  &:has(tr:first-child > :first-child:empty),
+  &:has(tr:first-child > :first-child > :only-child:empty) {
+    /* collapsed borders do not travel with sticky cells — keep borders per-cell */
+    border-collapse: separate;
+    border-spacing: 0;
+    thead,
+    tbody,
+    tr {
+      overflow: visible;
+    }
+    td:nth-of-type(1) {
+      @apply w-auto;
+    }
+    :is(th, td):first-child {
+      @apply sticky left-0 z-1 overflow-visible;
+      /* Add a missing sticky cell border while scrolling. */
+      &::after {
+        @apply content-[''] pointer-events-none absolute top-0 right-0 bottom-0 w-px bg-(--app-border-color);
+      }
+    }
+    thead :is(th, td):first-child {
+      @apply u-table-head-bg z-2;
+    }
+    tbody :is(th, td):first-child {
+      @apply uc-code-block-pre-bg;
+    }
+  }
+}
+
+/* LAYOUT */
+[id] {
+  /* TODO [next][docs]: write about scrolling margin */
+  scroll-margin-top: calc(2.6rem + var(--app-layout-header-height));
+}
+body {
+  @apply relative 
+  overflow-x-hidden 
+  h-auto max-w-screen
+  subpixel-antialiased;
+  #__nuxt {
+    @apply h-full;
+    > div {
+      @apply pb-(--app-layout-header-height);
+    }
+  }
+}
+/* TODO [next][docs]: write about the state and the transition */
+body:is(._st-ma) aside {
+  transform: translateX(100%);
+}
+main {
+  @apply min-h-auto;
+}
+main,
+aside {
+  @apply min-h-(--app-layout-content-min-height);
+}
+aside:deep(h3) {
+  button {
+    @apply u-text-color-secondary bg-transparent;
+  }
+}
+main:deep(a),
+main:deep(h5) {
+  @apply u-space-mt/2;
+}
+main a,
+footer a {
+  @apply u-link-style;
+}
+header,
+footer {
+  @apply u-border-color h-(--app-layout-header-height) flex w-full items-center z-10;
+}
+header {
+  @apply u-border-color uc-layout-header-shadow;
+  [class^='icon'] {
+    @apply w-[1.6rem] h-[1.6rem] cursor-pointer;
+  }
+}
+footer {
+  @apply u-background-color absolute bottom-0 left-0 right-0;
+}
+footer a {
+  &:is(h1, h2, h3, h4, h5, h6) {
+    @apply no-underline;
+  }
+}
+
+/* TRANSITION UTILITIES
+  ------------------------------------------
+  Note:
+  Classes are accompanied by the `data-dl-transition` attribute on the body element(s),
+  and adds the appropriate transition classes, executed by the `utilCSSTransition` utility function.
+*/
+.t-on,
+.t-on-opacity {
+  @apply opacity-100;
+}
+.t-off,
+.t-off-opacity {
+  @apply opacity-0;
+}
+.t-on-translate {
+  @apply translate-y-0;
+}
+.t-off-translate {
+  @apply translate-y-20;
+}
+.t-on-height {
+  @apply max-h-4000;
+}
+.t-off-height {
+  @apply max-h-0;
+}
