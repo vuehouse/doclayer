@@ -43,4 +43,4 @@ jobs:
 
           cd apps/docs
           pnpm prepare:app
-          pnpm build:app:vercel
+          pnpm build:vercel

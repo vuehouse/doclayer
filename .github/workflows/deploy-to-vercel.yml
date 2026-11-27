@@ -106,6 +106,7 @@ jobs:
           DL_GA_TAG: ${{ vars.DL_GA_TAG }}
           NUXT_PUBLIC_SITE_URL: ${{ vars.NUXT_PUBLIC_SITE_URL }}
           NODE_OPTIONS: --max-old-space-size=4096
+          VERCEL_SUPPORT_LARGE_FUNCTIONS: 1
         run: |
           pnpm build:package
           pnpm module:prepack
