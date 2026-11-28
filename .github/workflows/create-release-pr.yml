@@ -68,9 +68,10 @@ jobs:
           pnpx changelogen --bump --no-output --${{ env.VERSION_TYPE }} --dir packages/modules/vercel
 
       - name: Create release pull request
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ steps.bot-token.outputs.token }}
+          sign-commits: true
           # `` is used to present release version as an code block, e.g. `1.0.0` (it's not an any type of interpolation)
           title: 'chore(release): `${{ steps.vars.outputs.release_version }}`'
           commit-message: 'chore(release): bump packages version [bot]'

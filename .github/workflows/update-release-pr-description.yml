@@ -92,7 +92,7 @@ jobs:
         id: changelog
         run: |
           echo "changelog<<EOF" >> $GITHUB_OUTPUT
-          pnpx changelogen --no-output -r ${{ steps.vars.outputs.release_version }} | tail -n +2 | grep -E -i -v "\[bot\]|vuehousebot|^- vuehouse( |$)" | sed -E 's/[[:space:]]*--skip-deploy//g' >> $GITHUB_OUTPUT
+          pnpx changelogen --no-output -r ${{ steps.vars.outputs.release_version }} | tail -n +2 | grep -E -i -v "\[bot\]|vuehousebot|^- vuehouse( |$)" | sed -E 's/[[:space:]]*--skip-deploy//g' | pnpm jiti .github/workflows/scripts/format-changelog-contributors.js >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
 
       # - name: Upload changelog artifact
