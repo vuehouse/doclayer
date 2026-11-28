@@ -86,6 +86,10 @@
       "cache": false,
       "dependsOn": ["@vuehouse/dl-search#module:stub"]
     },
+    "@vuehouse/dl-search#module:prepare:dev": {
+      "cache": false,
+      "dependsOn": ["@vuehouse/dl-core#module:stub"]
+    },
     "@vuehouse/dl-ai-kit#module:prepare:dev": {
       "cache": false,
       "dependsOn": ["@vuehouse/dl#module:stub"]
