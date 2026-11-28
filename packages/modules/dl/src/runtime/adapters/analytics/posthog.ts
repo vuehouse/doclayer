@@ -5,7 +5,7 @@ type PostHogConfig = {
   token: string;
   apiHost?: string;
   defaults?: string;
-  optOut?: 'development' | 'both';
+  optOut?: 'development' | 'production';
   personProfiles?: 'identified_only' | 'always';
 };
 /** PostHog adapter context. */
@@ -18,7 +18,8 @@ export default defineDoclayerAdapter<AdapterContext>((adapter, { config }) => {
   const apiHost = config.apiHost ?? 'https://eu.i.posthog.com';
   const defaults = config.defaults ?? '2026-05-30';
   const personProfiles = config.personProfiles ?? 'identified_only';
-  const optOut = config.optOut ?? false;
+  const optOut =
+    config.optOut && config.optOut === 'development' ? true : config.optOut === 'production' ? false : true;
   return adapter(
     'analytics-posthog',
     async (nuxt) => {
@@ -32,7 +33,7 @@ export default defineDoclayerAdapter<AdapterContext>((adapter, { config }) => {
                 api_host: '${apiHost}',
                 defaults: '${defaults}',
                 person_profiles: '${personProfiles}',
-                opt_out_capturing_by_default: ${optOut === 'both' || optOut === 'development' ? true : false}
+                opt_out_capturing_by_default: ${optOut ?? true}
               });
             `,
           },
