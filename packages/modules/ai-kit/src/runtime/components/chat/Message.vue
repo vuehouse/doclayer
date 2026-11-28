@@ -4,7 +4,8 @@ import { chatLabels } from '../../static/labels';
 import { handleAssistantSourcePath } from '../../utils/assistant';
 import { handleChatAutoScroll } from '../../utils/dom';
 
-import type { ChatMessageEntity } from '#types';
+import type { ChatMessageEntity } from '@vuehouse/dl-ai-kit/types';
+import type { MinimarkTreeNode } from '@vuehouse/dl-core/exports';
 
 const props = withDefaults(
   defineProps<{
