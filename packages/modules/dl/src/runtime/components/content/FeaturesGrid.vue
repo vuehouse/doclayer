@@ -171,7 +171,6 @@ const featureRefs = ref<HTMLElement[]>([]);
  * @param index - Tile index.
  */
 function bindFeatureRef(element: Element | null, index: number) {
-   
   element instanceof HTMLElement ? (featureRefs.value[index] = element) : delete featureRefs.value[index];
 }
 /**
@@ -219,7 +218,7 @@ function resolveTileLink(link: string | undefined): string | undefined {
  */
 function handleTileClick(link: Nullable<string>): ReturnType<typeof navigateTo> | undefined {
   if (!link) return;
-  return navigateTo(link);
+  return navigateTo(link, { external: link.startsWith('http') });
 }
 /**
  * Builds the `DlGrid` ui from this component's resolved base classes.

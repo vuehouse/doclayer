@@ -112,7 +112,11 @@ useContentGuard(!!(isEmail.value && !utilEmailParser(linkData.value?.url!).valid
 });
 
 const resolvedTarget = computed(() =>
-  isEmail.value || props.target === 'blank' || isLinkExternal.value ? '_blank' : undefined,
+  isEmail.value || props.target === 'blank' || isLinkExternal.value
+    ? '_blank'
+    : props.target === 'self'
+      ? '_self'
+      : undefined,
 );
 const resolvedRel = computed(() => (props.target === 'blank' || isEmail.value ? 'noopener noreferrer' : undefined));
 const resolvedURL = computed(() =>
