@@ -38,7 +38,7 @@
       "cache": false,
       "dependsOn": ["prepare:app"]
     },
-    "build:app:vercel": {
+    "build:vercel": {
       "cache": false,
       "dependsOn": ["prepare:app"]
     },
@@ -67,7 +67,7 @@
     },
     "lint:typecheck": {
       "cache": true,
-      "dependsOn": ["module:stub", "@vuehouse/dl-docs#prepare:dev"]
+      "dependsOn": ["@vuehouse/dl-docs#prepare:dev"]
     },
     "cleanup": {
       "cache": false
@@ -89,6 +89,10 @@
     "@vuehouse/dl-ai-kit#module:prepare:dev": {
       "cache": false,
       "dependsOn": ["@vuehouse/dl#module:stub"]
+    },
+    "@vuehouse/dl-docs#prepare:dev": {
+      "cache": false,
+      "dependsOn": ["^module:stub"]
     },
     "@vuehouse/dl-docs#dev:app": {
       "cache": false,
