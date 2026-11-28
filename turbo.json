@@ -88,11 +88,11 @@
     },
     "@vuehouse/dl-search#module:prepare:dev": {
       "cache": false,
-      "dependsOn": ["@vuehouse/dl-core#module:stub"]
+      "dependsOn": ["@vuehouse/dl-ai-kit#module:stub"]
     },
     "@vuehouse/dl-ai-kit#module:prepare:dev": {
       "cache": false,
-      "dependsOn": ["@vuehouse/dl#module:stub"]
+      "dependsOn": ["@vuehouse/dl-core#module:stub"]
     },
     "@vuehouse/dl-docs#prepare:dev": {
       "cache": false,
