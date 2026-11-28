@@ -93,7 +93,6 @@ jobs:
 
       - name: Build Docs (apps/docs)
         env:
-          # GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
           DL_META_DOMAIN: ${{ vars.DL_META_DOMAIN }}
           DL_META_ROBOTS: ${{ vars.DL_META_ROBOTS }}
           DL_API_URL: ${{ vars.DL_API_URL }}
@@ -104,6 +103,7 @@ jobs:
           DL_VERCEL_PROJECT_NAME: ${{ vars.DL_VERCEL_PROJECT_NAME }}
           DL_VERCEL_ORG_ID: ${{ vars.DL_VERCEL_ORG_ID }}
           DL_POSTHOG_TOKEN: ${{ vars.DL_POSTHOG_TOKEN }}
+          DL_POSTHOG_OPT_OUT: ${{ (github.ref == 'refs/heads/develop' || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')) && 'production' || 'development' }}
           DL_GA_TAG: ${{ vars.DL_GA_TAG }}
           NUXT_PUBLIC_SITE_URL: ${{ vars.NUXT_PUBLIC_SITE_URL }}
           NODE_OPTIONS: --max-old-space-size=4096
@@ -122,8 +122,7 @@ jobs:
       - name: Deploy to Vercel (prebuilt app)
         id: deploy
         env:
-          # PROD_FLAG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production' && '--prod' || '' }}
-          PROD_FLAG: ${{ github.ref == 'refs/heads/develop' && '--prod' || '' }}
+          PROD_FLAG: ${{ (github.ref == 'refs/heads/develop' || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')) && '--prod' || '' }}
           VERCEL_SUPPORT_LARGE_FUNCTIONS: 1
         run: |
           cd apps/docs
