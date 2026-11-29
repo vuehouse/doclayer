@@ -23,6 +23,9 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
+    # Merge target (GitHub "base"). feat/fix/chore branches → release/* or patch/* only.
+    # CodeRabbit always also reviews PRs into the repo default branch; avoid PRs to develop/main
+    # if you do not want reviews there (or change the GitHub default branch — see team docs).
     base_branches:
       - '^release/.*$'
       - '^patch/.*$'
