@@ -76,10 +76,10 @@ From /strong/SEO/strong/ to /strong/Accessibility/strong/, from /strong/Fonts/st
 Let your readers /strong/ask about the content you wrote/strong/. Lightweight, built-in /strong/Assistant will answer immediately/strong/ - operating locally and privately by default.
 /br/
 /br/
-Want more? /strong/Connect a remote AI model/strong/. DocLayer will support it to provide rich answers with natural follow-ups to the conversation that build on what readers already asked. Point the right pages, suggest solutions, and keep context across a session - assure /strong/help that feels continuous/strong/, not one-off.
+Want more? /strong/Connect a remote AI model/strong/. DocLayer will support it to provide rich answers with natural follow-ups, building conversations on what readers already asked. Point the right pages, suggest solutions, and keep context across sessions - assure /strong/help that feels continuous/strong/, not one-off.
 /br/
 /br/
-Don't worry - the old, good full-text search is here too.
+Don't worry - the old good full-text search is here too.
 {/description}
 {icon}lucide:brain{/icon}
 {link}$docs-search{/link}

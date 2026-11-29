@@ -1574,9 +1574,12 @@ function sanitizeInlineCodeBody(text: string): string {
     // rejoin snake_case split across spaces
     // e.g. `node _ modules` = `node_modules`
     .replace(/\b([a-zA-Z][a-z0-9]*)\s*_\s*([a-zA-Z][a-z0-9]*)\b/g, '$1_$2')
-    // drop orphan `_` before punctuation (markdown emphasis leak)
-    // e.g. `content._` = `content.`
-    .replace(/([a-zA-Z0-9])\s*_\s*([.!?])/g, '$1$2')
+    // drop orphan `_` glued to sentence punctuation (markdown emphasis leak)
+    // e.g. `content._` = `content.` (period then underscore)
+    .replace(/([.!?])_+(?=\s|$)/g, '$1')
+    // drop orphan `_` before punctuation when spaced
+    // e.g. `content _` + `.` = `content.`
+    .replace(/([a-zA-Z0-9]+)\s*_\s*([.!?])/g, '$1$2')
     // collapse padding from earlier repairs
     .replace(/\s{2,}/g, ' ')
     .trim();
@@ -1625,8 +1628,10 @@ function applyProseUnderscoreRules(text: string): string {
     const next = output
       // rejoin snake_case tokens split by the model (e.g. "node _ modules" = "node_modules")
       .replace(/\b([a-zA-Z][a-z0-9]*)\s*_\s*([a-zA-Z][a-z0-9]*)\b/g, '$1_$2')
-      // drop orphan underscore before sentence punctuation (e.g. "content._" = "content.")
-      .replace(/([a-zA-Z0-9])\s*_\s*([.!?])/g, '$1$2');
+      // drop orphan underscore glued after sentence punctuation (e.g. "content._" = "content.")
+      .replace(/([.!?])_+(?=\s|$)/g, '$1')
+      // drop orphan underscore before sentence punctuation when spaced
+      .replace(/([a-zA-Z0-9]+)\s*_\s*([.!?])/g, '$1$2');
     if (next === output) break;
     output = next;
   }

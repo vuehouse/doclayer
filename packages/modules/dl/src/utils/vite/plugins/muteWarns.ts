@@ -65,6 +65,8 @@ export function rollupCustomOnWarn(moduleOptions?: ModuleOptions, nativeOnWarn?:
       ) {
         return;
       }
+      // Suppress warnings about resolve without options, caused by the module dependency injection across the monorepo.
+      if (warning.code === 'THIS_RESOLVE_WITHOUT_OPTIONS') return;
       // Nuxt 4.5.x re-exports unused h3 symbols from @nuxt/nitro-server/dist/h3.mjs.
       // It's reported as an well-known issue: https://github.com/nuxt/nuxt/pull/35903
       if (warning.code === 'UNUSED_EXTERNAL_IMPORT' && /@nuxt\/nitro-server.*h3\.mjs/.test(warning.message)) return;

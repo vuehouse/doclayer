@@ -32,7 +32,7 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
     dl: { meta: appMetadata, schemaOrg: appSchemaOrg },
   } = utilCastItem<InitialAppConfig>(useAppConfig());
   const { seo: pageSeoMetaTags, schemaOrg: pageSchemaOrg } = pageMetadata;
-  const resolvedTitle = `${appMetadata?.tag ? `${appMetadata?.tag} | ` : ''}${pageMetadata?.title || appMetadata?.title}`;
+  const resolvedTitle = `${pageMetadata?.title || appMetadata?.title}${appMetadata?.tag ? ` | ${appMetadata?.tag}` : ''}`;
   const resolvedDescription = `${pageMetadata.description || appMetadata.description}`;
   const resolvedAppDomain = appDomain.endsWith('/') || appDomain === '/' ? appDomain.slice(0, -1) : `${appDomain}`;
   const resolvedPageURL = (pageSchemaOrg?.url || `${resolvedAppDomain}${route.fullPath}` || `${appDomain}`).replace(

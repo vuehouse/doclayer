@@ -6,6 +6,13 @@ import {
   utilEmailParser,
 } from '@vuehouse/dl/exports';
 
+const { DL_POSTHOG_TOKEN, DL_POSTHOG_OPT_OUT, DL_GA_TAG } = process.env as {
+  DL_POSTHOG_TOKEN: string;
+  DL_POSTHOG_OPT_OUT: 'development' | 'production';
+  NODE_ENV: string;
+  DL_GA_TAG: string;
+};
+
 /**
  * App Config
  *
@@ -30,11 +37,11 @@ export default defineDoclayerAppConfig({
       }),
       analytics: [
         gaAdapter('analytics-google', {
-          tag: process.env.DL_GA_TAG!,
+          tag: DL_GA_TAG,
         }),
         posthogAdapter('analytics-posthog', {
-          token: process.env.DL_POSTHOG_TOKEN!,
-          optOut: process.env.NODE_ENV !== 'production',
+          token: DL_POSTHOG_TOKEN,
+          optOut: DL_POSTHOG_OPT_OUT || 'development',
         }),
       ],
     },

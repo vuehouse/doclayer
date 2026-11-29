@@ -1,6 +1,6 @@
 <div align="center">
 
-<img style="width: 100%; max-width: 940px; height: auto;" alt="DocLayer — Smart Content Framework powered by Nuxt" src="https://doclayer.dev/promo.webp" />
+<img style="width: 100%; max-width: 940px; height: auto;" alt="DocLayer — The Smart Content Framework powered by Nuxt" src="https://doclayer.dev/promo.webp" />
 
 # DocLayer
 
@@ -9,8 +9,8 @@
 ![GitHub License](https://img.shields.io/github/license/vuehouse/doclayer?style=flat-round)
 [![Discord](https://img.shields.io/discord/1547187121180246046?style=flat-round)](https://discord.gg/EemSKTJvU)
 
-**Smart Content Framework powered by [Nuxt](https://nuxt.com).**  
-Write documentation, blog, and static content in Markdown. DocLayer does the rest.
+The **Smart Content Framework powered by [Nuxt](https://nuxt.com).**  
+Write documentation, blog, or any other static content in Markdown. DocLayer does the rest.
 
 [Documentation](https://doclayer.dev/docs) · [Changelog](https://github.com/vuehouse/doclayer/releases) · [Boilerplate](https://github.com/vuehouse/doclayer-bp) · [Discord](https://discord.gg/EemSKTJvU) · [Blog](https://doclayer.dev/blog)
 
@@ -45,8 +45,11 @@ You need **Node.js** `^20.22.0 || ^22.22.0` and **pnpm** `^10.34.5`. See the [in
 #### CLI
 
 ```bash
-pnpx @vuehouse/dl-cli init
+# Create new project on top of the Boilerplate Application
+pnpx @vuehouse/dl-cli@latest init
+# Enter the newly created project
 cd doclayer
+# Install dependencies and start the development server
 pnpm install && pnpm dev
 ```
 
@@ -68,6 +71,7 @@ export default defineNuxtConfig({
 ```
 
 Add an `app.config.ts` with `defineDoclayerAppConfig` for typed site configuration.
+
 Details: [installation](https://doclayer.dev/docs/getting-started/installation) and [configuration](https://doclayer.dev/docs/guidelines/configuration).
 
 ## Socials

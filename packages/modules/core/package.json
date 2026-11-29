@@ -1,6 +1,6 @@
 {
   "name": "@vuehouse/dl-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": "@vuehouse",
   "description": "Core Nuxt module, utilities, and composables for DocLayer (doclayer.dev)",
   "license": "MIT",
