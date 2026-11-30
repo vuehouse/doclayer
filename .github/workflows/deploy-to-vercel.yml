@@ -95,7 +95,7 @@ jobs:
       - name: Build Docs (apps/docs)
         env:
           DL_META_DOMAIN: ${{ vars.DL_META_DOMAIN }}
-          DL_META_ROBOTS: ${{ vars.DL_META_ROBOTS }}
+          DL_META_ROBOTS: ${{ vars.DL_META_ROBOTS || 'index, follow' }}
           DL_API_URL: ${{ vars.DL_API_URL }}
           DL_API_TOKEN: ${{ vars.DL_API_TOKEN }}
           DL_SEARCH_ASSISTANT: ${{ vars.DL_SEARCH_ASSISTANT }}
