@@ -32,10 +32,11 @@ jobs:
     runs-on: ubuntu-latest
     # Only deploy on:
     # - push to develop (unless commit message contains skip/bot/merge keywords)
-    # - workflow_dispatch on release/*, patch/*, feat/*, chore/*, or fix/*
+    # - workflow_dispatch on develop, release/*, patch/*, feat/*, chore/*, or fix/*
     if: >-
       (
-        !contains(github.event.head_commit.message, '--skip-deploy')
+        github.event_name == 'push'
+        && !contains(github.event.head_commit.message, '--skip-deploy')
         && (
           !contains(github.event.head_commit.message, 'bot')
           || contains(github.event.head_commit.message, 'vuehouse')
@@ -44,17 +45,15 @@ jobs:
         && !contains(github.event.head_commit.message, 'into develop')
         && !contains(github.event.head_commit.message, 'into release')
         && !contains(github.event.head_commit.message, 'into patch')
-        && (
-          github.ref == 'refs/heads/develop'
-          || startsWith(github.ref, 'refs/heads/release/')
-          || startsWith(github.ref, 'refs/heads/patch/')
-          || startsWith(github.ref, 'refs/tags/')
-        )
+        && github.ref == 'refs/heads/develop'
       )
       || (
         github.event_name == 'workflow_dispatch'
         && (
-          startsWith(github.ref, 'refs/heads/feat/')
+          github.ref == 'refs/heads/develop'
+          || startsWith(github.ref, 'refs/heads/release/')
+          || startsWith(github.ref, 'refs/heads/patch/')
+          || startsWith(github.ref, 'refs/heads/feat/')
           || startsWith(github.ref, 'refs/heads/chore/')
           || startsWith(github.ref, 'refs/heads/fix/')
         )
@@ -89,6 +88,8 @@ jobs:
           repositories: ${{ github.event.repository.name }}
 
       - name: Install dependencies
+        # env:
+        #   GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
         run: pnpm install --frozen-lockfile
 
       - name: Build Docs (apps/docs)
@@ -103,7 +104,7 @@ jobs:
           DL_VERCEL_PROJECT_NAME: ${{ vars.DL_VERCEL_PROJECT_NAME }}
           DL_VERCEL_ORG_ID: ${{ vars.DL_VERCEL_ORG_ID }}
           DL_POSTHOG_TOKEN: ${{ vars.DL_POSTHOG_TOKEN }}
-          DL_POSTHOG_OPT_OUT: ${{ (github.ref == 'refs/heads/develop' || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')) && 'production' || 'development' }}
+          DL_POSTHOG_OPT_OUT: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')) && 'production' || 'development' }}
           DL_GA_TAG: ${{ vars.DL_GA_TAG }}
           NUXT_PUBLIC_SITE_URL: ${{ vars.NUXT_PUBLIC_SITE_URL }}
           NODE_OPTIONS: --max-old-space-size=4096
@@ -122,7 +123,7 @@ jobs:
       - name: Deploy to Vercel (prebuilt app)
         id: deploy
         env:
-          PROD_FLAG: ${{ (github.ref == 'refs/heads/develop' || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')) && '--prod' || '' }}
+          PROD_FLAG: ${{ ((github.event_name == 'push' && github.ref == 'refs/heads/develop') || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')) && '--prod' || '' }}
           VERCEL_SUPPORT_LARGE_FUNCTIONS: 1
         run: |
           cd apps/docs
