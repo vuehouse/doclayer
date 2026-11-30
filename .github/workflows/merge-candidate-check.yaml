@@ -14,7 +14,7 @@ jobs:
           HEAD_REF: ${{ github.head_ref }}
         run: |
           case "$HEAD_REF" in
-            release/*|patch/*|sub/*)
+            release/*|patch/*|sub/*|hotfix/*)
               echo "OK: $HEAD_REF"
               ;;
             *)

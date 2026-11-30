@@ -2,7 +2,7 @@ name: Typecheck, Lint & Test
 
 on:
   pull_request:
-    branches: [develop, release/*, patch/*]
+    branches: [develop, release/*, patch/*, sub/*, hotfix/*]
 
 jobs:
   eslint-and-typecheck:
