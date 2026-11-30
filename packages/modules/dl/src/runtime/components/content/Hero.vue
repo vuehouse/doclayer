@@ -32,7 +32,7 @@ const ui = defineDoclayerComponentUi({
 });
 </script>
 <script setup lang="ts">
-import { computed, defineDoclayerComponentUi, useComponentUi, utilBooleanString } from '#imports';
+import { computed, defineDoclayerComponentUi, useComponentUi, usePathMarker, utilBooleanString } from '#imports';
 
 import type { StringifiedBoolean, UiProps } from '@vuehouse/dl/types';
 
@@ -64,8 +64,13 @@ const props = withDefaults(
   },
 );
 
+const { resolvePathData } = usePathMarker();
 const { resolvePropsUi } = useComponentUi();
 
+const resolvedCTALink =
+  props.ctaLink && props.ctaLink.startsWith('$')
+    ? resolvePathData(props.ctaLink, { source: 'DlHero', label: props.ctaLabel || 'Call Action' })
+    : { url: props.ctaLink };
 const isCtaAvailable = computed(() => props.ctaLink && props.ctaLabel && utilBooleanString(props.ctaType) !== false);
 const isLogoAvailable = computed(() => props.logoPath && props.logoPath.length !== 0);
 </script>
@@ -94,7 +99,7 @@ const isLogoAvailable = computed(() => props.logoPath && props.logoPath.length !
         <NuxtLink
           v-if="isCtaAvailable"
           :class="[$ui.link.base, ctaType === 'button' ? 'border-0 border-none!' : 'u-link-style']"
-          :to="ctaLink"
+          :to="resolvedCTALink?.url"
         >
           <NuxtButton
             v-if="ctaType === 'button'"
