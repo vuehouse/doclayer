@@ -88,13 +88,13 @@ const isLogoAvailable = computed(() => props.logoPath && props.logoPath.length !
           role="img"
         />
         <h1 :class="$ui.title.base">
-          <slot name="title" mdc-unwrap="p" />
+          <slot name="title" mdc-unwrap="p"></slot>
         </h1>
         <div :class="$ui.lead.base">
-          <slot name="lead" mdc-unwrap="p" />
+          <slot name="lead" mdc-unwrap="p"></slot>
         </div>
         <div :class="$ui.content.base">
-          <slot name="content" mdc-unwrap="p" />
+          <slot name="content" mdc-unwrap="p"></slot>
         </div>
         <NuxtLink
           v-if="isCtaAvailable"

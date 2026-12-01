@@ -47,10 +47,10 @@ const isSpaced = computed(() => (typeof props.spaced === 'string' ? props.spaced
   <DlWrapper v-slot="{ ui: $ui }" :ui="resolvePropsUi(props)" :lazy="utilBooleanString(lazy) || false">
     <div :class="['dl-heading', $ui.base, { 'mt-24!': isSpaced }]" aria-label="DlHeading">
       <component :is="headingLevel" :class="$ui.title.base">
-        <slot name="title" mdc-unwrap="p" />
+        <slot name="title" mdc-unwrap="p"></slot>
       </component>
       <p :class="$ui.description.base">
-        <slot name="description" mdc-unwrap="p" />
+        <slot name="description" mdc-unwrap="p"></slot>
       </p>
     </div>
   </DlWrapper>
