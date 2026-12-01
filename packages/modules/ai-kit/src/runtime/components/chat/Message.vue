@@ -81,10 +81,10 @@ function handleAssistantMessageTransition(messageRef: unknown, messageId: ChatMe
     :data-dl-message-id="message.id"
   >
     <template v-if="message.role === 'assistant' && part.type === 'hast'">
-      <DlRenderer :body="part.hast as MinimarkTreeNode" />
+      <DlRenderer :body="part.hast as MinimarkTreeNode"></DlRenderer>
       <div
         v-if="handleAssistantSourcePath(message).paths && message.meta?.confidence !== 'low'"
-        class="u-space-mt u-space-p u-border-radius u-border-color border border-dashed flex flex-col items-start justify-start gap-3 text-xs"
+        class="u-space-mt u-space-p u-border-radius u-border-color border border-dashed flex flex-col items-start justify-start gap-3 text-xs overflow-hidden"
       >
         <strong class="text-xs">{{ labels.sourcePathsTitle }}</strong>
         <div
@@ -93,7 +93,11 @@ function handleAssistantMessageTransition(messageRef: unknown, messageId: ChatMe
           class="flex items-center justify-start gap-2 w-100"
         >
           <Icon name="lucide:circle-arrow-right" class="opacity-80 w-4 h-4 shrink-0" />
-          <NuxtLink :to="path" class="u-link-style u-heading-overflow w-auto max-w-[90%]!" @click="emits('navigate')">
+          <NuxtLink
+            :to="path"
+            class="u-link-style u-heading-overflow max-w-[70%] sm:max-w-[90%] w-auto"
+            @click="emits('navigate')"
+          >
             {{ label }}
           </NuxtLink>
         </div>
