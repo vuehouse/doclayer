@@ -22,14 +22,16 @@ export const pageCollectionSchema = (z: Zod) =>
       ignore: optionalArray(z),
       navigation: z
         .object({
-          badge: z.union([
-            z.string(),
-            z.object({
-              label: z.string(),
-              type: z.enum(['note', 'alert', 'success', 'warning', 'error']).optional(),
-              glow: z.boolean().optional(),
-            }),
-          ]),
+          badge: z
+            .union([
+              z.string(),
+              z.object({
+                label: z.string(),
+                type: z.enum(['note', 'alert', 'success', 'warning', 'error']).optional(),
+                glow: z.boolean().optional(),
+              }),
+            ])
+            .optional(),
           label: optionalString(z),
           position: z.number().optional(),
         })
