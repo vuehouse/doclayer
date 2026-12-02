@@ -2,7 +2,7 @@ name: Build
 
 on:
   pull_request:
-    branches: [develop, release/*, patch/*]
+    branches: [develop, release/*, patch/*, sub/*, hotfix/*]
 
 jobs:
   build-for-feature-branch:
@@ -16,13 +16,6 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
-      # - name: Configure GitHub Packages auth
-      #   env:
-      #     GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
-      #   run: |
-      #     pnpm config set @vuehouse:registry https://npm.pkg.github.com
-      #     pnpm config set '//npm.pkg.github.com/:_authToken' "$GH_PACKAGES_TOKEN"
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -30,8 +23,6 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        # env:
-        # GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
         run: pnpm install --frozen-lockfile
 
       - name: Build Docs (apps/docs)

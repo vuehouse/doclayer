@@ -37,7 +37,7 @@ export default defineDoclayerModule({
           const parsedPath = utilSlugGen(fileName, 'path');
           // replace slashes with '-' for keys
           const parsedKey = parsedPath.replace(/\//g, '-');
-          if (!bannedCollections.includes(parsedKey)) pathMap[`$${parsedKey}`] = parsedPath as PathMapUrl;
+          if (!bannedCollections.includes(parsedKey)) pathMap[`$${parsedKey}`] = `/${parsedPath}` as PathMapUrl;
         }),
       );
       return logger.success(utilLogMessage([`Content path registry generated`]));

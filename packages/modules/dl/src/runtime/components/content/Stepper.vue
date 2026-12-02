@@ -116,7 +116,7 @@ function handleStepTitle(slotDefinition: string): SlotTransform {
           <h4 v-if="item.title" v-html="utilSafeHTML(utilMDtoHTML(item.title))" />
         </template>
         <template #description="{ item }">
-          <slot :name="item._rawSlot" />
+          <slot :name="item._rawSlot"></slot>
         </template>
       </NuxtStepper>
     </div>

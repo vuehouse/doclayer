@@ -31,7 +31,7 @@ withDefaults(
       <component :is="tag" aria-label="DlPrompter" v-html="utilSafeHTML(content)" />
     </template>
     <template v-else>
-      <slot />
+      <slot></slot>
     </template>
   </component>
 </template>

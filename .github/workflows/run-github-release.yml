@@ -27,13 +27,6 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
-      # - name: Configure GitHub Packages auth
-      #   env:
-      #     GH_PACKAGES_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
-      #   run: |
-      #     pnpm config set @vuehouse:registry https://npm.pkg.github.com
-      #     pnpm config set '//npm.pkg.github.com/:_authToken' "$GH_PACKAGES_TOKEN"
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:

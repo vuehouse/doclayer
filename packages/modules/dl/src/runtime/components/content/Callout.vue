@@ -10,14 +10,13 @@ import {
   defineDoclayerComponentUi,
   useComponentUi,
   useContentGuard,
-  useSlotsParser,
   utilBooleanString,
   utilCastItem,
   utilCSSVariable,
   utilMDtoHTML,
   utilSafeHTML,
 } from '#imports';
-import { computed, reactive, ref, useSlots } from 'vue';
+import { computed, reactive, ref } from 'vue';
 
 import type { CSSVariable, StringifiedBoolean, UiProps } from '@vuehouse/dl/types';
 
@@ -52,10 +51,6 @@ const props = withDefaults(
 );
 
 const { resolvePropsUi } = useComponentUi();
-
-const slots = useSlots();
-const parsedSlots = ref({ default: undefined });
-useSlotsParser(slots, parsedSlots);
 
 const isTitleAvailable = computed(() => (typeof props.title !== 'boolean' ? props.title !== 'false' : !props.title));
 const resolvedTitle = computed(() => props.type.at(0)!.toUpperCase() + props.type.slice(1));
@@ -104,7 +99,7 @@ const typeIcons = reactive<Record<Exclude<CalloutType, 'warn'>, [string, CSSVari
         <Icon :name="`lucide:${typeIcons[resolvedType][0]}`" :class="$ui.icon.base" />
         <h4 class="m-0!" v-html="utilSafeHTML(utilMDtoHTML(utilCastItem<string>(title) || resolvedTitle))" />
       </div>
-      <slot />
+      <slot></slot>
     </div>
   </DlWrapper>
 </template>

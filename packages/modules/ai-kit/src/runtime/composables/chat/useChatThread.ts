@@ -3,8 +3,8 @@ import { computed, ref, shallowRef } from 'vue';
 import { chatLabels } from '../../static/labels';
 import { clean } from '../../utils';
 
+import type { ChatContextUsage, ChatMessageEntity, ChatMessageText, ChatStatus, Meta } from '@vuehouse/dl-ai-kit/types';
 import type { Ref } from 'vue';
-import type { ChatContextUsage, ChatMessageEntity, ChatMessageText, ChatStatus, Meta } from '#types';
 import type { AssistantSession } from '../assistant/useAssistantSession';
 
 /**

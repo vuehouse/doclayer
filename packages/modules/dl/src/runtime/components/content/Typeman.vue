@@ -94,7 +94,7 @@ onMounted(() => utilWindowWidth(768) && utilBooleanString(props.disableOnMobile 
   <DlWrapper v-slot="{ ui: $ui }" :ui="resolvePropsUi(props)" :lazy="utilBooleanString(lazy) || false">
     <div :class="$ui.base" aria-label="DlHeroTypeman">
       <span :class="$ui.text.base">{{ displayedWord }}</span>
-      <div :class="$ui.cursor.base" />
+      <div :class="$ui.cursor.base"></div>
     </div>
   </DlWrapper>
 </template>

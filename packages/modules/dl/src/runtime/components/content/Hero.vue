@@ -32,7 +32,7 @@ const ui = defineDoclayerComponentUi({
 });
 </script>
 <script setup lang="ts">
-import { computed, defineDoclayerComponentUi, useComponentUi, utilBooleanString } from '#imports';
+import { computed, defineDoclayerComponentUi, useComponentUi, usePathMarker, utilBooleanString } from '#imports';
 
 import type { StringifiedBoolean, UiProps } from '@vuehouse/dl/types';
 
@@ -64,10 +64,19 @@ const props = withDefaults(
   },
 );
 
+const { resolvePathData } = usePathMarker();
 const { resolvePropsUi } = useComponentUi();
 
 const isCtaAvailable = computed(() => props.ctaLink && props.ctaLabel && utilBooleanString(props.ctaType) !== false);
 const isLogoAvailable = computed(() => props.logoPath && props.logoPath.length !== 0);
+const resolvedCTALink = {
+  url:
+    isCtaAvailable.value && props.ctaLink?.startsWith('$')
+      ? resolvePathData(props.ctaLink, { source: 'DlHero', label: props.ctaLabel || 'Call Action' })?.url
+      : props.ctaLink,
+};
+// TODO [next]: use app-based link component for handling links
+const resolvedCTALinkTarget = computed(() => (resolvedCTALink.url?.startsWith('http') ? '_blank' : undefined));
 </script>
 
 <template>
@@ -83,18 +92,19 @@ const isLogoAvailable = computed(() => props.logoPath && props.logoPath.length !
           role="img"
         />
         <h1 :class="$ui.title.base">
-          <slot name="title" mdc-unwrap="p" />
+          <slot name="title" mdc-unwrap="p"></slot>
         </h1>
         <div :class="$ui.lead.base">
-          <slot name="lead" mdc-unwrap="p" />
+          <slot name="lead" mdc-unwrap="p"></slot>
         </div>
         <div :class="$ui.content.base">
-          <slot name="content" mdc-unwrap="p" />
+          <slot name="content" mdc-unwrap="p"></slot>
         </div>
         <NuxtLink
           v-if="isCtaAvailable"
           :class="[$ui.link.base, ctaType === 'button' ? 'border-0 border-none!' : 'u-link-style']"
-          :to="ctaLink"
+          :target="resolvedCTALinkTarget"
+          :to="resolvedCTALink?.url"
         >
           <NuxtButton
             v-if="ctaType === 'button'"

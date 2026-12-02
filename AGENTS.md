@@ -2,6 +2,13 @@
 
 DocLayer is a modular toolkit/framework for building, styling, and managing technical documentation sites and blogs. This repository is the **DocLayer monorepo**: publishable Nuxt modules under `packages/modules/` and the reference docs app at `apps/docs` (`@vuehouse/dl-docs`).
 
+## Documented source
+
+This site writes about code that may not live in the docs app. Read that source before stating an API, a prop, or a behavior. Do not invent it from the docs page or from memory. Do not paste the source into the prompt; open the files the task needs.
+
+- Docs app: `apps/docs`
+- Documented source: `packages/modules/dl/` for `@vuehouse/dl`. When a page is about another module, use its folder under `packages/modules/` (`core`, `search`, `ai-kit`, `vercel`, etc.).
+
 ## Agent rules
 
 - Treat `packages/modules/dl/` as the source of truth for theme, schema, utilities, and content components shipped as `@vuehouse/dl`.

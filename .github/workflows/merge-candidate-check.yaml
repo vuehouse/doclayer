@@ -1,0 +1,24 @@
+name: Check Merge Candidate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    branches: [develop] # change to your merge target
+
+jobs:
+  check-merge-candidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Head must be release/*, patch/*, hotfix/* or sub/*
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$HEAD_REF" in
+            release/*|patch/*|hotfix/*|sub/*)
+              echo "OK: $HEAD_REF"
+              ;;
+            *)
+              echo "::error::Only release/*, patch/*, hotfix/* or sub/* may merge into this base (got: $HEAD_REF)."
+              exit 1
+              ;;
+          esac

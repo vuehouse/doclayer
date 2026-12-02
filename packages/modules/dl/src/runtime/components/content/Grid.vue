@@ -196,7 +196,7 @@ useContentGuard(!hasDefaultSlot && itemSlots.length === 0, {
             :key="`dl-grid-item-${item.name}`"
             :class="[$ui.item.base, alignClass[align], justifyClass[justify], item.position]"
           >
-            <slot :name="item.name" />
+            <slot :name="item.name"></slot>
           </div>
         </template>
       </template>

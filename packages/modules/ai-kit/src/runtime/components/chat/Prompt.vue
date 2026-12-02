@@ -3,7 +3,7 @@ import { ref } from 'vue';
 import { chatLabels } from '../../static/labels';
 
 import type { ChatPromptProps } from '@nuxt/ui/components/ChatPrompt.vue';
-import type { ChatContextUsage } from '#types';
+import type { ChatContextUsage } from '@vuehouse/dl-ai-kit/types';
 
 defineProps<{
   autofocus: boolean;
@@ -16,7 +16,7 @@ const emits = defineEmits<{
 }>();
 
 const promptUi = {
-  base: 'leading-7 text-sm! p-0!',
+  base: 'leading-7 max-md:text-sm! md:text-sm! p-0!',
   footer: 'min-h-[2rem] w-full',
 } satisfies ChatPromptProps['ui'];
 

@@ -40,12 +40,12 @@ See the full list in the [introduction](https://doclayer.dev/docs/getting-starte
 
 ### New project (recommended)
 
-You need **Node.js** `^20.22.0 || ^22.22.0` and **pnpm** `^10.34.5`. See the [installation guide](https://doclayer.dev/docs/getting-started/installation).
+You need **Node.js** `^22.22.0` and **pnpm** `^11.29.0`. See the [installation guide](https://doclayer.dev/docs/getting-started/installation).
 
 #### CLI
 
 ```bash
-# Create new project on top of the Boilerplate Application
+# Create new project on top of the DocLayer Boilerplate
 pnpx @vuehouse/dl-cli@latest init
 # Enter the newly created project
 cd doclayer
@@ -87,7 +87,7 @@ DocLayer is **free and open source** (MIT), maintained by [vue.house](https://vu
 - **[Early Supporter Program](https://doclayer.dev/docs/project/support)** - fund development and get early access to premium features as they ship.
 - **[GitHub Sponsors](https://github.com/sponsors/lukasborawski)** - one-time or recurring donations.
 - **[Open Collective](https://opencollective.com/vuehouse)** - community backing (launching soon).
-- **Questions or custom work** - [hello@vue.house](mailto:hello@vue.house).
+- **Questions or custom work** - [hello@vue.house](mailto:hello@vue.house) and/or [Discord](https://discord.gg/EemSKTJvU).
 
 Stars, issues, and thoughtful pull requests help too. Thank you for building with DocLayer.
 

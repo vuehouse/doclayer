@@ -33,14 +33,8 @@ export default defineDoclayerModule({
     // Try to set initial Nuxt config
     try {
       const nuxtConfig = nuxt.options;
-      const resolvedBaseURL = (nuxt.options.runtimeConfig.public.baseUrl ||
-        process.env.DL_META_DOMAIN ||
-        process.env.NUXT_PUBLIC_BASE_URL ||
-        '') as string;
       // Originate the Nuxt app configuration
-      // nuxtConfig.alias ??= {};
       nuxtConfig.app ??= {} as NonNullable<typeof nuxtConfig.app>;
-      nuxtConfig.app.baseURL ??= resolvedBaseURL;
       nuxtConfig.app.head ??= {};
       nuxtConfig.app.head.htmlAttrs ??= {};
       nuxtConfig.app.head.htmlAttrs.lang ??= 'en';
@@ -95,7 +89,9 @@ export default defineDoclayerModule({
         defineDoclayerSecurityPreset(),
       );
       utilCastItem<SchemaOrg>(nuxtConfig).site = {
-        url: resolvedBaseURL.replace('www.', '').replace(/^https?:\/\//, 'www.'),
+        url: (process.env.NUXT_PUBLIC_SITE_URL || process.env.DL_META_DOMAIN || '')
+          .replace('www.', '')
+          .replace(/^https?:\/\//, 'www.'),
       };
       // utilCastItem<{ icon: NuxtIconOptions }>(nuxtConfig).icon = externalModules['@nuxt/icon'].defaults;
       return logger.success(utilLogMessage([`Nuxt config initialized`]));

@@ -20,6 +20,22 @@ export const pageCollectionSchema = (z: Zod) =>
       title: z.string(),
       description: z.string(),
       ignore: optionalArray(z),
+      navigation: z
+        .object({
+          badge: z
+            .union([
+              z.string(),
+              z.object({
+                label: z.string(),
+                type: z.enum(['note', 'alert', 'success', 'warning', 'error']).optional(),
+                glow: z.boolean().optional(),
+              }),
+            ])
+            .optional(),
+          label: optionalString(z),
+          position: z.number().optional(),
+        })
+        .optional(),
       _local: z.record(z.string(), z.record(z.string(), z.string())),
       _seo: z
         .object({

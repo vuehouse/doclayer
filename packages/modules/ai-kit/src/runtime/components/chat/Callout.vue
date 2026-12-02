@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ChatCallout } from '#types';
+import type { ChatCallout } from '@vuehouse/dl-ai-kit/types';
 
 type CalloutAction = Exclude<ChatCallout['actions'][number], undefined>;
 
