@@ -16,7 +16,7 @@ const emits = defineEmits<{
 }>();
 
 const promptUi = {
-  base: 'leading-7 max-md:text-sm! md:text-sm! p-0!',
+  base: 'leading-7 max-md:text-base! md:text-sm! p-0!',
   footer: 'min-h-[2rem] w-full',
 } satisfies ChatPromptProps['ui'];
 
