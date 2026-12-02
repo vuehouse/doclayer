@@ -67,12 +67,12 @@ const props = withDefaults(
 const { resolvePathData } = usePathMarker();
 const { resolvePropsUi } = useComponentUi();
 
-const resolvedCTALink =
-  props.ctaLink && props.ctaLink.startsWith('$')
-    ? resolvePathData(props.ctaLink, { source: 'DlHero', label: props.ctaLabel || 'Call Action' })
-    : { url: props.ctaLink };
 const isCtaAvailable = computed(() => props.ctaLink && props.ctaLabel && utilBooleanString(props.ctaType) !== false);
 const isLogoAvailable = computed(() => props.logoPath && props.logoPath.length !== 0);
+const resolvedCTALink =
+  isCtaAvailable.value && props.ctaLink?.startsWith('$')
+    ? resolvePathData(props.ctaLink, { source: 'DlHero', label: props.ctaLabel || 'Call Action' })
+    : { url: props.ctaLink };
 </script>
 
 <template>
