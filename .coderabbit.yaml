@@ -12,6 +12,9 @@ reviews:
   poem: false
   high_level_summary: false
   high_level_summary_in_walkthrough: true
+  auto_approvals:
+    enabled: true
+    max_merge_risk: low
 
   merge_risk_instructions: |
     High: breaking module APIs, schema/navigation changes, CI/deploy edits, major deps without docs.
@@ -31,6 +34,8 @@ reviews:
     base_branches:
       - '^release/.*$'
       - '^patch/.*$'
+      - '^hotfix/.*$'
+      - '^sub/.*$'
     labels:
       - '!wip'
       - '!do-not-review'
