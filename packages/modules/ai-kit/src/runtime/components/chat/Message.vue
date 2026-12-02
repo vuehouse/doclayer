@@ -90,7 +90,7 @@ function handleAssistantMessageTransition(messageRef: unknown, messageId: ChatMe
         <div
           v-for="{ path, label } in handleAssistantSourcePath(message).paths"
           :key="`dl-assistant-source-path-${utilSlugGen(path, 'path')}`"
-          class="flex items-center justify-start gap-2 w-100"
+          class="flex items-center justify-start gap-2 max-w-full"
         >
           <Icon name="lucide:circle-arrow-right" class="opacity-80 w-4 h-4 shrink-0" />
           <NuxtLink
