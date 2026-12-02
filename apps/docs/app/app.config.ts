@@ -146,6 +146,11 @@ export default defineDoclayerAppConfig({
           label: 'Join DocLayer Discord',
           icon: 'discord',
         },
+        {
+          url: 'https://github.com/vue-house/doclayer',
+          label: 'DocLayer Github',
+          icon: 'github',
+        },
       ],
     },
     footerNav: {

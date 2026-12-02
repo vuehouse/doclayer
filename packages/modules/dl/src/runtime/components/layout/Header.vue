@@ -1,14 +1,5 @@
 <script setup lang="ts">
-import {
-  navigateTo,
-  useAppConfig,
-  useColorMode,
-  useImage,
-  useRoute,
-  useRuntimeConfig,
-  utilCastItem,
-  utilWindowWidth,
-} from '#imports';
+import { navigateTo, useAppConfig, useColorMode, useImage, useRoute, useRuntimeConfig, utilCastItem } from '#imports';
 import { useDlSearchPrepare } from '@vuehouse/dl-search/exports';
 import { computed, onMounted, ref, shallowRef, watch } from 'vue';
 
