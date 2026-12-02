@@ -33,14 +33,8 @@ export default defineDoclayerModule({
     // Try to set initial Nuxt config
     try {
       const nuxtConfig = nuxt.options;
-      const resolvedBaseURL = (nuxtConfig.runtimeConfig.public.baseUrl ||
-        process.env.NUXT_PUBLIC_BASE_URL ||
-        process.env.DL_META_DOMAIN ||
-        '') as string;
       // Originate the Nuxt app configuration
-      // nuxtConfig.alias ??= {};
       nuxtConfig.app ??= {} as NonNullable<typeof nuxtConfig.app>;
-      nuxtConfig.app.baseURL ??= resolvedBaseURL;
       nuxtConfig.app.head ??= {};
       nuxtConfig.app.head.htmlAttrs ??= {};
       nuxtConfig.app.head.htmlAttrs.lang ??= 'en';
