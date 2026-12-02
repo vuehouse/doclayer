@@ -53,6 +53,11 @@ jobs:
           github.ref == 'refs/heads/develop'
           || startsWith(github.ref, 'refs/heads/release/')
           || startsWith(github.ref, 'refs/heads/patch/')
+          || startsWith(github.ref, 'refs/heads/feat/')
+          || startsWith(github.ref, 'refs/heads/chore/')
+          || startsWith(github.ref, 'refs/heads/fix/')
+          || startsWith(github.ref, 'refs/heads/sub/')
+          || startsWith(github.ref, 'refs/heads/hotfix/')
         )
       )
     steps:
