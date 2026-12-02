@@ -5,6 +5,11 @@ description: Write or edit DocLayer Markdown content pages using MDC components,
 
 # Write a DocLayer content page
 
+When running in monorepo mode:
+
+- the content app location is: `apps/docs/`,
+- the source code that content app belongs to is: `packages/modules/dl/`.
+
 Read first:
 
 - `content/AGENTS.md`,

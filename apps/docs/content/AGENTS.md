@@ -16,6 +16,7 @@ For step-by-step page work, use the `write-doclayer-page` skill in `.agents/skil
   - `content/docs/02.guidelines/04.writing-content.md`
   - `content/docs/03.components/01.index.md`
 - One existing page in the same collection.
+- The source this site documents, from the repository root: `packages/modules/dl/` (or the matching folder under `packages/modules/` when the page is about another module). Read it before stating an API, a prop, or a behavior. See root `AGENTS.md`.
 - For step-by-step page work, use the `write-doclayer-content-page` skill in `.agents/skills/` (see root `AGENTS.md`).
 
 ## Hard rules
