@@ -193,7 +193,8 @@ async function handleTileAnimation() {
 }
 
 /**
- * Resolves a tile link. Literals pass through. `$path-marker` and `$path-marker|hash` use the path map.
+ * Resolves a tile link. Literals pass through.
+ * `$path-marker` and `$path-marker|hash` use the path map.
  *
  * @param link - Raw `{link}` value.
  * @returns URL ready for navigation, or `undefined` when the tile has no link.
@@ -218,6 +219,7 @@ function resolveTileLink(link: string | undefined): string | undefined {
  */
 function handleTileClick(link: Nullable<string>): ReturnType<typeof navigateTo> | undefined {
   if (!link) return;
+  console.log('link', link);
   return navigateTo(link, { external: link.startsWith('http') });
 }
 /**
