@@ -1,6 +1,6 @@
 {
   "name": "@vuehouse/dl-vercel",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "author": "@vuehouse",
   "description": "Vercel deployment module for DocLayer (doclayer.dev)",
   "license": "MIT",
