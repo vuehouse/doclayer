@@ -51,7 +51,7 @@ const pageBody = utilContentBody(pageData);
 if (pageBody) {
   const [seo, schemaOrg] = utilContentSeo(pageData);
   // Build SEO metadata dynamically
-  useDynamicHead({
+  await useDynamicHead({
     title: pageData.value.title,
     description: pageData.value.description,
     schemaOrg,

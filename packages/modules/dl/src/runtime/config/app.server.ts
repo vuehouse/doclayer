@@ -15,7 +15,7 @@ import type { AppConfig as InitialAppConfig, PathMap } from '@vuehouse/dl/types'
  * @param config
  */
 export default defineDoclayerAppConfig<
-  InitialAppConfig<'adapters' | 'inDocData' | 'headerIcons' | 'footerNav', false, false>
+  InitialAppConfig<'adapters' | 'inDocData' | 'headerIcons' | 'footerNav' | 'meta', false, false>
 >({
   dl: {
     _meta: {
@@ -100,7 +100,6 @@ export default defineDoclayerAppConfig<
         },
       ],
     },
-    meta: config.meta,
     schemaOrg: config.schemaOrg,
     llms: config.llms,
   },

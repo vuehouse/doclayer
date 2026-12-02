@@ -34,11 +34,11 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
   const { seo: pageSeoMetaTags, schemaOrg: pageSchemaOrg } = pageMetadata;
   const resolvedMetadata = {
     ...runtimeConfig.public.meta,
-    ...appMetadata,
+    ...(appMetadata || {}),
     ...pageSeoMetaTags,
   };
   const isLandingPage = ['landing', 'index-page', 'index'].includes(route.name as string);
-  const resolvedTitle = `${pageMetadata?.title || resolvedMetadata?.title}${appMetadata?.tag && !isLandingPage ? ` | ${appMetadata?.tag}` : ''}`;
+  const resolvedTitle = `${pageMetadata?.title || resolvedMetadata?.title}${resolvedMetadata?.tag && !isLandingPage ? ` | ${resolvedMetadata?.tag}` : ''}`;
   const resolvedDescription = `${pageMetadata?.description || resolvedMetadata.description}`;
   const resolvedAppDomain = appDomain.endsWith('/') || appDomain === '/' ? appDomain.slice(0, -1) : `${appDomain}`;
   const resolvedPageURL = (pageSchemaOrg?.url || `${resolvedAppDomain}${route.fullPath}` || `${appDomain}`).replace(
