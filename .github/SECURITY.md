@@ -11,21 +11,20 @@ Development branches may change without prior notice.
 | Version                                 | Supported        |
 | --------------------------------------- | ---------------- |
 | 0.1.x (latest on npm)                   | Yes              |
-| Older than 0.1.0                        | No               |
 | Unreleased `develop` / feature branches | Best effort only |
 
 ## Reporting a vulnerability
 
 **Do not** open a public GitHub issue for security problems (including dependency chains, leaked credentials, or exploit details).
 
-Please report privately using one of these:
+Please report privately using one of these channels:
 
 1. **GitHub (preferred):** open the repository **Security** tab and choose **Report a vulnerability** (private security advisory).
 2. **Email:** [hello@vue.house](mailto:hello@vue.house) with subject `DocLayer security` and enough detail to reproduce.
 
 Include when you can:
 
-- affected package or area (e.g. `@vuehouse/dl`, docs app, CLI),
+- affected package or area (e.g. `@vuehouse/dl`, docs app, CLI, etc.),
 - version or commit hash,
 - steps to reproduce and expected impact,
 - any suggested fix (optional).
