@@ -42,4 +42,9 @@ export default defineNuxtConfig({
     projectId: DL_VERCEL_PROJECT_ID,
     orgId: DL_VERCEL_ORG_ID,
   },
+  runtimeConfig: {
+    public: {
+      baseUrl: '/',
+    },
+  },
 });
