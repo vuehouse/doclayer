@@ -33,8 +33,8 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
   } = utilCastItem<InitialAppConfig>(useAppConfig());
   const { seo: pageSeoMetaTags, schemaOrg: pageSchemaOrg } = pageMetadata;
   const resolvedMetadata = {
-    ...appMetadata,
     ...runtimeConfig.public.meta,
+    ...appMetadata,
     ...pageSeoMetaTags,
   };
   const isLandingPage = ['landing', 'index-page', 'index'].includes(route.name as string);

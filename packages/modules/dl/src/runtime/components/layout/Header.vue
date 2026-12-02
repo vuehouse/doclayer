@@ -157,17 +157,6 @@ watch(
           class="hidden"
         />
       </div>
-      <div v-if="headerNav" class="col-span-6 hidden md:flex! items-center justify-center gap-4">
-        <NuxtLink
-          v-for="(link, index) of handleLinksReverse(resolvedLinks, ui?.headerNavReverse)"
-          :key="`dl-header-nav-link-${index}`"
-          :class="{ 'u-text-color-secondary!': handleActiveLink(link) }"
-          :to="link.url"
-          class="transition-all hover:u-text-color-secondary!"
-        >
-          {{ link.label }}
-        </NuxtLink>
-      </div>
       <div :class="headerNav ? 'col-span-8 md:col-span-3' : 'col-span-8'" class="flex items-center justify-end gap-4">
         <template v-if="isCollectionPage">
           <Icon class="lg:hidden focus:color-red-500" name="lucide:menu" @click="handleMenuShow" />
@@ -200,6 +189,17 @@ watch(
             "
           />
         </NuxtTooltip>
+      </div>
+      <div v-if="headerNav" class="col-span-6 hidden md:flex! items-center justify-center gap-4">
+        <NuxtLink
+          v-for="(link, index) of handleLinksReverse(resolvedLinks, ui?.headerNavReverse)"
+          :key="`dl-header-nav-link-${index}`"
+          :class="{ 'u-text-color-secondary!': handleActiveLink(link) }"
+          :to="link.url"
+          class="transition-all hover:u-text-color-secondary!"
+        >
+          {{ link.label }}
+        </NuxtLink>
       </div>
     </NuxtContainer>
   </header>
