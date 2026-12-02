@@ -1,7 +1,7 @@
 import { defineWebPage, useAppConfig, useHead, useRoute, useRuntimeConfig, useSchemaOrg, utilCastItem } from '#imports';
 
-import type { CollectionName, Collections, InitialAppConfig } from '@vuehouse/dl/types';
 import type { PageCollectionItemBase } from '@nuxt/content';
+import type { CollectionName, Collections, InitialAppConfig, RuntimeConfig } from '@vuehouse/dl/types';
 
 /** Extended page metadata type. */
 type MetaExtend = Pick<PageCollectionItemBase, 'title' | 'description'> & {
@@ -23,7 +23,7 @@ type MetaTagInsert = {
  */
 export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Meta) {
   const route = useRoute();
-  const runtimeConfig = useRuntimeConfig();
+  const runtimeConfig = utilCastItem<RuntimeConfig>(useRuntimeConfig());
   const appDomain =
     process.env.DL_META_DOMAIN ||
     (runtimeConfig?.public?.baseUrl as string) ||
@@ -32,14 +32,20 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
     dl: { meta: appMetadata, schemaOrg: appSchemaOrg },
   } = utilCastItem<InitialAppConfig>(useAppConfig());
   const { seo: pageSeoMetaTags, schemaOrg: pageSchemaOrg } = pageMetadata;
-  const resolvedTitle = `${pageMetadata?.title || appMetadata?.title}${appMetadata?.tag ? ` | ${appMetadata?.tag}` : ''}`;
-  const resolvedDescription = `${pageMetadata.description || appMetadata.description}`;
+  const resolvedMetadata = {
+    ...runtimeConfig.public.meta,
+    ...(appMetadata || {}),
+    ...pageSeoMetaTags,
+  };
+  const isLandingPage = ['landing', 'index-page', 'index'].includes(route.name as string);
+  const resolvedTitle = `${pageMetadata?.title || resolvedMetadata?.title}${resolvedMetadata?.tag && !isLandingPage ? ` | ${resolvedMetadata?.tag}` : ''}`;
+  const resolvedDescription = `${pageMetadata?.description || resolvedMetadata.description}`;
   const resolvedAppDomain = appDomain.endsWith('/') || appDomain === '/' ? appDomain.slice(0, -1) : `${appDomain}`;
   const resolvedPageURL = (pageSchemaOrg?.url || `${resolvedAppDomain}${route.fullPath}` || `${appDomain}`).replace(
     /\/$/,
     '',
   );
-  const resolvedCanonical = pageSeoMetaTags?.canonical || resolvedPageURL;
+  const resolvedCanonical = resolvedMetadata.canonical || resolvedPageURL;
   const defaultOGData = [
     {
       property: 'og:title',
@@ -51,7 +57,7 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
     },
     {
       property: 'og:locale',
-      content: pageSeoMetaTags?.locale || appMetadata.locale || 'en_US',
+      content: resolvedMetadata.locale || 'en_US',
     },
     {
       property: 'og:type',
@@ -114,19 +120,19 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
       },
       {
         name: 'keywords',
-        content: pageSeoMetaTags?.keywords || appMetadata.keywords,
+        content: resolvedMetadata.keywords,
       },
       {
         name: 'robots',
-        content: pageSeoMetaTags?.robots || appMetadata.robots,
+        content: resolvedMetadata.robots,
       },
       {
         name: 'author',
-        content: pageSeoMetaTags?.author || appMetadata.author,
+        content: resolvedMetadata.author,
       },
       {
         name: 'locale',
-        content: pageSeoMetaTags?.locale || appMetadata.locale || 'en_US',
+        content: resolvedMetadata.locale || 'en_US',
       },
       ...(pageOGData && pageOGData.length !== 0
         ? defaultOGData

@@ -15,7 +15,7 @@ const {
   },
 } = utilCastItem<InitialAppConfig>(useAppConfig());
 
-const resolvedTag = meta.tag || _meta.tag || 'DocLayer';
+const resolvedTag = meta?.tag || _meta.tag || 'DocLayer';
 const resolvedDomain = `https://${_meta.domain.includes('//') ? _meta.domain.split('//').at(1) : _meta.domain}`;
 // Gather right-side panel links
 const computedLinks = utilCastItem<ComputedRef<NavLink[]>>(computed(() => footerNav?.links || []));

@@ -1,5 +1,5 @@
 ---
-title: The Smart Content Framework powered by Nuxt
+title: DocLayer - The Smart Content Framework powered by Nuxt
 description: Write anything in Markdown, DocLayer handles the rest. Stunningly.
 sitemap:
   loc: https://doclayer.dev/

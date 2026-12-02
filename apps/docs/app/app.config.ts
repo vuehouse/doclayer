@@ -1,8 +1,8 @@
 import {
   defineDoclayerAppConfig,
   gaAdapter,
-  posthogAdapter,
   resendAdapter as newsletterAdapter,
+  posthogAdapter,
   utilEmailParser,
 } from '@vuehouse/dl/exports';
 
@@ -145,6 +145,11 @@ export default defineDoclayerAppConfig({
           url: 'https://discord.gg/EemSKTJvU',
           label: 'Join DocLayer Discord',
           icon: 'discord',
+        },
+        {
+          url: 'https://github.com/vue-house/doclayer',
+          label: 'DocLayer Github',
+          icon: 'github',
         },
       ],
     },

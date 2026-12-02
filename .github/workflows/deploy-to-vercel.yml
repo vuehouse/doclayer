@@ -31,20 +31,20 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     # Only deploy on:
-    # - push to develop (unless commit message contains skip/bot/merge keywords)
-    # - workflow_dispatch on develop, release/*, patch/*, feat/*, chore/*, or fix/*
+    # - push to develop, unless the commit opts out with --skip-deploy, is a GitHub [bot] change
+    #   (vuehouse and chore(release) still deploy), or is a merge into develop, release, or patch,
+    # - workflow_dispatch on develop, release/*, patch/*, sub/*, hotfix/*, feat/*, chore/*, or fix/*.
+    #
+    # Remark: match the [bot] identity, not the letters "bot", so words like "robots" still deploy.
     if: >-
       (
         github.event_name == 'push'
         && !contains(github.event.head_commit.message, '--skip-deploy')
-        && (
-          !contains(github.event.head_commit.message, 'bot')
-          || contains(github.event.head_commit.message, 'vuehouse')
-          || startsWith(github.event.head_commit.message, 'chore(release)')
-        )
+        && !contains(github.event.head_commit.message, '[bot]')
         && !contains(github.event.head_commit.message, 'into develop')
         && !contains(github.event.head_commit.message, 'into release')
         && !contains(github.event.head_commit.message, 'into patch')
+        && startsWith(github.event.head_commit.message, 'chore(release)')
         && github.ref == 'refs/heads/develop'
       )
       || (
@@ -53,11 +53,11 @@ jobs:
           github.ref == 'refs/heads/develop'
           || startsWith(github.ref, 'refs/heads/release/')
           || startsWith(github.ref, 'refs/heads/patch/')
-          || startsWith(github.ref, 'refs/heads/sub/')
-          || startsWith(github.ref, 'refs/heads/hotfix/')
           || startsWith(github.ref, 'refs/heads/feat/')
           || startsWith(github.ref, 'refs/heads/chore/')
           || startsWith(github.ref, 'refs/heads/fix/')
+          || startsWith(github.ref, 'refs/heads/sub/')
+          || startsWith(github.ref, 'refs/heads/hotfix/')
         )
       )
     steps:

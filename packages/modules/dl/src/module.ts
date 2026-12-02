@@ -1,5 +1,5 @@
 import { utilBooleanString, utilCastItem } from '#exports';
-import { modules } from '#exports/server';
+import { dlConfig, modules, utilSafeImport } from '#exports/server';
 import { addPlugin, addTypeTemplate, addVitePlugin, createResolver, defineNuxtModule, extendPages } from '@nuxt/kit';
 import { composeModuleMeta } from './utils/meta';
 import { registerDoclayerModules } from './utils/modules';
@@ -7,7 +7,7 @@ import { DL_DEV } from './utils/nitro';
 import { plugins as vitePlugins } from './utils/vite';
 
 import type { HookResult } from '@nuxt/schema';
-import type { ModuleOptions, RuntimeConfig } from '@vuehouse/dl/types';
+import type { AppConfig, ModuleOptions, RuntimeConfig } from '@vuehouse/dl/types';
 
 /**
  * DocLayer Module
@@ -36,12 +36,18 @@ export default defineNuxtModule<Partial<ModuleOptions>>({
     const { resolve: resolvePath } = createResolver(import.meta.url);
 
     /* CONFIGS */
-    nuxt.options.runtimeConfig.dl = moduleOptions as RuntimeConfig['dl'];
-    nuxt.options.runtimeConfig.public.baseUrl =
-      utilCastItem<{ baseUrl?: string }>(nuxt.options.runtimeConfig.public).baseUrl ??
-      process.env.NUXT_PUBLIC_BASE_URL ??
-      process.env.DL_META_DOMAIN ??
-      `http://localhost:${process.env.PORT || 3000}`;
+    nuxt.options.runtimeConfig.dl = moduleOptions as RuntimeConfig['dl']; // server-only
+    nuxt.hooks.hookOnce('module:before', async () => {
+      nuxt.options.runtimeConfig.public.baseUrl ??=
+        process.env.NUXT_PUBLIC_BASE_URL ??
+        process.env.DL_META_DOMAIN ??
+        `http://localhost:${process.env.PORT || 3000}`;
+      const { config } = await utilSafeImport<{ config: AppConfig['dl'] }>(
+        resolvePath(dlConfig.dirs.config, `app.client${moduleOptions.isDev ? '.ts' : '.js'}`),
+        { ts: true },
+      );
+      nuxt.options.runtimeConfig.public.meta = { ...config.meta };
+    });
 
     /* TYPES */
     addTypeTemplate({

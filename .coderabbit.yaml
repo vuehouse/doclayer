@@ -34,8 +34,6 @@ reviews:
     base_branches:
       - '^release/.*$'
       - '^patch/.*$'
-      - '^hotfix/.*$'
-      - '^sub/.*$'
     labels:
       - '!wip'
       - '!do-not-review'

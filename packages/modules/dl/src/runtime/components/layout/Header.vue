@@ -169,8 +169,29 @@ watch(
         </NuxtLink>
       </div>
       <div :class="headerNav ? 'col-span-8 md:col-span-3' : 'col-span-8'" class="flex items-center justify-end gap-4">
+        <NuxtTooltip
+          v-for="({ url, icon, label }, index) of handleLinksReverse(resolvedIcons, ui?.headerIconsReverse)"
+          :key="`dl-header-icon-link-${index}`"
+          :aria-describedby="`tooltip-header-icon-link-${index}`"
+          :aria-label="label"
+          :delay-duration="0"
+          :disabled="label?.length === 0"
+          :text="label"
+          role="tooltip"
+        >
+          <Icon
+            v-if="icon"
+            :id="`tooltip-header-icon-link-${index}`"
+            :name="icon"
+            class="hidden sm:block!"
+            @click="
+              navigateTo(url, {
+                external: url.startsWith('http'),
+              })
+            "
+          />
+        </NuxtTooltip>
         <template v-if="isCollectionPage">
-          <Icon class="lg:hidden focus:color-red-500" name="lucide:menu" @click="handleMenuShow" />
           <LazyLayoutChat
             v-if="isAssistantAvailable && isChatKitEnabled"
             :assistant-status="assistantStatus"
@@ -179,33 +200,20 @@ watch(
           <LazyLayoutSearch :dl-chat-kit="isChatKitEnabled" :assistant-status="assistantStatus" />
         </template>
         <LayoutThemeToggle />
-        <NuxtTooltip
-          v-for="({ url, icon, label }, index) of handleLinksReverse(resolvedIcons, ui?.headerIconsReverse)"
-          :key="`dl-header-icon-link-${index}`"
-          :delay-duration="0"
-          :aria-label="label"
-          :text="label"
-          :aria-describedby="`tooltip-header-icon-link-${index}`"
-          :disabled="label?.length === 0"
-          role="tooltip"
-        >
-          <Icon
-            v-if="icon"
-            :id="`tooltip-header-icon-link-${index}`"
-            :name="icon"
-            @click="
-              navigateTo(url, {
-                external: url.startsWith('http'),
-              })
-            "
-          />
-        </NuxtTooltip>
+        <Icon
+          v-if="isCollectionPage"
+          class="lg:hidden focus:color-red-500"
+          name="lucide:menu"
+          @click="handleMenuShow"
+        />
       </div>
     </NuxtContainer>
   </header>
 </template>
 
 <style lang="css" scoped>
+@import '@vuehouse/dl/styles/utilities.css';
+
 header div .iconify {
   @apply w-[v-bind(ui.headerIconSize)]! h-[v-bind(ui.headerIconSize)]!;
 }

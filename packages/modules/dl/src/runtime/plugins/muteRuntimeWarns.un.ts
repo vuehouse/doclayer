@@ -10,9 +10,9 @@ import { defineNuxtPlugin, useCurrentInstance, utilLogger, utilObjectParser, uti
  */
 export default defineNuxtPlugin({
   name: 'doclayer:mute-runtime-warns',
-  setup(nuxtApp) {
+  setup(nuxt) {
     // Set the overridden Vue warn handler
-    nuxtApp.vueApp.config.warnHandler = setCustomWarnHandler;
+    nuxt.vueApp.config.warnHandler = setCustomWarnHandler;
     const originalWarn = console.warn;
     console.warn = async (...args) => {
       const messages = args;
