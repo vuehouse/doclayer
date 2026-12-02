@@ -36,12 +36,11 @@ export default defineNuxtModule<Partial<ModuleOptions>>({
     const { resolve: resolvePath } = createResolver(import.meta.url);
 
     /* CONFIGS */
-    nuxt.options.runtimeConfig.dl = moduleOptions as RuntimeConfig['dl'];
-    nuxt.options.runtimeConfig.public.baseUrl =
-      utilCastItem<{ baseUrl?: string }>(nuxt.options.runtimeConfig.public).baseUrl ??
-      process.env.NUXT_PUBLIC_BASE_URL ??
-      process.env.DL_META_DOMAIN ??
-      `http://localhost:${process.env.PORT || 3000}`;
+    nuxt.options.runtimeConfig.dl = moduleOptions as RuntimeConfig['dl']; // server-only
+    nuxt.options.runtimeConfig.public.baseUrl ??=
+      process.env.NUXT_PUBLIC_BASE_URL ?? process.env.DL_META_DOMAIN ?? `http://localhost:${process.env.PORT || 3000}`;
+    const { config } = await import(`./runtime/config/app.client${nuxt.options.dev ? '.ts' : '.js'}`);
+    nuxt.options.runtimeConfig.public.meta = { ...config.meta };
 
     /* TYPES */
     addTypeTemplate({

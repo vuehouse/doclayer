@@ -239,10 +239,7 @@ type DocLayerConfig<
      * @see {@link https://doclayer.dev/docs/guidelines/defining-metadata}
      * @see {@link https://nuxt.com/docs/4.x/api/composables/use-head}
      */
-    meta: Record<
-      'title' | 'description' | 'keywords' | 'author' | 'robots' | 'tag' | 'locale' | `og:${string}`,
-      string
-    >;
+    meta: Meta;
     /**
      * Schema.org metadata.
      *
@@ -265,9 +262,7 @@ type DocLayerConfig<
   IsOptional,
   IsModule
 >;
-/**
- * Keys of the DocLayer primary config.
- */
+/** Keys of the DocLayer primary config. */
 export type DocLayerConfigKeys = keyof DocLayerConfig;
 /**
  * App (in-module) Config. Contains all in-app configuration.
@@ -466,6 +461,26 @@ export type ModuleOptions = {
   adapterData?: Record<string, Record<string, unknown>>;
 };
 /**
+ * Meta information for the runtime configuration.
+ * @see {@link https://doclayer.dev/docs/guidelines/configuration#dlmeta}
+ * @see {@link https://doclayer.dev/docs/guidelines/defining-metadata}
+ * @see {@link https://nuxt.com/docs/4.x/api/composables/use-head}
+ */
+export type Meta = Partial<
+  Record<
+    | 'title'
+    | 'description'
+    | 'keywords'
+    | 'author'
+    | 'robots'
+    | 'tag'
+    | 'locale'
+    | `og:${string}`
+    | `twitter:${string}`,
+    string
+  >
+>;
+/**
  * Runtime configuration.
  * Used to extend the runtime configuration with the module options.
  */
@@ -480,6 +495,7 @@ export type RuntimeConfig = {
   dl: ModuleOptions;
   public: {
     baseUrl: string;
+    meta: Meta;
   };
 };
 

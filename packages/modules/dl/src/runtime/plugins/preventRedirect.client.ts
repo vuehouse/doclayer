@@ -16,13 +16,13 @@ import { defineNuxtPlugin } from '#imports';
 export default defineNuxtPlugin({
   name: 'doclayer:prevent-redirects',
   order: -100,
-  setup(nuxtApp) {
-    if (!import.meta.client || !nuxtApp.payload?.path) return;
+  setup(nuxt) {
+    if (!import.meta.client || !nuxt.payload?.path) return;
     const { pathname, search, hash } = globalThis.location;
     if (!hash) return;
 
-    const payloadPath = String(nuxtApp.payload.path).split(/[?#]/)?.at(0)?.replace(/\/$/, '') || '/';
+    const payloadPath = String(nuxt.payload.path).split(/[?#]/)?.at(0)?.replace(/\/$/, '') || '/';
     const locationPath = pathname.replace(/\/$/, '') || '/';
-    if (payloadPath === locationPath) nuxtApp.payload.path = `${pathname}${search}${hash}`;
+    if (payloadPath === locationPath) nuxt.payload.path = `${pathname}${search}${hash}`;
   },
 });

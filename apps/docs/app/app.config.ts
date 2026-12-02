@@ -1,8 +1,8 @@
 import {
   defineDoclayerAppConfig,
   gaAdapter,
-  posthogAdapter,
   resendAdapter as newsletterAdapter,
+  posthogAdapter,
   utilEmailParser,
 } from '@vuehouse/dl/exports';
 
