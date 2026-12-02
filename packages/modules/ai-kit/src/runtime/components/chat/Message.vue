@@ -93,11 +93,7 @@ function handleAssistantMessageTransition(messageRef: unknown, messageId: ChatMe
           class="flex items-center justify-start gap-2 max-w-full"
         >
           <Icon name="lucide:circle-arrow-right" class="opacity-80 w-4 h-4 shrink-0" />
-          <NuxtLink
-            :to="path"
-            class="u-link-style u-heading-overflow max-w-[70%] sm:max-w-[90%] w-auto"
-            @click="emits('navigate')"
-          >
+          <NuxtLink :to="path" class="u-link-style u-heading-overflow max-w-[90%] w-auto" @click="emits('navigate')">
             {{ label }}
           </NuxtLink>
         </div>
