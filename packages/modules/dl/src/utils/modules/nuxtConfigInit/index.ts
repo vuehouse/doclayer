@@ -95,7 +95,7 @@ export default defineDoclayerModule({
         defineDoclayerSecurityPreset(),
       );
       utilCastItem<SchemaOrg>(nuxtConfig).site = {
-        url: (process.env.DL_META_DOMAIN || process.env.NUXT_PUBLIC_SITE_URL || '')
+        url: (process.env.NUXT_PUBLIC_SITE_URL || process.env.DL_META_DOMAIN || '')
           .replace('www.', '')
           .replace(/^https?:\/\//, 'www.'),
       };
