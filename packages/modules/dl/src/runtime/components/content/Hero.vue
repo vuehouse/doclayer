@@ -69,10 +69,14 @@ const { resolvePropsUi } = useComponentUi();
 
 const isCtaAvailable = computed(() => props.ctaLink && props.ctaLabel && utilBooleanString(props.ctaType) !== false);
 const isLogoAvailable = computed(() => props.logoPath && props.logoPath.length !== 0);
-const resolvedCTALink =
-  isCtaAvailable.value && props.ctaLink?.startsWith('$')
-    ? resolvePathData(props.ctaLink, { source: 'DlHero', label: props.ctaLabel || 'Call Action' })
-    : { url: props.ctaLink };
+const resolvedCTALink = {
+  url:
+    isCtaAvailable.value && props.ctaLink?.startsWith('$')
+      ? resolvePathData(props.ctaLink, { source: 'DlHero', label: props.ctaLabel || 'Call Action' })?.url
+      : props.ctaLink,
+};
+// TODO [next]: use app-based link component for handling links
+const resolvedCTALinkTarget = computed(() => (resolvedCTALink.url?.startsWith('http') ? '_blank' : undefined));
 </script>
 
 <template>
@@ -99,6 +103,7 @@ const resolvedCTALink =
         <NuxtLink
           v-if="isCtaAvailable"
           :class="[$ui.link.base, ctaType === 'button' ? 'border-0 border-none!' : 'u-link-style']"
+          :target="resolvedCTALinkTarget"
           :to="resolvedCTALink?.url"
         >
           <NuxtButton
