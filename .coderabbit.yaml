@@ -10,6 +10,8 @@ tone_instructions: |
 reviews:
   profile: chill
   poem: false
+  high_level_summary: false
+  high_level_summary_in_walkthrough: false
 
   merge_risk_instructions: |
     High: breaking module APIs, schema/navigation changes, CI/deploy edits, major deps without docs.
