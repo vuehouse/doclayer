@@ -40,7 +40,7 @@ See the full list in the [introduction](https://doclayer.dev/docs/getting-starte
 
 ### New project (recommended)
 
-You need **Node.js** `^20.22.0 || ^22.22.0` and **pnpm** `^11.29.0`. See the [installation guide](https://doclayer.dev/docs/getting-started/installation).
+You need **Node.js** `^22.22.0` and **pnpm** `^11.29.0`. See the [installation guide](https://doclayer.dev/docs/getting-started/installation).
 
 #### CLI
 
