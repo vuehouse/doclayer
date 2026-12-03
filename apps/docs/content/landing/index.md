@@ -38,7 +38,7 @@ npx @vuehouse/dl-cli@latest init
 # enter the project's directory
 cd doclayer
 # install dependencies and run the application
-npm install && npm dev
+npm install && npm run dev
 ```
 
 ```bash
