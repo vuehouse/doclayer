@@ -6,7 +6,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@vuehouse/dl?style=flat-round)](https://www.npmjs.com/package/@vuehouse/dl)
 [![NPM Downloads](https://img.shields.io/npm/dm/@vuehouse/dl?style=flat-round)](https://www.npmjs.com/package/@vuehouse/dl)
-![GitHub License](https://img.shields.io/github/license/vuehouse/doclayer?style=flat-round)
+[![GitHub License](https://img.shields.io/github/license/vuehouse/doclayer?style=flat-round)](https://github.com/vuehouse/doclayer/blob/main/LICENSE)
 [![Discord](https://img.shields.io/discord/1547187121180246046?style=flat-round)](https://discord.gg/EemSKTJvU)
 
 The **Smart Content Framework powered by [Nuxt](https://nuxt.com).**  
