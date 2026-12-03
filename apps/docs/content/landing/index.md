@@ -21,7 +21,7 @@ Let's **Make Writing** :dl-typeman[Documentation Fun]{words="Documentation Fun, 
 
 #content
 
-::dl-code{tabs="terminal.sh" lazy="true"}
+::dl-code{tabs="pnpm, npm, bun" lazy="true"}
 
 ```bash
 # create a new project
@@ -29,7 +29,25 @@ pnpx @vuehouse/dl-cli@latest init
 # enter the project's directory
 cd doclayer
 # install dependencies and run the application
-pnpm i && pnpm dev
+pnpm install && pnpm dev
+```
+
+```bash
+# create a new project
+npx @vuehouse/dl-cli@latest init
+# enter the project's directory
+cd doclayer
+# install dependencies and run the application
+npm install && npm dev
+```
+
+```bash
+# create a new project
+bunx @vuehouse/dl-cli@latest init
+# enter the project's directory
+cd doclayer
+# install dependencies and run the application
+bun install && bun dev
 ```
 
 #ui
