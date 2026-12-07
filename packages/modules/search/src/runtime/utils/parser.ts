@@ -146,7 +146,6 @@ export async function generateContentFromParsedAST(
                               .replace(/\s+/g, ' ')
                               .trim();
                             if (title) {
-                              // TODO: consider collection title with meta object and adding it on the last step (L:230)
                               contentBlock['content'][pageHeadingLevel] =
                                 (contentBlock['content'][pageHeadingLevel] || '') + `[meta:title="${title}"] `;
                             }
@@ -164,10 +163,24 @@ export async function generateContentFromParsedAST(
                           collectTooltips(astBlock, pageHeadingLevel, contentBlock, defExclusions);
                           return;
                         }
+                        if (blockType === 'dl-renderer') {
+                          collectRenderer(astBlock, pageHeadingLevel, contentBlock, sharedContent, defExclusions);
+                          return;
+                        }
                         astBlock.forEach((insert, insertIndex) => {
                           if (insertIndex === 0) return;
-                          // Skip tag/props so the tag name (e.g. `code`) is never treated as content.
+                          // Skip props object so the tag such as `code` is never treated as content.
                           if (insertIndex === 1 && insert && typeof insert === 'object' && !Array.isArray(insert)) {
+                            // Visible `dl-link` `label` lives on props object, not the `$marker` child, or default slot.
+                            const label = (insert as Record<string, unknown>).label;
+                            if (
+                              typeof label === 'string' &&
+                              label.trim() &&
+                              !defExclusions?.includes(<string>blockType)
+                            ) {
+                              contentBlock['content'][pageHeadingLevel] =
+                                (contentBlock['content'][pageHeadingLevel] || '') + `${label.trim()} `;
+                            }
                             return;
                           }
                           // Initialize the transformed insert
@@ -213,19 +226,6 @@ export async function generateContentFromParsedAST(
                           // If insert is not an excluded content type, add it to the content block.
                           // TODO: add similar checkup for the custom links `pathMap` labels, these are not exist in the final render
                           if (!defExclusions?.includes(<string>blockType)) {
-                            // resolve shared components
-                            if (
-                              blockType === 'dl-renderer' &&
-                              /[a-z]+:/.test(transformedInsert) &&
-                              sharedContent &&
-                              Object.keys(sharedContent as Record<string, string>).length !== 0
-                            ) {
-                              const sharedComponent = transformedInsert.replace(/rref:/g, '');
-                              if (!sharedComponent || !sharedContent[sharedComponent]) return;
-                              transformedInsert = transformedInsert
-                                .replace(new RegExp(`rref:${sharedComponent}`, 'g'), sharedContent[sharedComponent])
-                                .replace(/rref:/g, '');
-                            }
                             // Collect content for the dedicated page section (block) by heading ID
                             contentBlock['content'][pageHeadingLevel] =
                               (contentBlock['content'][pageHeadingLevel] || '') +
@@ -500,6 +500,35 @@ function collectTooltips(
   trigger = trigger.replace(/\s+/g, ' ').trim();
   if (!trigger) return;
   contentBlock['content'][pageHeadingLevel] = (contentBlock['content'][pageHeadingLevel] || '') + `${trigger} `;
+}
+/**
+ * Injects indexed text from shared `_shared` snippets; never emits raw `rref:*` slot names.
+ *
+ * @param astBlock - `dl-renderer` node.
+ * @param pageHeadingLevel - Active heading bucket for content.
+ * @param contentBlock - Mutable content block receiving searchable text.
+ * @param sharedContent - Flattened shared collection from the first parser pass.
+ * @param defExclusions - Definition exclusions from module options.
+ */
+function collectRenderer(
+  astBlock: Block['value'],
+  pageHeadingLevel: keyof ContentBlock['content'],
+  contentBlock: ContentBlock,
+  sharedContent: ParserInput['sharedContent'],
+  defExclusions: Exclusions['def'],
+): void {
+  if (defExclusions?.includes('dl-renderer')) return;
+  if (!sharedContent || typeof sharedContent !== 'object' || Array.isArray(sharedContent)) return;
+  if (Object.keys(sharedContent).length === 0) return;
+
+  astBlock.forEach((insert, insertIndex) => {
+    if (insertIndex < 2 || typeof insert !== 'string' || !insert.startsWith('rref:')) return;
+    const resolvedComponent = sharedContent[insert.slice('rref:'.length)]?.trim();
+    if (!resolvedComponent) return;
+
+    contentBlock['content'][pageHeadingLevel] =
+      (contentBlock['content'][pageHeadingLevel] || '') + `${resolvedComponent} `;
+  });
 }
 /**
  * Collects prompts from `dl-prompter` nodes into section meta prompts without adding body content.
