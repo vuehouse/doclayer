@@ -216,24 +216,22 @@ async function collectOverlappedTabs(): Promise<OverlappedTabsCollection> {
   const tabs: OverlappedTabsCollection = [];
   const actionsWidth = actionsRef.value?.getBoundingClientRect().width || 0;
   // Call selector iteration only one per component
-  isTabsAvailable.value &&
-    document &&
-    document.querySelectorAll(`[data-dl-type="tabs"]`).forEach(async ($tabs) => {
-      const tabsWidth = $tabs.getBoundingClientRect().width;
-      const tabsCalculatedWidth = shallowRef(0);
-      // Iterate over each tab children
-      $tabs.children &&
-        (await utilAsyncMap<HTMLElement>(utilCastItem<HTMLElement[]>(Array.from($tabs.children)), (tab, index) => {
-          const tabWidth = tab.getBoundingClientRect().width;
-          tabsCalculatedWidth.value += tabWidth;
-          // Check if the total width of tabs exceeds the available width (code block width).
-          if (tabsCalculatedWidth.value + (actionsWidth || 0) * 4 > tabsWidth) {
-            // Hide the tab
-            tab.style.display = 'none';
-            tabs.push({ html: tab, index });
-          }
-        }));
-    });
+  if (!(isTabsAvailable.value || document) || !tabsRef.value) return [];
+  const $tabs = tabsRef.value;
+  const tabsWidth = $tabs.getBoundingClientRect().width;
+  const tabsCalculatedWidth = shallowRef(0);
+  // Iterate over each tab children
+  $tabs.children &&
+    (await utilAsyncMap<HTMLElement>(utilCastItem<HTMLElement[]>(Array.from($tabs.children)), (tab, index) => {
+      const tabWidth = tab.getBoundingClientRect().width;
+      tabsCalculatedWidth.value += tabWidth;
+      // Check if the total width of tabs exceeds the available width (code block width).
+      if (tabsCalculatedWidth.value + actionsWidth * 3 > tabsWidth) {
+        // Hide the tab
+        tab.style.display = 'none';
+        tabs.push({ html: tab, index });
+      }
+    }));
   // Return final overlapped tabs collection
   return tabs;
 }
@@ -403,17 +401,17 @@ function applyContainerMaxHeight() {
  */
 function handleDOMCalculations() {
   getCodeNodes();
-  buildOverlappedTabsSlot();
   utilBooleanString(props.lazy)
     ? setTimeout(
         // Timeout is used to avoid race condition with the DOM calculations, while component is lazy loaded.
         () => {
+          buildOverlappedTabsSlot();
           applyContainerMaxHeight();
           displayHeightChangeButton();
         },
         Number(props.renderTimeout) || moduleOptions.value.baseTimeout,
       )
-    : nextTick(() => (applyContainerMaxHeight(), displayHeightChangeButton()));
+    : nextTick(() => (buildOverlappedTabsSlot(), applyContainerMaxHeight(), displayHeightChangeButton()));
 }
 
 // Track changes in the container max height, include props updates through the `usePropsExtender` composable.

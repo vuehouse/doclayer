@@ -6,7 +6,7 @@ _seo:
   og:image: https://doclayer.dev/og-promo.jpg
 ---
 
-:dl-image[/og.jpg]{:iui='{"image": "p-0! border-0"}' alt="DocLayer.dev - The Smart Content Framework powered by Nuxt"}
+:dl-image[/og-logo-01.jpg]{:iui='{"image": "p-0! border-0"}' alt="DocLayer.dev - The Smart Content Framework powered by Nuxt"}
 
 **:dl-link[$lukas-borawski-github]{label="Lukas Borawski"}** · 18.11.2026 · :span[Share this article on: :dl-link[$dl-twitter], :dl-link[$dl-bluesky]]
 
@@ -46,9 +46,9 @@ The Assistant runs **locally and privately**, and it works well for everyday con
 
 OK, let's circle back, because that short take that we did above is not the whole picture. **What you get today is a full, feature-packed framework** that you can spin up and build on right away. You start from a **static-first, secure foundation** and sensible defaults, then layer on what you might need most: **registry-based, fully-cached internal links**, **reusable fragments**, richer code, informative and promotional-oriented content blocks, with **automatic and smart layout transformations**. Presentation and polish are baked in: **theming**, full **responsiveness**, fonts and image handling, **SEO** and **GEO**, so your content stays discoverable for humans and generative tools alike. When you outgrow defaults, **utilities**, **adapters**, and straightforward **extensibility** let you develop the app without fighting the base and basics, plus - obviously - **intelligent search** when you want retrieval over the whole corpus. Deployment ready, easy to maintain, and ready to scale.
 
-:dl-image[/og-promo.jpg]{:iui='{"image": "p-0! border-0"}' caption="Some of the DocLayer's built-in features" alt="DocLayer.dev - The Smart Content Framework powered by Nuxt"}
+:dl-image[/promo-grid.webp]{:iui='{"image": "p-0! border-0"}' caption="Some of the DocLayer's built-in features" alt="DocLayer.dev - The Smart Content Framework powered by Nuxt"}
 
-Although, it's already a lot, it's still only the beginning. The roadmap is ambitious: an **intuitive, highly customizable, performant platform** for almost any static content, with **technical documentation** at the center of what we optimize for. All of this, supported by subtle, AI-powered functionalities for performance, fun and joy, derived from writing and reading content.
+Although, it's already a lot, it's still only the beginning. The roadmap is ambitious: an **intuitive, highly customizable, performant platform** for almost any static content, with **technical documentation** at the center of what we optimize for. Ultimately, **whether it's written by you or your agent**, we aim to keep it as universal as possible - so let's take fun and joy from writing and reading content.
 
 ## The Future
 
