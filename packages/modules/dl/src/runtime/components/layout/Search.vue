@@ -8,6 +8,7 @@ import {
   useNavigationData,
   useRoute,
   useURLResolver,
+  utilShortcut,
   utilCastItem,
   utilCollectionName,
   utilMDtoHAST,
@@ -15,6 +16,7 @@ import {
   utilSafeHTML,
   utilWindowWidth,
 } from '#imports';
+import { shortcutsMeta } from '@vuehouse/dl-core/utils';
 import { useDlSearch } from '@vuehouse/dl-search/exports';
 import { computed, nextTick, ref, shallowRef, toValue, useTemplateRef, watch } from 'vue';
 
@@ -320,15 +322,33 @@ function detectSearchResultURL(url: string | undefined): ResultFromSearch['url']
     stem: _page, // used as the replacement
   };
 }
-
+/**
+ * Handles the opening/closing of the search modal.
+ */
+function handleModalOpen(event: Event | boolean = true) {
+  modal.value = typeof event === 'boolean' ? event : !modal.value;
+  if (modal.value && isAssistantEnabled.value) isAssistantEnabled.value = false;
+  searchInput.value = '';
+  searchResults.value = [];
+}
 /**
  * Handles the keydown event to open and close the Search Modal\.
  * It's built natively since Nuxt's `useShortcut` doesn't work well on returning focus event.
  */
-globalThis.document?.addEventListener('keydown', (event) => {
-  if (event.key === 'i' && event.metaKey) initializeAssistant();
-  if (event.key === 'k' && event.metaKey) handleModalOpen();
-  if (event.key === 'Escape' && modal.value) handleModalOpen(false);
+utilShortcut({
+  eventType: 'keydown',
+  shortcut: 'assistantOpen',
+  fallback: () => initializeAssistant(),
+});
+utilShortcut({
+  eventType: 'keydown',
+  shortcut: 'searchOpen',
+  fallback: () => handleModalOpen(),
+});
+utilShortcut({
+  eventType: 'keydown',
+  shortcut: 'escape',
+  fallback: () => handleModalOpen(false),
 });
 
 // Set the visibility state of the modal
@@ -350,15 +370,6 @@ const modalUi = {
   content: 'u-background-blur! u-border-color shadow-xl light:shadow-gray-300 dark:shadow-black overflow-visible!',
   overlay: 'light:bg-white/70 dark:bg-black/70',
 };
-/**
- * Handles the opening/closing of the search modal.
- */
-function handleModalOpen(event: Event | boolean = true) {
-  modal.value = typeof event === 'boolean' ? event : !modal.value;
-  if (modal.value && isAssistantEnabled.value) isAssistantEnabled.value = false;
-  searchInput.value = '';
-  searchResults.value = [];
-}
 </script>
 
 <template>
@@ -370,11 +381,17 @@ function handleModalOpen(event: Event | boolean = true) {
     :title="modalMetadata.title"
     :ui="modalUi"
     aria-modal="true"
-    aria-keyshortcuts="A"
+    :aria-keyshortcuts="shortcutsMeta.search.aria"
     class="relative"
     @after:leave="handleModalOpen(false)"
   >
-    <NuxtTooltip id="open-search" :delay-duration="0" :kbds="['⌘', 'K']" text="Search Content" role="tooltip">
+    <NuxtTooltip
+      id="open-search"
+      :delay-duration="0"
+      :kbds="[...shortcutsMeta.search.kbs]"
+      text="Search Content"
+      role="tooltip"
+    >
       <Icon
         aria-describedby="open-search"
         aria-label="Open Search"
@@ -387,7 +404,7 @@ function handleModalOpen(event: Event | boolean = true) {
       v-if="isAssistantAvailable && utilWindowWidth(768)"
       key="dl-header-icon-ai-assistant"
       :delay-duration="0"
-      :kbds="['⌘', 'I']"
+      :kbds="[...shortcutsMeta.assistant.kbs]"
       aria-describedby="open-ai-assistant"
       aria-label="Ask AI Assistant"
       text="Ask AI Assistant"

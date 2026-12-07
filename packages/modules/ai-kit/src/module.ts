@@ -69,6 +69,7 @@ export default defineNuxtModule<Partial<ModuleOptions>>({
               'utilMDtoHAST',
               'utilSlugGen',
               'utilUID',
+              'utilShortcut',
             ],
           },
           {

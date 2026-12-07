@@ -26,13 +26,20 @@ export default defineNuxtModule({
     const { resolve: pathResolver } = createResolver(import.meta.url);
     // Import utilities and composables (consumer app level)
     addImports([
-      ...['utilLogger', 'utilAsyncMap', 'utilCastItem', 'utilLogMessage', 'utilMDtoHAST', 'utilSlugGen', 'utilUID'].map(
-        (name) => ({
-          name: 'default' as const,
-          as: name,
-          from: pathResolver(`./runtime/utils/${name}`),
-        }),
-      ),
+      ...[
+        'utilLogger',
+        'utilAsyncMap',
+        'utilCastItem',
+        'utilLogMessage',
+        'utilMDtoHAST',
+        'utilSlugGen',
+        'utilUID',
+        'utilShortcut',
+      ].map((name) => ({
+        name: 'default' as const,
+        as: name,
+        from: pathResolver(`./runtime/utils/${name}`),
+      })),
       ...['useLocalDB', 'useURLResolver'].map((name) => ({
         name: 'default' as const,
         as: name,
