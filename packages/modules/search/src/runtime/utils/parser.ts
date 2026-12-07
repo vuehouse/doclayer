@@ -170,8 +170,9 @@ export async function generateContentFromParsedAST(
                         astBlock.forEach((insert, insertIndex) => {
                           if (insertIndex === 0) return;
                           // Skip props object so the tag such as `code` is never treated as content.
+                          // Allow only exceptions (`dl-link`, `dl-tooltip`).
                           if (insertIndex === 1 && insert && typeof insert === 'object' && !Array.isArray(insert)) {
-                            // Visible `dl-link` `label` lives on props object, not the `$marker` child, or default slot.
+                            // Resolve visible `dl-link` `label` as it can be defined on the props object.
                             const label = (insert as Record<string, unknown>).label;
                             if (
                               typeof label === 'string' &&
