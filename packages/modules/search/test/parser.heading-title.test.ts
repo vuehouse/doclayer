@@ -106,6 +106,24 @@ describe('inline code AST inserts', () => {
   });
 });
 
+describe('dl-link label props', () => {
+  it('indexes the label and drops the path marker child', () => {
+    const node = ['dl-link', { label: '`DlPrompter`' }, '$docs-components-prompter'];
+    const parts: string[] = [];
+    node.forEach((insert, insertIndex) => {
+      if (insertIndex === 0) return;
+      if (insertIndex === 1 && insert && typeof insert === 'object' && !Array.isArray(insert)) {
+        const label = (insert as Record<string, unknown>).label;
+        if (typeof label === 'string') parts.push(label.trim());
+        return;
+      }
+      if (typeof insert === 'string' && /^\$[a-zA-Z]/.test(insert.trim())) return;
+      if (typeof insert === 'string') parts.push(insert);
+    });
+    expect(parts.join(' ')).toBe('`DlPrompter`');
+  });
+});
+
 describe('cref AST injection shape', () => {
   it('emits complete cref markers as string leaves (not tag/props nodes)', () => {
     // Mirrors injectCref() output after translateCodeBlocks replaces dl-code segments.

@@ -45,11 +45,11 @@ You need **Node.js** `^22.22.0` and **pnpm** `^11.29.0`. See the [installation g
 #### CLI
 
 ```bash
-# Create new project on top of the DocLayer Boilerplate
+# create a new DocLayer project
 pnpx @vuehouse/dl-cli@latest init
-# Enter the newly created project
+# enter the project's directory
 cd doclayer
-# Install dependencies and start the development server
+# install dependencies and run the application
 pnpm install && pnpm dev
 ```
 
