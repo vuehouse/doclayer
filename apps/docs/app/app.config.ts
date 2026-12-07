@@ -151,8 +151,12 @@ export default defineDoclayerAppConfig({
     footerNav: {
       links: [
         {
-          label: 'github',
-          url: 'https://github.com/vue-house/doclayer',
+          label: 'twitter/x',
+          url: 'https://twitter.com/doclayerdev',
+        },
+        {
+          label: 'bluesky',
+          url: 'https://bsky.app/profile/doclayer.dev',
         },
         {
           label: 'newsletter',

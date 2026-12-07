@@ -24,7 +24,7 @@ Let's **Make Writing** :dl-typeman[Documentation Fun]{words="Documentation Fun, 
 ::dl-code{tabs="pnpm, npm, bun" lazy="true"}
 
 ```bash
-# create a new project
+# create a new DocLayer project
 pnpx @vuehouse/dl-cli@latest init
 # enter the project's directory
 cd doclayer
@@ -75,7 +75,7 @@ Packed with awesome features to help you build fast, beautiful and enjoyable con
 At its core, /strong/DocLayer/strong/ runs on the latest /strong/Nuxt Content/strong/ & /strong/Nuxt UI/strong/ - giving you the full strength of the Nuxt ecosystem right out of the box.
 /br/
 /br/
-From /strong/SEO/strong/ to /strong/Accessibility/strong/, from /strong/Fonts/strong/ to /strong/Images/strong/, from /strong/Security/strong/ to /strong/Deployment/strong/. Zero configuration - everything's built-in, fine-tuned, and ready to work for you. You /strong/only write/strong/ Markdown!
+From /strong/SEO/strong/ to /strong/Accessibility/strong/, from /strong/Fonts/strong/ to /strong/Images/strong/, from /strong/Security/strong/ to /strong/Deployment/strong/. Zero configuration - everything's built-in, fine-tuned, and ready to work for you. You (or your agent) /strong/only write/strong/ Markdown!
 {/description}
 {icon}vscode-icons:file-type-nuxt{/icon}
 {link}$docs-getting-started{/link}
