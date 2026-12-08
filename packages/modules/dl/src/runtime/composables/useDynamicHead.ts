@@ -69,7 +69,7 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
     },
     {
       property: 'og:image',
-      content: `${resolvedAppDomain}/og.jpg`,
+      content: `${resolvedAppDomain}/og-promo.jpg`,
     },
     {
       property: 'og:image:type',
@@ -93,7 +93,7 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
     },
     {
       property: 'twitter:image',
-      content: `${resolvedAppDomain}/og.jpg`,
+      content: `${resolvedAppDomain}/og-promo.jpg`,
     },
   ];
   const pageOGData =

@@ -1,6 +1,6 @@
 # @vuehouse/dl
 
-Smart Content Framework powered by [Nuxt](https://nuxt.com) - primary [DocLayer](https://doclayer.dev) Nuxt Module.
+Primary [Nuxt Module](https://nuxt.com/modules) for [DocLayer](https://doclayer.dev) - The **Smart Content Framework**.
 
 **Docs**: [doclayer.dev/docs](https://doclayer.dev/docs)
 
