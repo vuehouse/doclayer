@@ -1,6 +1,6 @@
 ---
 title: Announcing DocLayer
-description: A brief story of how DocLayer came to be
+description: A brief story of how DocLayer came to be.
 _seo:
   keywords: article, blog post, announcement, launch, doclayer, nuxt, content, framework
   og:image: https://doclayer.dev/og-promo.jpg
