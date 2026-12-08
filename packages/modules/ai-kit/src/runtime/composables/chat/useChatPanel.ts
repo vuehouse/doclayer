@@ -45,6 +45,7 @@ export default function useChatPanel(config: {
     shortcut: 'escape',
     fallback: () => handleChatOpen(false),
   });
+
   watch(isChatAllowed, (allowed) => {
     if (!allowed) chatOpen.value = false;
   });

@@ -32,9 +32,9 @@ export default defineNuxtModule({
         'utilCastItem',
         'utilLogMessage',
         'utilMDtoHAST',
+        'utilShortcut',
         'utilSlugGen',
         'utilUID',
-        'utilShortcut',
       ].map((name) => ({
         name: 'default' as const,
         as: name,

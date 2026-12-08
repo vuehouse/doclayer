@@ -18,5 +18,5 @@ export {
   utilSlugGen,
   utilUID,
   utilShortcut,
-  shortcutsMeta,
+  shortcutMeta,
 } from './utils';

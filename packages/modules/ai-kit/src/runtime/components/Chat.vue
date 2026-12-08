@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // TODO: add guards for JSON parsing (JSON.parse)
 import { utilCastItem, utilLogger, utilLogMessage, utilUID } from '#imports';
-import { shortcutsMeta } from '@vuehouse/dl-core/utils';
+import { shortcutMeta } from '@vuehouse/dl-core/utils';
 import { computed, onBeforeMount, onBeforeUnmount, provide, ref, shallowRef, watch } from 'vue';
 import useChatHistory, { chatHistoryKey } from '../composables/chat/useChatHistory';
 import useChatPanel from '../composables/chat/useChatPanel';
@@ -602,13 +602,13 @@ function skipLowConfidence(): void {
     :title="labels.title"
     :ui="chatUi"
     aria-modal="true"
-    :aria-keyshortcuts="shortcutsMeta.assistant.aria"
+    :aria-keyshortcuts="shortcutMeta.assistant.aria"
   >
     <NuxtTooltip
       id="open-chat"
       :aria-label="labels.openAssistant"
       :delay-duration="0"
-      :kbds="[...shortcutsMeta.assistant.kbs]"
+      :kbds="[...shortcutMeta.assistant.kbs]"
       :text="isAssistantLoading ? labels.loadingAssistant : labels.openAssistant"
       role="tooltip"
     >

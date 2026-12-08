@@ -1,4 +1,4 @@
-/** Limited event types for keyboard shortcuts */
+/** Limited event types for keyboard-like shortcuts */
 type EventTypeMap =
   | 'keydown'
   | 'keyup'
@@ -12,48 +12,75 @@ type EventTypeMap =
   | 'blur'
   | 'focusin'
   | 'focusout';
+/** `utilShortcut` configuration as an event listener */
+type UtilShortcutConfig = {
+  preventDefault?: boolean;
+  eventType: EventTypeMap;
+  shortcut: keyof typeof shortcutMatcher;
+  fallback?: (...args: any[]) => void;
+};
+/** Union for keyboard events */
+type KeyboardEventUnion = KeyboardEvent | Event | undefined;
+/** Registered shortcut handlers keyed by event type */
+type UtilShortcutListenerEntry = {
+  preventDefault: boolean;
+  shortcut: keyof typeof shortcutMatcher;
+  fallback?: (...args: any[]) => void;
+};
 
 // Define shortcuts metadata for documentation and UI components
-export const shortcutsMeta = {
+export const shortcutMeta = {
   assistant: {
     kbs: ['⌘', 'I'] as const,
-    aria: '⌘⇧I' as const,
+    aria: '⌘+⇧+I' as const,
   },
   search: {
     kbs: ['⌘', 'K'] as const,
-    aria: '⌘K' as const,
+    aria: '⌘+K' as const,
   },
 };
-// Default shortcuts
-const cmdI = (event: KeyboardEvent) =>
-  event.code === 'KeyI' && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey;
-const cmdK = (event: KeyboardEvent) =>
-  event.code === 'KeyK' && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey;
-const shortcuts = {
+// Default shortcut handlers
+const cmdI = <E extends KeyboardEventUnion = KeyboardEvent>(event: E) => {
+  const $event = event as KeyboardEvent;
+  return $event?.code === 'KeyI' && ($event?.metaKey || $event?.ctrlKey) && !$event?.shiftKey && !$event?.altKey;
+};
+const cmdK = <E extends KeyboardEventUnion = KeyboardEvent>(event: E) => {
+  const $event = event as KeyboardEvent;
+  return $event?.code === 'KeyK' && ($event?.metaKey || $event?.ctrlKey) && !$event?.shiftKey && !$event?.altKey;
+};
+// Define shortcut matchers
+const shortcutMatcher = {
+  cmdI,
+  cmdK,
   assistantOpen: cmdI,
   searchOpen: cmdK,
-  escape: (event: KeyboardEvent) => event.code === 'Escape',
+  escape: <E extends KeyboardEventUnion = KeyboardEvent>(event: E) => {
+    const $event = event as KeyboardEvent;
+    return $event?.code === 'Escape';
+  },
 };
+// Define listeners store
+const listenerMap = new Map<EventTypeMap, UtilShortcutListenerEntry[]>();
+const listenerTypeSet = new Set<EventTypeMap>();
 
 /**
- * `shortcutsMeta` utility function
+ * `utilShortcut` utility function
  *
- * DocLayer keyboard shortcut matchers and metadata.
+ * Defines DocLayer keyboard shortcut matchers and metadata.
  *
  * @param customShortcuts - Optional custom shortcuts to add to the default shortcuts.
- *
  * @example
  * ```ts
- * const shortcuts = utilShortcuts();
+ * const shortcut = utilShortcut();
  * document.addEventListener('keydown', (event) => {
- *   if (!shortcuts.assistantOpen(event)) return;
+ *   if (!shortcut.assistantOpen(event)) return;
  *   event.preventDefault();
  * });
  * ```
  * @example
  * With event listener:
  * ```ts
- * utilShortcuts({
+ * utilShortcut({
  *   shortcut: 'assistantOpen',
  *   fallback: () => {
  *     console.log('Assistant opened');
@@ -62,7 +89,7 @@ const shortcuts = {
  * @example
  * With prevent default disabled, and custom event type:
  * ```ts
- * utilShortcuts({
+ * utilShortcut({
  *   shortcut: 'assistantOpen',
  *   listener: 'keyup',
  *   preventDefault: false,
@@ -71,26 +98,48 @@ const shortcuts = {
  *   },
  * });
  */
-export default function utilShortcuts(config?: {
-  preventDefault?: boolean;
-  eventType: EventTypeMap;
-  shortcut: keyof typeof shortcuts;
-  fallback?: (...args: any[]) => void;
-}) {
-  if (config) {
-    const { preventDefault = true } = config ?? {};
-    const $document = globalThis?.document || globalThis?.window?.document || document;
-    if (!$document) return;
+export default function utilShortcut(): typeof shortcutMatcher;
+export default function utilShortcut(config?: UtilShortcutConfig): void;
+export default function utilShortcut(config?: UtilShortcutConfig) {
+  if (!config) return shortcutMatcher;
+  const { preventDefault = true, eventType, shortcut, fallback } = config;
+  const document = resolveShortcutDocument();
+  if (!document) return;
 
-    return $document.addEventListener(
-      config.eventType,
-      (event) => {
-        if (!shortcuts[config.shortcut](event as KeyboardEvent)) return;
-        if (preventDefault) event.preventDefault();
-        if (config.fallback && typeof config.fallback === 'function') config.fallback();
-      },
-      { capture: true },
-    );
-  }
-  return shortcuts;
+  const listeners = listenerMap.get(eventType) ?? [];
+  listeners.push({ preventDefault, shortcut, fallback });
+  listenerMap.set(eventType, listeners);
+  registerListener(document, eventType);
+}
+/**
+ * Resolves the document for global shortcut listeners.
+ */
+function resolveShortcutDocument() {
+  return (
+    globalThis?.document || globalThis?.window?.document || (typeof document !== 'undefined' ? document : undefined)
+  );
+}
+/**
+ * Registers a single capture-phase listener per event type and dispatches registered handlers.
+ *
+ * @param document - Target document.
+ * @param eventType - DOM event type to listen for.
+ */
+function registerListener(document: Document, eventType: EventTypeMap) {
+  if (listenerTypeSet.has(eventType)) return;
+
+  listenerTypeSet.add(eventType);
+  document.addEventListener(
+    eventType,
+    (event) => {
+      const listeners = listenerMap.get(eventType);
+      if (!listeners?.length) return;
+      for (const entry of listeners) {
+        if (!shortcutMatcher[entry.shortcut](event as KeyboardEvent)) continue;
+        if (entry.preventDefault) event.preventDefault();
+        if (typeof entry.fallback === 'function') entry.fallback();
+      }
+    },
+    { capture: true },
+  );
 }

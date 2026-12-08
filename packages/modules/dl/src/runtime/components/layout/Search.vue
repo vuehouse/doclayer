@@ -16,7 +16,7 @@ import {
   utilSafeHTML,
   utilWindowWidth,
 } from '#imports';
-import { shortcutsMeta } from '@vuehouse/dl-core/utils';
+import { shortcutMeta } from '@vuehouse/dl-core/utils';
 import { useDlSearch } from '@vuehouse/dl-search/exports';
 import { computed, nextTick, ref, shallowRef, toValue, useTemplateRef, watch } from 'vue';
 
@@ -381,14 +381,14 @@ const modalUi = {
     :title="modalMetadata.title"
     :ui="modalUi"
     aria-modal="true"
-    :aria-keyshortcuts="shortcutsMeta.search.aria"
+    :aria-keyshortcuts="shortcutMeta.search.aria"
     class="relative"
     @after:leave="handleModalOpen(false)"
   >
     <NuxtTooltip
       id="open-search"
       :delay-duration="0"
-      :kbds="[...shortcutsMeta.search.kbs]"
+      :kbds="[...shortcutMeta.search.kbs]"
       text="Search Content"
       role="tooltip"
     >
@@ -404,7 +404,7 @@ const modalUi = {
       v-if="isAssistantAvailable && utilWindowWidth(768)"
       key="dl-header-icon-ai-assistant"
       :delay-duration="0"
-      :kbds="[...shortcutsMeta.assistant.kbs]"
+      :kbds="[...shortcutMeta.assistant.kbs]"
       aria-describedby="open-ai-assistant"
       aria-label="Ask AI Assistant"
       text="Ask AI Assistant"
