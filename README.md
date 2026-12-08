@@ -10,7 +10,7 @@
 [![Discord](https://img.shields.io/discord/1547187121180246046?style=flat-round)](https://discord.gg/EemSKTJvU)
 
 The **Smart Content Framework powered by [Nuxt](https://nuxt.com).**  
-Write Markdown - or let your agent do it. DocLayer turns it into a stunning knowledge base you own.
+Write Markdown - or let your agent do it. DocLayer turns it into a stunning knowledge base.
 
 [Documentation](https://doclayer.dev/docs) · [Changelog](https://github.com/vuehouse/doclayer/releases) · [Boilerplate](https://github.com/vuehouse/doclayer-bp) · [Discord](https://discord.gg/EemSKTJvU) · [Blog](https://doclayer.dev/blog)
 

@@ -1,6 +1,6 @@
 ---
 title: DocLayer - The Smart Content Framework powered by Nuxt
-description: Write anything in Markdown, DocLayer handles the rest. Stunningly.
+description: Write Markdown - or let your agent do it. DocLayer turns it into a stunning knowledge base.
 sitemap:
   loc: https://doclayer.dev/
   changefreq: weekly

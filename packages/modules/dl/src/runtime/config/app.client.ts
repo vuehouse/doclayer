@@ -5,7 +5,8 @@ export const config = {
     tag: process.env.DL_META_TAG || 'DocLayer',
     title: process.env.DL_META_TITLE || 'The Smart Content Framework powered by Nuxt',
     description:
-      process.env.DL_META_DESCRIPTION || 'Write anything in Markdown, DocLayer handles the rest. Stunningly.',
+      process.env.DL_META_DESCRIPTION ||
+      'Write Markdown - or let your agent do it. DocLayer turns it into a stunning knowledge base.',
     keywords:
       process.env.DL_META_KEYWORDS ||
       'vue, nuxt, docs, documentation, content, template, module, framework, layer, typescript, javascript',
@@ -30,7 +31,7 @@ export const config = {
     description:
       process.env.DL_LLMS_DESCRIPTION ||
       process.env.DL_META_DESCRIPTION ||
-      'Write anything in Markdown, DocLayer handles the rest. Stunningly.',
+      'Write Markdown - or let your agent do it. DocLayer turns it into a stunning knowledge base.',
     sections: undefined,
   },
 } as InitialAppConfig<
