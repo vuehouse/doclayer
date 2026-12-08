@@ -17,4 +17,6 @@ export {
   utilMDtoHAST,
   utilSlugGen,
   utilUID,
+  utilShortcut,
+  shortcutMeta,
 } from './utils';
