@@ -348,6 +348,7 @@ utilShortcut({
 utilShortcut({
   eventType: 'keydown',
   shortcut: 'escape',
+  preventDefault: false,
   fallback: () => handleModalOpen(false),
 });
 

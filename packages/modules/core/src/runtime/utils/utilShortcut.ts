@@ -81,6 +81,7 @@ const listenerTypeSet = new Set<EventTypeMap>();
  * With event listener:
  * ```ts
  * utilShortcut({
+ *   eventType: 'keydown',
  *   shortcut: 'assistantOpen',
  *   fallback: () => {
  *     console.log('Assistant opened');
@@ -90,8 +91,8 @@ const listenerTypeSet = new Set<EventTypeMap>();
  * With prevent default disabled, and custom event type:
  * ```ts
  * utilShortcut({
+ *   eventType: 'keyup',
  *   shortcut: 'assistantOpen',
- *   listener: 'keyup',
  *   preventDefault: false,
  *   fallback: () => {
  *     console.log('Assistant opened');
