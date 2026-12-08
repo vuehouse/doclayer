@@ -32,11 +32,11 @@ type UtilShortcutListenerEntry = {
 export const shortcutMeta = {
   assistant: {
     kbs: ['⌘', 'I'] as const,
-    aria: '⌘+⇧+I' as const,
+    aria: 'Meta+I Control+I' as const,
   },
   search: {
     kbs: ['⌘', 'K'] as const,
-    aria: '⌘+K' as const,
+    aria: 'Meta+K Control+K' as const,
   },
 };
 // Default shortcut handlers
@@ -52,8 +52,8 @@ const cmdK = <E extends KeyboardEventUnion = KeyboardEvent>(event: E) => {
 const shortcutMatcher = {
   cmdI,
   cmdK,
-  assistantOpen: cmdI,
   searchOpen: cmdK,
+  assistantOpen: cmdI,
   escape: <E extends KeyboardEventUnion = KeyboardEvent>(event: E) => {
     const $event = event as KeyboardEvent;
     return $event?.code === 'Escape';
