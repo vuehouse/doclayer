@@ -101,6 +101,16 @@ type DocLayerConfig<
      */
     pathMap: PathMap;
     /**
+     * Locales, URL prefixes, and the locale switcher.
+     *
+     * The default locale stays unprefixed. Other locales use a first path segment such as `/de`.
+     * With only the default locale configured, the switcher stays hidden.
+     *
+     * @default { default: 'en', locales: [{ code: 'en', label: 'English' }], cookie: 'dl-locale', untranslated: 'fallback' }
+     * @see {@link Locale}
+     */
+    locale?: Locale;
+    /**
      * Application internal UI config.
      */
     ui: Partial<{
@@ -758,6 +768,74 @@ export type Transformers = Partial<{
     post: (content: string) => string;
   };
 }>;
+/**
+ * Locale routing and switcher configuration.
+ *
+ * The default locale is unprefixed. Other locales use a URL prefix such as `/de/docs/guide`.
+ * The switcher stays hidden while `locales` lists only the default locale.
+ */
+export type Locale = {
+  /**
+   * Locale used when the URL has no locale prefix.
+   *
+   * @default 'en'
+   */
+  default: string;
+  /**
+   * Locales this site can render.
+   *
+   * @default [{ code: 'en', label: 'English' }]
+   */
+  locales: {
+    /**
+     * BCP 47 code. An ISO 639-1 language, or that language plus a short region.
+     *
+     * @example 'en'
+     * @example 'pt-BR'
+     */
+    code: string;
+    /**
+     * Label shown in the locale switcher.
+     *
+     * @example 'English'
+     */
+    label: string;
+  }[];
+  /**
+   * Cookie that stores the selected locale.
+   *
+   * @default 'dl-locale'
+   */
+  cookie?: string;
+  /**
+   * Behavior when the active locale has no translation slot.
+   * `strict` is accepted here and applied in a later pass.
+   *
+   * @default 'fallback'
+   */
+  untranslated?: 'fallback' | 'strict';
+};
+/** Allowlist written to `.nuxt/doclayer/locale.json`. */
+export type LocaleRegistry = {
+  /**
+   * Default locale code. This locale is not prefixed in URLs.
+   *
+   * @default 'en'
+   */
+  default: string;
+  /**
+   * Allowlisted locale codes, including the default.
+   *
+   * @default ['en']
+   */
+  codes: string[];
+  /**
+   * Switcher labels keyed by locale code.
+   *
+   * @default { en: 'English' }
+   */
+  labels: Record<string, string>;
+};
 /** Schema.org metadata interface. */
 export type SchemaOrg = Partial<{
   /**

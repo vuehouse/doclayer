@@ -85,7 +85,7 @@ Match the nearest file of the same type. Prefer reuse over new code.
 - Do not add new layers or abstractions unless asked (KISS).
 - Use design and architecture patterns when they fit the context.
 - Always try to reuse existing types, utilities (utils, composables, macros, etc.), and components before adding new ones; especially within the package context.
-- Keep code compact and aligned with nearby files; apply discoverable style; use one-liners for simple logic when they stay readable; never use one-liners for if/else statements.
+- Keep code compact and aligned with nearby files; apply discoverable style; use one-liners for simple logic when they stay readable; never use one-liners for if/else statements; never drop brackets for if/else statements.
 - Create a variable only when it is reused or when the expression is otherwise unclear; variables should be named in a way that is easy to understand and predict the value; don't use single word names unless they are truly self-explanatory.
 - Prefer native array methods over native loops if not necessary.
 - Always seek for natural, most performant platform (browser, Node.js, etc.) APIs.

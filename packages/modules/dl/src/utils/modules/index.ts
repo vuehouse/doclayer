@@ -5,6 +5,7 @@ import { default as adapterRouteTap } from './adapterRouteTap';
 import { default as componentDrop } from './componentDrop';
 import { default as contentPathMap } from './contentPathMap';
 import { default as layoutInject } from './layoutInject';
+import { default as localeResolve } from './localeResolve';
 import { default as mdTransform } from './mdTransform';
 import { default as mdlConfigConvert } from './mdlConfigConvert';
 import { default as nitroConfigInit } from './nitroConfigInit';
@@ -36,6 +37,7 @@ export async function registerDoclayerModules(nuxtOptions: Nuxt['options'], modu
   await layoutInject.setup();
   await contentPathMap.setup();
   await sharedComponentMap.setup();
+  await localeResolve.setup();
   if (!(nuxtOptions._prepare || nuxtOptions.dev)) {
     await nitroConfigInit.setup();
     await publicResolve.setup();

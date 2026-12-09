@@ -1,4 +1,4 @@
-import type { AppConfig as InitialAppConfig } from '@vuehouse/dl/types';
+import type { AppConfig as InitialAppConfig, Locale } from '@vuehouse/dl/types';
 
 export const config = {
   meta: {
@@ -12,6 +12,12 @@ export const config = {
     robots: process.env.DL_META_ROBOTS || 'noindex, nofollow',
     locale: 'en_US',
   },
+  locale: {
+    default: 'en',
+    locales: [{ code: 'en', label: 'English' }],
+    cookie: 'dl-locale',
+    untranslated: 'fallback',
+  } satisfies Locale,
   schemaOrg: {
     inLanguage: 'en',
     publisher: {
