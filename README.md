@@ -12,7 +12,7 @@
 The **Smart Content Framework powered by [Nuxt](https://nuxt.com).**  
 Write Markdown - or let your agent do it. DocLayer turns it into a stunning knowledge base.
 
-[Documentation](https://doclayer.dev/docs) · [Changelog](https://github.com/vuehouse/doclayer/releases) · [Boilerplate](https://github.com/vuehouse/doclayer-bp) · [Discord](https://discord.gg/EemSKTJvU) · [Blog](https://doclayer.dev/blog)
+[Documentation](https://doclayer.dev/docs/getting-started) · [Changelog](https://github.com/vuehouse/doclayer/releases) · [Boilerplate](https://github.com/vuehouse/doclayer-bp) · [Discord](https://discord.gg/EemSKTJvU) · [Blog](https://doclayer.dev/blog)
 
 </div>
 
