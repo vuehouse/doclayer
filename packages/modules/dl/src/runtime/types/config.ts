@@ -809,13 +809,17 @@ export type Locale = {
   cookie?: string;
   /**
    * Behavior when the active locale has no translation slot.
-   * `strict` is accepted here and applied in a later pass.
+   * `strict` is accepted here and applied in a later pass, meaning leave it empty.
    *
    * @default 'fallback'
    */
   untranslated?: 'fallback' | 'strict';
 };
-/** Allowlist written to `.nuxt/doclayer/locale.json`. */
+/**
+ * Allowlist written to `.nuxt/doclayer/locale.json`.
+ *
+ * @private
+ */
 export type LocaleRegistry = {
   /**
    * Default locale code. This locale is not prefixed in URLs.

@@ -8,7 +8,9 @@ import {
   useContentTransformer,
   useDynamicHead,
   useInDocData,
+  useLocale,
   useRoute,
+  useRouter,
   utilCastItem,
   utilCollectionCheck,
   utilCollectionName,
@@ -21,24 +23,30 @@ import { computed, toValue } from 'vue';
 
 import type { CollectionName, Collections, QueryCollection } from '@vuehouse/dl/types';
 import type { Ref } from 'vue';
+import type { RouteLocationNormalizedLoaded } from 'vue-router';
 
 const route = useRoute();
+const router = useRouter();
+const locale = useLocale();
 const { data: inDocData } = useInDocData();
 
-const collection = toValue(await utilCollectionName<CollectionName>(route));
+const contentRoute = router.resolve({ path: locale.barePath.value }) as RouteLocationNormalizedLoaded;
+// Collection is the first segment of the content path. A locale prefix is not a collection.
+const collection = toValue(await utilCollectionName<CollectionName>(contentRoute));
 const pageData = useState<Collections[CollectionName]>(`dl-collection-${utilSlugGen(route?.path || utilUID())}-data`);
 if (utilCollectionCheck(collection) && !utilContentBody(pageData)) {
-  const normalizedPath = route.path.replace(/\/$/, '');
+  // If the route is `/de/docs/guide`, loads the `/docs/guide` document.
+  const contentPath = computed(() => locale.barePath.value.replace(/\/$/, ''));
   const { data: page } = utilCastItem<Awaited<{ data: Ref<Collections[CollectionName]> }>>(
     await useAsyncData(
-      normalizedPath,
+      contentPath.value,
       () =>
         utilCastItem<QueryCollection<CollectionName>>(queryCollection)(collection!)
-          .path(normalizedPath)
+          .path(contentPath.value)
           .where('path', 'NOT LIKE', '%/.navigation')
           .first(),
       {
-        watch: [computed(() => route.path)],
+        watch: [contentPath],
         dedupe: 'cancel',
         immediate: true,
       },
@@ -51,7 +59,7 @@ const pageBody = utilContentBody(pageData);
 if (pageBody) {
   const [seo, schemaOrg] = utilContentSeo(pageData);
   // Build SEO metadata dynamically
-  await useDynamicHead({
+  useDynamicHead({
     title: pageData.value.title,
     description: pageData.value.description,
     schemaOrg,

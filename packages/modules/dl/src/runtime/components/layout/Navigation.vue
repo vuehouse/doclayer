@@ -4,6 +4,7 @@ import {
   useAppConfig,
   useContentGuard,
   useCookie,
+  useLocale,
   useModuleOptions,
   useNavigationData,
   useRoute,
@@ -20,6 +21,7 @@ import { computed, nextTick, ref, shallowRef, toValue, watch } from 'vue';
 import type { ContentNavigationItem } from '@nuxt/content';
 import type { TooltipProps } from '@nuxt/ui';
 import type { InitialAppConfig, NavigationBlock } from '@vuehouse/dl/types';
+import type { RouteLocationNormalizedLoaded } from 'vue-router';
 
 const {
   dl: {
@@ -30,8 +32,10 @@ const {
 const moduleOptions = useModuleOptions().value;
 const router = useRouter();
 const route = useRoute();
+const locale = useLocale();
 
-const collectionName = await utilCollectionName(route);
+const contentRoute = router.resolve({ path: locale.barePath.value }) as RouteLocationNormalizedLoaded;
+const collectionName = await utilCollectionName(contentRoute);
 const { getNavigationData } = useNavigationData(collectionName.value);
 
 const previewTooltipConfig: TooltipProps['content'] = {
@@ -59,7 +63,7 @@ const isNavigationLoading = (routePath: string) => transformURL(nextRoutePath.va
  * @param forceFetch - Forces to build navigation sections at start.
  */
 async function buildSections(forceFetch: boolean = false) {
-  const newCollectionName = toValue(await utilCollectionName(route));
+  const newCollectionName = toValue(await utilCollectionName(contentRoute));
   if (newCollectionName !== collectionName.value || forceFetch) {
     navigation.value = (await getNavigationData(newCollectionName)).data.value || [];
     collectionName.value = newCollectionName;

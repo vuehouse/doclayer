@@ -22,6 +22,13 @@ const { DL_POSTHOG_TOKEN, DL_POSTHOG_OPT_OUT, DL_GA_TAG } = process.env as {
  */
 export default defineDoclayerAppConfig({
   dl: {
+    locale: {
+      default: 'en',
+      locales: [
+        { code: 'en', label: 'English' },
+        { code: 'de', label: 'Deutsch' },
+      ],
+    },
     adapters: {
       newsletter: newsletterAdapter('newsletter-resend', {
         endpoint: 'https://api.resend.com/contacts',

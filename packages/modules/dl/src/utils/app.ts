@@ -1,3 +1,3 @@
-// Internal utilities for app server actions. Not using the module runtime code.
-export * from './fs';
+// Internal utilities for app client actions.
 export * from './hooks';
+export { localeCodePattern } from './modules/localeResolve/helpers';
