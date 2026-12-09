@@ -20,3 +20,4 @@ export {
   utilShortcut,
   shortcutMeta,
 } from './utils';
+export * from './helpers/regex';

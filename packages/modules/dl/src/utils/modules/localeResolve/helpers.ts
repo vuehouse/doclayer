@@ -1,3 +1,5 @@
+import { PATTERNS } from '@vuehouse/dl-core/exports';
+
 import type { Locale, LocaleRegistry } from '@vuehouse/dl/types';
 
 /** Locale config after invalid codes are removed, plus the `locale.json` payload. */
@@ -111,7 +113,7 @@ function readLocaleList(
  * ```
  */
 export function isLocaleCode(code: string): boolean {
-  if (!localeCodePattern.test(code)) return false;
+  if (!PATTERNS['LOCALE_CODE'].test(code)) return false;
   return iso6391Codes.has(code.slice(0, 2));
 }
 /**
@@ -340,6 +342,3 @@ const localeLabelMap = new Map<string, string>([
   ['zh', '中文'],
   ['zu', 'isiZulu'],
 ]);
-// ISO 639-1 language, optionally followed by a short region.
-// The language subtag is lowercase. The region subtag keeps the case the author wrote.
-export const localeCodePattern = /^[a-z]{2}(-[A-Za-z0-9]{2,8})?$/;

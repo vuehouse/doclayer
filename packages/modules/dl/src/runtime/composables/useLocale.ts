@@ -1,9 +1,9 @@
 import { useAppConfig, useRoute, utilCastItem } from '#imports';
-import { localeCodePattern } from '../../utils/app';
+import { PATTERNS } from '@vuehouse/dl-core/exports';
 import { computed } from 'vue';
 
-import type { ComputedRef } from 'vue';
 import type { InitialAppConfig, Locale } from '@vuehouse/dl/types';
+import type { ComputedRef } from 'vue';
 
 /** Locale taken from the URL, plus the path used to load the content document. */
 export type LocaleRoute = {
@@ -38,6 +38,7 @@ export default function useLocale(): {
   const route = useRoute();
   const { dl } = utilCastItem<InitialAppConfig>(useAppConfig());
   const resolvedLocale = computed(() => resolveLocalePath(route.path, dl.locale));
+
   return {
     code: computed(() => resolvedLocale.value.code),
     path: computed(() => resolvedLocale.value.path),
@@ -47,13 +48,12 @@ export default function useLocale(): {
 /**
  * Resolves the active locale and the content path for a URL path.
  *
- * The first segment is a prefix only when it is a non-default code from `dl.locale`
- * and matches the locale code pattern. Any other path is unchanged, and the default
- * locale code is never removed. The cookie is not consulted.
+ * The first segment is a prefix only when it is a non-default code from `dl.locale` and matches
+ * the locale code pattern. Any other path is unchanged, and the default locale code is never removed.
  *
  * @param path - Route path, without a query or hash.
  * @param locale - `dl.locale` from the app config.
- * @returns Active code and the path used to query content.
+ * @returns Active code, the bare and full (with prefix) path used to query content.
  * @example
  * ```ts
  * resolveLocalePath('/de/docs/guide', {
@@ -72,7 +72,7 @@ export function resolveLocalePath(path: string, locale?: Locale): LocaleRoute {
   if (
     !routePrefix ||
     routePrefix === defaultLocaleCode ||
-    !localeCodePattern.test(routePrefix) ||
+    !PATTERNS['LOCALE_CODE'].test(routePrefix) ||
     !hasLocaleCode(locale, routePrefix)
   ) {
     return { code: defaultLocaleCode, path: routePath };
@@ -80,11 +80,10 @@ export function resolveLocalePath(path: string, locale?: Locale): LocaleRoute {
   return { code: routePrefix, path: routePath.slice(routePrefix.length + 1) || '/' };
 }
 /**
- * Whether `code` is one of the configured locale entries.
+ * Detects whether `code` is one of the configured locale entries.
  *
  * @param locale - `dl.locale` from the app config.
  * @param code - Path segment already checked against the locale code pattern.
- * @returns `true` when the segment is in `dl.locale.locales`.
  */
 function hasLocaleCode(locale: Locale | undefined, code: string): boolean {
   const locales = locale?.locales;
