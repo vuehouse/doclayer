@@ -1,4 +1,4 @@
-import { navigateTo, useRoute, useRouter } from '#imports';
+import { navigateTo, useRoute, useRouter, utilShortcut } from '#imports';
 import { computed, shallowRef, toValue, watch, type MaybeRefOrGetter } from 'vue';
 
 /**
@@ -35,9 +35,17 @@ export default function useChatPanel(config: {
     if (path) setTimeout(() => navigateTo(path), 1);
   }
 
-  globalThis.document?.addEventListener('keydown', (event) => {
-    if (event.key === 'i' && event.metaKey) handleChatOpen(!isChatOpen.value);
+  utilShortcut({
+    eventType: 'keydown',
+    shortcut: 'assistantOpen',
+    fallback: () => handleChatOpen(!isChatOpen.value),
   });
+  utilShortcut({
+    eventType: 'keydown',
+    shortcut: 'escape',
+    fallback: () => handleChatOpen(false),
+  });
+
   watch(isChatAllowed, (allowed) => {
     if (!allowed) chatOpen.value = false;
   });
