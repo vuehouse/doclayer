@@ -86,7 +86,7 @@ export default defineDoclayerAppConfig({
       { marker: '$dl-twitter', label: 'Twitter/X', url: 'https://twitter.com/doclayerdev' },
       { marker: '$dl-bluesky', label: 'Bluesky', url: 'https://bsky.app/profile/doclayer.dev' },
       { marker: '$dl-github', label: 'GitHub', url: 'https://github.com/vue-house/doclayer' },
-      { marker: '$dl-discord', label: 'Discord', url: 'https://discord.gg/EemSKTJvU' },
+      { marker: '$dl-discord', label: 'Discord', url: 'https://discord.gg/HTUaqCmGD8' },
       { marker: '$vsf', label: 'Vue Storefront', url: 'https://vuestorefront.io' },
       { marker: '$vue', label: 'Vue', url: 'https://vuejs.org/' },
       { marker: '$nuxt', label: 'Nuxt', url: 'https://nuxt.com/' },
@@ -142,7 +142,7 @@ export default defineDoclayerAppConfig({
     headerIcons: {
       links: [
         {
-          url: 'https://discord.gg/EemSKTJvU',
+          url: 'https://discord.gg/HTUaqCmGD8',
           label: 'Join DocLayer Discord',
           icon: 'discord',
         },
