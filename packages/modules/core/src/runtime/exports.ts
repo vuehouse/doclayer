@@ -21,3 +21,4 @@ export {
   shortcutMeta,
 } from './utils';
 export * from './helpers/regex';
+export * from './helpers/lang';

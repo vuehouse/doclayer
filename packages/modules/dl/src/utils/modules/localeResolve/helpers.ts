@@ -71,6 +71,7 @@ export function resolveLocaleConfig(input?: Partial<Locale> | null): ResolvedLoc
     warnings.push(`Default locale code "${defaultCode}" is not in the "locales" list. Using predefined label.`);
     localeMap.set(defaultCode, resolveLabel(defaultCode));
   }
+  // TODO [next]: consider using `getLocaleCodes` from runtime helpers
   const codes = [defaultCode, ...[...localeMap.keys()].filter((code) => code !== defaultCode)];
   const locales = codes.map((code) => ({ code, label: localeMap.get(code) ?? resolveLabel(code) }));
   const labels = Object.fromEntries(locales.map(({ code, label }) => [code, label]));

@@ -27,6 +27,7 @@ export default defineDoclayerAppConfig({
       locales: [
         { code: 'en', label: 'English' },
         { code: 'de', label: 'Deutsch' },
+        { code: 'pt', label: 'Portugeese' },
       ],
     },
     adapters: {
