@@ -1,9 +1,10 @@
-import { useAppConfig, useLocale, useModuleOptions, utilCastItem } from '#imports';
-import { toValue } from 'vue';
-import { getLocaleCodes, stripInactiveLocaleSlots } from '../helpers/locale';
+import { appHelpers, useAppConfig, useLocale, useModuleOptions, useRuntimeConfig, utilCastItem } from '#imports';
+import { computed, toValue } from 'vue';
 
 import type { PageCollectionItemBase } from '@nuxt/content';
-import type { DeepNonNullable, InitialAppConfig } from '@vuehouse/dl/types';
+import type { LocaleSlotStrip } from '@vuehouse/dl-core/exports';
+import type { DeepNonNullable, InitialAppConfig, RuntimeConfig } from '@vuehouse/dl/types';
+import type { ComputedRef } from 'vue';
 
 /** Casts an item to a specific type, either string or object. */
 type Code = string | PageCollectionItemBase;
@@ -16,22 +17,30 @@ type ResolvedCollectionItem = Omit<PageCollectionItemBase, 'body'> & { body: unk
  *
  * Transforms content using `dl.transformers.content.post`, then applies safe tree walks:
  * - `dl-prompter` removal when `stripPrompts` is on,
- * - inactive `dl-t` locale slots, keeping the active slot or the default slot (Nitro will),
+ * - inactive `dl-t` locale slots:
+ *   - keeping the active slot,
+ *   - the default slot, or
+ *   - nothing when `untranslated` is `strict`,
  * - `rref:` stripping.
+ *
+ * The locale-slot strip follows the active locale. The landing page stays on `/`, so a cookie change does not
+ * set the page up again. The other walks run once.
  *
  * @param code - Code to transform.
  * @param transformer - Transformer function to use. Defaults to `useAppConfig().dl.transformers.content.post`.
- * @template T - Code to be transformed - wether it's content tree of its string representation.
+ * @template T - Code to be transformed, whether it is a content tree or its string representation.
  * @returns Transformed code object.
  */
 export default function useContentTransformer<T extends Code>(
   code: T,
   transformer?: InitialAppConfig['dl']['transformers']['code'],
-): T {
+): ComputedRef<T> {
+  const options = toValue(useModuleOptions());
+  const appConfig = utilCastItem<DeepNonNullable<InitialAppConfig['dl']>>(useAppConfig().dl);
+  const resolvedTransformer = transformer || appConfig.transformers.content.post;
+  const locale = useLocale();
+  const slotRules = localeSlotRules(utilCastItem<RuntimeConfig>(useRuntimeConfig()).public.locale);
   try {
-    const options = toValue(useModuleOptions());
-    const appConfig = utilCastItem<DeepNonNullable<InitialAppConfig['dl']>>(useAppConfig().dl);
-    const resolvedTransformer = transformer || appConfig.transformers.content.post;
     // `content.post` keeps its legacy string contract (e.g. default esc stripping).
     let data: ResolvedCollectionItem = JSON.parse(
       resolvedTransformer(typeof code === 'string' ? code : JSON.stringify(code)),
@@ -40,17 +49,16 @@ export default function useContentTransformer<T extends Code>(
     if (options.stripPrompts) data = resolveData(data, removeMinimarkTag(data.body, ['dl-prompter']));
     data = resolveData(
       data,
-      stripInactiveLocaleSlots(data.body, useLocale().code.value, getLocaleCodes(appConfig.locale)),
-    );
-    data = resolveData(
-      data,
       transformStrings(data.body, (value) => value.replace(/rref:/g, '')),
     );
-    return data as T;
+    return computed(
+      () => resolveData(data, appHelpers.stripInactiveLocaleSlots(data.body, locale.code.value, slotRules)) as T,
+    );
   } catch {
-    return code;
+    return computed(() => code);
   }
 }
+
 /**
  * Resolves data prothesis to satisfy the Minimark node format.
  *
@@ -61,6 +69,20 @@ function resolveData(data: ResolvedCollectionItem, body: unknown): ResolvedColle
   return {
     ...data,
     body,
+  };
+}
+/**
+ * Builds slot-strip rules from the locale object on runtime config.
+ *
+ * @param locale - `runtimeConfig.public.locale`.
+ * @returns Rules for the shared slot walk. Missing config keeps English.
+ */
+function localeSlotRules(locale: RuntimeConfig['public']['locale']): LocaleSlotStrip {
+  const codes = locale?.locales?.map((entry) => entry.code).filter((code) => code) ?? [];
+  return {
+    codes: codes.length ? codes : ['en'],
+    defaultCode: locale?.default || 'en',
+    untranslated: locale?.untranslated === 'strict' ? 'strict' : 'fallback',
   };
 }
 /**

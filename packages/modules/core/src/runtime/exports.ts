@@ -22,3 +22,5 @@ export {
 } from './utils';
 export * from './helpers/regex';
 export * from './helpers/lang';
+export * from './helpers/path';
+export * from './helpers/locale/slots';

@@ -39,9 +39,11 @@
     "**/module.ts": ["exports", "types", "files"],
     "**/runtime/**": ["files"],
     "**/runtime/static/*": ["exports", "types"],
+    "**/runtime/helpers/**/*.ts": ["exports"],
     "**/config/**": ["devDependencies"],
     "**/*.config.ts": ["files"],
-    "**/exports.ts": ["exports"]
+    "**/exports.ts": ["exports"],
+    "**/config/locale.ts": ["exports"]
   },
   "workspaces": {
     "packages/*": {

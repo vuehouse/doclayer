@@ -19,7 +19,6 @@ export type {
 } from '@vuehouse/dl-search/types';
 export type { UiProps, UiRecord, UiResolvedRecord } from '../composables/useComponentUi';
 export type { InDocData } from '../composables/useInDocData';
-export type { LocaleRoute } from '../composables/useLocale';
 export type { NavigationBlock } from '../composables/useNavigationData';
 export type { CodeOutlet, CodeOutletRecord, SlotDefault, SlotOutput } from '../composables/useSlotsParser';
 export type { CSSVariable, CSSVariableName } from '../utils/utilCSSVariable';

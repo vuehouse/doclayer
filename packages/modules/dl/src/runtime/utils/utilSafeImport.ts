@@ -65,11 +65,11 @@ export default async function utilSafeImport<Import = unknown | null>(
       ]),
     );
   } catch (error) {
-    if (!config.silent) {
+    if (!config?.silent) {
       utilLogger.warn(
         utilLogMessage([
           `Dynamic import failed | ${error}`,
-          `utilSafeImport${config.source && '/'}${config.source || ''}`,
+          `utilSafeImport${config?.source ? `/${config?.source}` : ''}`,
           'doclayer',
         ]),
       );

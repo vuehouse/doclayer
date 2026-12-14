@@ -1,15 +1,46 @@
 import { PATTERNS } from '@vuehouse/dl-core/exports';
 
-import type { Locale, LocaleRegistry } from '@vuehouse/dl/types';
+import type { Locale } from '@vuehouse/dl/types';
+
+type LocaleRegistry = {
+  /**
+   * Default locale code. This locale is not prefixed in URLs.
+   *
+   * @default 'en'
+   */
+  default: string;
+  /**
+   * Allowlisted locale codes, including the default.
+   *
+   * @default ['en']
+   */
+  codes: string[];
+  /**
+   * Switcher labels keyed by locale code.
+   *
+   * @default { en: 'English' }
+   */
+  labels: Record<string, string>;
+  /**
+   * Defines behavior when the active locale has no translation slot.
+   * `fallback` keeps the default slot. `strict` leaves that block empty.
+   *
+   * @default 'fallback'
+   */
+  untranslated: 'fallback' | 'strict';
+  /** Cookie name for the locale. */
+  cookie: string;
+};
 
 /** Locale config after invalid codes are removed, plus the `locale.json` payload. */
-export type ResolvedLocaleConfig = {
+type ResolvedLocaleConfig = {
   /** Locale config that can be written into app config consumers. */
-  locale: Locale;
+  config: Locale;
   /** Payload written to `.nuxt/doclayer/locale.json`. */
-  registry: LocaleRegistry;
+  registry: Pick<LocaleRegistry, 'codes' | 'labels'>;
   /** Problems found while checking the configured codes. */
   warnings: string[];
+  /** Cookie name for the locale. */
 };
 
 // Set default values for locale config when it is omitted from the app config.
@@ -24,7 +55,7 @@ const omittedLocale = {
  * Checks the `dl.locale` object passed in from `app.config` and drops codes that fail the ISO check.
  *
  * Invalid codes are omitted from `locale.json` and reported in `warnings`. An invalid default
- * falls back to `en`. `strict` is kept on `untranslated` for a later pass.
+ * falls back to `en`. `strict` leaves a missing non-default slot empty.
  *
  * @param input - `dl.locale` from the app config loaded by the module.
  * @returns Sanitized locale config, the `locale.json` payload, and warning messages.
@@ -41,18 +72,18 @@ const omittedLocale = {
  * });
  * ```
  */
-export function resolveLocaleConfig(input?: Partial<Locale> | null): ResolvedLocaleConfig {
+export function resolveLocaleConfig(input?: Partial<Locale> | undefined): ResolvedLocaleConfig {
   const warnings: string[] = [];
   const requestedDefault = typeof input?.default === 'string' && input.default ? input.default : omittedLocale.default;
-  const defaultCode = isLocaleCode(requestedDefault) ? requestedDefault : omittedLocale.default;
-  if (defaultCode !== requestedDefault) {
+  const resolvedDefaultCode = isLocaleCode(requestedDefault) ? requestedDefault : omittedLocale.default;
+  if (resolvedDefaultCode !== requestedDefault) {
     warnings.push(
-      `Default locale "${requestedDefault}" is not an ISO 639-1 code or a simple lang-REGION code. Using "${defaultCode}".`,
+      `Default locale "${requestedDefault}" is not an ISO 639-1 code or a simple lang-REGION code. Using "${resolvedDefaultCode}".`,
     );
   }
-  const localeCookie = input?.cookie ?? omittedLocale.cookie;
+  const resolvedCookieName = input?.cookie ?? omittedLocale.cookie;
   const resolveUntranslated: Locale['untranslated'] = input?.untranslated ?? omittedLocale.untranslated;
-  const sourceLocales = readLocaleList(input?.locales, warnings) ?? [];
+  const sourceLocales = getLocaleList(input?.locales, warnings) ?? [];
   const localeMap = new Map<string, string>();
   for (const entry of sourceLocales) {
     if (!isLocaleCode(entry.code)) {
@@ -67,28 +98,35 @@ export function resolveLocaleConfig(input?: Partial<Locale> | null): ResolvedLoc
     }
     localeMap.set(entry.code, entry.label || resolveLabel(entry.code));
   }
-  if (!localeMap.has(defaultCode)) {
-    warnings.push(`Default locale code "${defaultCode}" is not in the "locales" list. Using predefined label.`);
-    localeMap.set(defaultCode, resolveLabel(defaultCode));
+  if (!localeMap.has(resolvedDefaultCode)) {
+    warnings.push(`Default locale code "${resolvedDefaultCode}" is not in the "locales" list. Using predefined label.`);
+    localeMap.set(resolvedDefaultCode, resolveLabel(resolvedDefaultCode));
   }
-  // TODO [next]: consider using `getLocaleCodes` from runtime helpers
-  const codes = [defaultCode, ...[...localeMap.keys()].filter((code) => code !== defaultCode)];
+  const codes = [resolvedDefaultCode, ...[...localeMap.keys()].filter((code) => code !== resolvedDefaultCode)];
   const locales = codes.map((code) => ({ code, label: localeMap.get(code) ?? resolveLabel(code) }));
   const labels = Object.fromEntries(locales.map(({ code, label }) => [code, label]));
   return {
-    locale: { default: defaultCode, locales, cookie: localeCookie, untranslated: resolveUntranslated },
-    registry: { default: defaultCode, codes, labels },
+    config: {
+      locales,
+      cookie: resolvedCookieName,
+      default: resolvedDefaultCode,
+      untranslated: resolveUntranslated ?? 'fallback',
+    },
+    registry: {
+      codes,
+      labels,
+    },
     warnings,
   };
 }
 /**
- * Reads the locale list from the provided config.
+ * Gets the locale list from the provided config.
  *
  * @param locales - `dl.locale.locales` from the app config passed into the resolver.
  * @param warnings - Warning list to append to.
  * @returns Locale entries to validate, or nothing when the list was omitted or invalid.
  */
-function readLocaleList(
+function getLocaleList(
   locales: Partial<Locale>['locales'] | undefined,
   warnings: string[],
 ): { code: string; label: string }[] | undefined {

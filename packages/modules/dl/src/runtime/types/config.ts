@@ -504,6 +504,7 @@ export type RuntimeConfig = {
   };
   dl: ModuleOptions;
   public: {
+    locale?: Locale;
     baseUrl: string;
     meta: Meta;
   };
@@ -665,6 +666,78 @@ export interface Adapters {
    */
   [adapter: string]: CustomAdapter | CustomAdapter[];
 }
+/**
+ * Locale routing and switcher configuration.
+ *
+ * The default locale is unprefixed. Other locales use a URL prefix such as `/de/docs/guide`.
+ * The switcher stays hidden while `locales` lists only the default locale.
+ */
+export type Locale = {
+  /**
+   * Locale used when the URL has no locale prefix.
+   *
+   * @default 'en'
+   */
+  default: string;
+  /**
+   * Locales this site can render.
+   *
+   * @default [{ code: 'en', label: 'English' }]
+   */
+  locales: {
+    /**
+     * BCP 47 code. An ISO 639-1 language, or that language plus a short region.
+     *
+     * @example 'en'
+     * @example 'pt-BR'
+     */
+    code: string;
+    /**
+     * Label shown in the locale switcher.
+     *
+     * @example 'English'
+     */
+    label: string;
+  }[];
+  /**
+   * Cookie name that stores the selected locale.
+   *
+   * @default 'dl-locale'
+   */
+  cookie?: LooseAutocomplete<`dl-${string}`>;
+  /**
+   * Behavior when the active locale has no translation slot.
+   * `fallback` renders the default slot. `strict` leaves that block empty.
+   *
+   * @default 'fallback'
+   */
+  untranslated?: LooseAutocomplete<'fallback' | 'strict'>;
+};
+/**
+ * Allowlist written to `.nuxt/doclayer/locale.json`.
+ *
+ * @private
+ */
+export type LocaleRegistry = {
+  /**
+   * Allowlisted locale codes, including the default.
+   *
+   * @default ['en']
+   */
+  codes: string[];
+  /**
+   * Switcher labels keyed by locale code.
+   *
+   * @default { en: 'English' }
+   */
+  labels: Record<string, string>;
+  /**
+   * Locale configuration.
+   *
+   * @see {@link Locale}
+   */
+  config: Locale;
+};
 /** Components interface. */
 export type Components = Partial<{
   /**
@@ -768,78 +841,6 @@ export type Transformers = Partial<{
     post: (content: string) => string;
   };
 }>;
-/**
- * Locale routing and switcher configuration.
- *
- * The default locale is unprefixed. Other locales use a URL prefix such as `/de/docs/guide`.
- * The switcher stays hidden while `locales` lists only the default locale.
- */
-export type Locale = {
-  /**
-   * Locale used when the URL has no locale prefix.
-   *
-   * @default 'en'
-   */
-  default: string;
-  /**
-   * Locales this site can render.
-   *
-   * @default [{ code: 'en', label: 'English' }]
-   */
-  locales: {
-    /**
-     * BCP 47 code. An ISO 639-1 language, or that language plus a short region.
-     *
-     * @example 'en'
-     * @example 'pt-BR'
-     */
-    code: string;
-    /**
-     * Label shown in the locale switcher.
-     *
-     * @example 'English'
-     */
-    label: string;
-  }[];
-  /**
-   * Cookie that stores the selected locale.
-   *
-   * @default 'dl-locale'
-   */
-  cookie?: string;
-  /**
-   * Behavior when the active locale has no translation slot.
-   * `strict` is accepted here and applied in a later pass, meaning leave it empty.
-   *
-   * @default 'fallback'
-   */
-  untranslated?: 'fallback' | 'strict';
-};
-/**
- * Allowlist written to `.nuxt/doclayer/locale.json`.
- *
- * @private
- */
-export type LocaleRegistry = {
-  /**
-   * Default locale code. This locale is not prefixed in URLs.
-   *
-   * @default 'en'
-   */
-  default: string;
-  /**
-   * Allowlisted locale codes, including the default.
-   *
-   * @default ['en']
-   */
-  codes: string[];
-  /**
-   * Switcher labels keyed by locale code.
-   *
-   * @default { en: 'English' }
-   */
-  labels: Record<string, string>;
-};
 /** Schema.org metadata interface. */
 export type SchemaOrg = Partial<{
   /**

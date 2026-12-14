@@ -38,6 +38,8 @@ export default defineDoclayerModule({
         ...(await collectArtifacts({ path: `${runtimeLoc}/config`, dst: 'doclayer' }, [
           ['content.', 'content.config', 'contentConfig'],
           ['app.server.', 'app.server', 'initialAppConfig'],
+          // TODO [next]: consider if needed in the #build
+          ['locale.', 'locale', 'localeConfig'],
           ['modules.', 'modules', 'modulesMeta', 'modules'],
         ])),
         ...(await collectArtifacts({ path: `${runtimeLoc}/config`, dst: 'doclayer' }, [
@@ -67,7 +69,7 @@ export default defineDoclayerModule({
                 ),
             }
           : undefined,
-        /* UTILITIES */
+        /* UTILITIES & HELPERS */
         ...(await collectArtifacts({
           path: `${runtimeLoc}/utils`,
           dst: '../app/.doclayer/utils',
@@ -83,14 +85,9 @@ export default defineDoclayerModule({
           dst: '../app/.doclayer/composables',
           write: false,
         })),
-        /* ADAPTERS */
-        ...(await collectArtifacts(
-          { path: `${runtimeLoc}/adapters/newsletter`, dst: '../app/.doclayer/adapters', write: false },
-          [
-            ['resend.', 'resend', 'resendAdapter'],
-            ['substack.', 'substack', 'substackAdapter'],
-          ],
-        )),
+        ...(await collectArtifacts({ path: `${runtimeLoc}/helpers`, dst: '../app/.doclayer/helpers', write: false }, [
+          ['index.', 'index', 'appHelpers', '*'],
+        ])),
         /* STYLES */
         ...(await collectArtifacts({
           path: `${runtimeLoc}/assets/styles`,

@@ -74,6 +74,10 @@ function resolveTranslationSlot(localeCode: string, locale: Locale | undefined, 
   const locales = locale?.locales;
   const isLocaleConfigured = Array.isArray(locales) && locales.some((entry) => entry?.code === localeCode);
   if (isLocaleConfigured && slotNames.includes(localeCode)) return { name: localeCode, lang: localeCode };
+  // Strict mode does not substitute the default slot. The missing name renders nothing.
+  if (dl.locale?.untranslated === 'strict' && isLocaleConfigured && localeCode !== defaultCode) {
+    return { name: localeCode, lang: localeCode };
+  }
   return { name: 'default', lang: defaultCode };
 }
 </script>

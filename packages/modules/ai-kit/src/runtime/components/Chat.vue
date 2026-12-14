@@ -117,6 +117,7 @@ const messagesUi = {
   root: 'p-0! relative!',
   viewport: 'uc-chat-viewport sticky! bottom-[10%]!',
 } satisfies ChatMessagesProps['ui'];
+
 // Template refs
 const chatModal = true;
 const chatPromptBarRef = ref<{ contextUsageEl: HTMLDivElement | null } | null>(null);

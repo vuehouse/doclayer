@@ -1,10 +1,10 @@
 import { addPlugin, createResolver, defineNuxtModule } from '@nuxt/kit';
+import pkg from '../package.json';
 import { exclusions } from './runtime/static';
 import { useLogger } from './runtime/utils/logger';
 import { mergeConfigs } from './runtime/utils/tools';
-import pkg from '../package.json';
 
-import type { ModuleDependencyGraph, ModuleOptions } from '@vuehouse/dl-search/types';
+import type { LocaleRuntimeConfig, ModuleDependencyGraph, ModuleOptions } from '@vuehouse/dl-search/types';
 
 const initialDebug = (value: boolean = false): ModuleOptions['debug'] => ({
   mint: true,
@@ -161,6 +161,7 @@ declare module '@nuxt/schema' {
   }
   interface PublicRuntimeConfig {
     dlSearch: ModuleOptions<boolean>;
+    locale: LocaleRuntimeConfig;
   }
 }
 

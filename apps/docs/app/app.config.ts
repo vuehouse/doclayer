@@ -27,8 +27,9 @@ export default defineDoclayerAppConfig({
       locales: [
         { code: 'en', label: 'English' },
         { code: 'de', label: 'Deutsch' },
-        { code: 'pt', label: 'Portugeese' },
+        { code: 'pt', label: 'Portuguese' },
       ],
+      untranslated: 'strict',
     },
     adapters: {
       newsletter: newsletterAdapter('newsletter-resend', {

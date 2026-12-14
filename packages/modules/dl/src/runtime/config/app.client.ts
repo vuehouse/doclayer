@@ -1,4 +1,4 @@
-import type { AppConfig as InitialAppConfig, Locale } from '@vuehouse/dl/types';
+import type { AppConfig as InitialAppConfig } from '@vuehouse/dl/types';
 
 export const config = {
   meta: {
@@ -17,7 +17,7 @@ export const config = {
     locales: [{ code: 'en', label: 'English' }],
     cookie: 'dl-locale',
     untranslated: 'fallback',
-  } satisfies Locale,
+  },
   schemaOrg: {
     inLanguage: 'en',
     publisher: {
