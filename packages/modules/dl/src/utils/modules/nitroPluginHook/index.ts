@@ -7,8 +7,7 @@ import { defineDoclayerModule } from '../macros';
 const meta = composeModuleMeta({
   name: 'nitro-plugin-hook',
 });
-/** Nitro plugins that need app virtuals (`#imports`, `#content/*`) and must live under `.nuxt/doclayer/nitro`. */
-const plugins = ['extendLLMs', 'hydrateAdapterData'];
+
 /**
  * Nitro Plugin Hook Module
  *
@@ -22,6 +21,7 @@ const plugins = ['extendLLMs', 'hydrateAdapterData'];
 export default defineDoclayerModule({
   meta,
   async setup(_, { options, logger, resolvePath, runtimeLoc }) {
+    // Try to hook Nitro plugins
     try {
       const extension = options.isDev ? 'ts' : 'js';
       await utilAsyncMap<(typeof plugins)[number]>(plugins, async (name) => {
@@ -64,3 +64,5 @@ export default defineDoclayerModule({
     }
   },
 });
+// Define Nitro plugins that need app virtuals
+const plugins = ['extendLLMs', 'hydrateAdapterData'];

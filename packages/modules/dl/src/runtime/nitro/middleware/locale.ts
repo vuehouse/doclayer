@@ -25,8 +25,6 @@ export default defineNuxtRouteMiddleware((to) => {
   const target = appHelpers.resolveLocaleRedirect({
     search,
     path: to.path,
-    cookie: localeCookie.value,
-    registry: localeRegistry,
   });
   if (!target || target === to.path || target === `${to.path}${search}`) return;
 
@@ -35,9 +33,7 @@ export default defineNuxtRouteMiddleware((to) => {
   return navigateTo(target, { redirectCode: 302 });
 });
 /**
- * Detects the static crawl.
- *
- * The redirect stays off there. Following it would skip the unprefixed pages.
+ * Detects the static crawl. The redirect stays off there. Following it would skip the unprefixed pages.
  *
  * @returns Whether this request is a prerender fetch.
  */

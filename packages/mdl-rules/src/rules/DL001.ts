@@ -4,7 +4,15 @@ import { findAppRootPath, parseTSLiteral } from './utils';
 
 import type { Rule } from 'markdownlint';
 
-/** Ensures DlLink (:dl-link) component markers are properly defined and registered. */
+/**
+ * DL001 Markdownlint Rule
+ *
+ * Ensures DlLink (:dl-link) component markers are properly defined and registered.
+ *
+ * @license MIT
+ * @author vue.house
+ * @preserve
+ */
 export default {
   names: ['DL001', 'dl-link-check'],
   description: 'Ensure :dl-link component is properly defined',

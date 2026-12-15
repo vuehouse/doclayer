@@ -5,7 +5,7 @@ import { addTemplates } from '../../nitro';
 import { defineDoclayerModule } from '../macros';
 import { resolveLocaleConfig } from './helpers';
 
-import type { AppConfig, Module, RuntimeConfig } from '@vuehouse/dl/types';
+import type { AppConfig, Module } from '@vuehouse/dl/types';
 
 const meta = composeModuleMeta({
   name: 'locale-resolve',
@@ -33,11 +33,11 @@ export default defineDoclayerModule({
     }
     // Try to generate the locale registry, further adding it to the build folder.
     try {
-      const publicRuntimeConfig = utilCastItem<RuntimeConfig['public']>(nuxt.options.runtimeConfig.public);
       const resolvedLocaleConfig = resolveLocaleConfig(localeConfig?.default?.dl?.locale);
-      publicRuntimeConfig.locale = resolvedLocaleConfig.config;
+      nuxt.options.runtimeConfig.public.locale = resolvedLocaleConfig.config;
+      // Log any of failed locale generation step warnings
       resolvedLocaleConfig.warnings.forEach((warning) => logger.warn(utilLogMessage([warning])));
-
+      // Add locale internals
       kit.addRouteMiddleware(
         {
           name: 'dl-locale',

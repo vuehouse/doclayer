@@ -2,8 +2,6 @@
 import localeRegistry from '#build/doclayer/locale.json';
 import { isAppPath, isDocumentPath } from '@vuehouse/dl-core/exports';
 
-import type { LocaleRegistry } from '@vuehouse/dl/types';
-
 /** Locale taken from the URL, plus the path used to load the content document. */
 export type LocaleRoute = {
   /** Active locale code. The default locale when the URL has no locale prefix. */
@@ -34,12 +32,8 @@ export type LocaleAlternate = {
 export type LocaleRedirectInput = {
   /** Request path, without a query or hash. */
   path: string;
-  /** Raw query string, including the leading `?`, when the request has one. */
+  /** Raw search query string, including the leading `?`, when the request has one. */
   search?: string;
-  /** Cookie value. Ignored unless it is an allowlisted locale code. */
-  cookie?: string | null;
-  /** Allowlist from `.nuxt/doclayer/locale.json`. */
-  registry: LocaleRegistry;
 };
 
 /**
@@ -48,20 +42,18 @@ export type LocaleRedirectInput = {
  * The landing path `/` stays unprefixed. Its locale comes from the cookie when that code is allowlisted.
  *
  * @param path - Route path, without a query or hash.
- * @param cookie - Locale cookie. Used only when `path` is `/`.
  * @returns Active code and the content path with that prefix removed.
  * @example
  * ```ts
  * resolveLocalePath('/de/docs/guide', ...localeRegistry });
  * ```
  */
-export function resolveLocalePath(path: string, cookie?: string | null): LocaleRoute {
+export function resolveLocalePath(path: string): LocaleRoute {
   const routePath = path.startsWith('/') ? path : `/${path}`;
   const routePrefix = routePath.split('/').at(1) ?? '';
-  if (!routePrefix || routePrefix === localeRegistry.config.default || !checkLocaleCode(localeRegistry, routePrefix)) {
+  if (!routePrefix || routePrefix === localeRegistry.config.default || !checkLocaleCode(routePrefix)) {
     return {
-      code:
-        routePath === '/' && cookie && checkLocaleCode(localeRegistry, cookie) ? cookie : localeRegistry.config.default,
+      code: localeRegistry.config.default,
       path: routePath,
     };
   }
@@ -79,9 +71,11 @@ export function resolveLocalePath(path: string, cookie?: string | null): LocaleR
  * ```
  */
 export function buildLocalePath(contentPath: string, code: string): string | undefined {
-  if (!checkLocaleCode(localeRegistry, code)) return undefined;
+  if (!checkLocaleCode(code)) return undefined;
+
   const path = resolveLocalePath(contentPath).path;
   if (!isAppPath(path)) return undefined;
+
   if (code === localeRegistry.config.default || path === '/') return path;
   return `/${code}${path}`;
 }
@@ -89,30 +83,32 @@ export function buildLocalePath(contentPath: string, code: string): string | und
  * Resolves a redirect for an unprefixed document request.
  *
  * @param input - Request path, query, cookie, and locale registry.
- * @returns Redirect path, or nothing when the request should stay put.
+ * @returns Redirect path, or `undefined` when the request should stay put.
  * @example
  * ```ts
  * resolveLocaleRedirect({
  *   path: '/docs/guide',
  *   cookie: 'de',
- *   registry: { ...localeRegistry },
  * });
  * ```
  */
 export function resolveLocaleRedirect(input: LocaleRedirectInput): string | undefined {
   const routePath = input.path.startsWith('/') ? input.path : `/${input.path}`;
   if (!isDocumentPath(routePath)) return undefined;
-  const resolved = resolveLocalePath(routePath);
-  if (resolved.path === '/') {
-    if (resolved.code === input.registry.config.default || routePath === '/') return undefined;
-    return `/${normalizeSearch(input.search)}`;
+
+  const resolvedLocalPath = resolveLocalePath(routePath);
+  if (resolvedLocalPath.path === '/') {
+    if (resolvedLocalPath.code === localeRegistry.config.default || routePath === '/') return undefined;
+    return `/${normalizeSearchQuery(input.search)}`;
   }
-  const code = input.cookie;
-  if (!code || code === input.registry.config.default || !checkLocaleCode(input.registry, code)) return undefined;
-  if (resolved.code !== input.registry.config.default) return undefined;
-  const target = buildLocalePath(resolved.path, code);
+
+  const code = resolvedLocalPath.code;
+  if (!code || code === localeRegistry.config.default || !checkLocaleCode(code)) return undefined;
+  if (resolvedLocalPath.code !== localeRegistry.config.default) return undefined;
+
+  const target = buildLocalePath(resolvedLocalPath.path, code);
   if (!target || target === routePath || !isAppPath(target)) return undefined;
-  return `${target}${normalizeSearch(input.search)}`;
+  return `${target}${normalizeSearchQuery(input.search)}`;
 }
 /**
  * Lists the header switcher links.
@@ -130,6 +126,7 @@ export function resolveLocaleRedirect(input: LocaleRedirectInput): string | unde
  */
 export function listLocale(contentPath: string): LocaleSwitcherItem[] {
   if (localeRegistry.codes.length < 2) return [];
+
   return localeRegistry.codes.flatMap((code) => {
     const href = buildLocalePath(contentPath, code);
     if (!href) return [];
@@ -154,13 +151,14 @@ export function listLocaleAlternates(contentPath: string): LocaleAlternate[] {
   return buildLocaleAlternates(listLocale(contentPath), localeRegistry.config.default);
 }
 /**
- * Builds `hreflang` entries from switcher links.
+ * Builds `hreflang` entries from switcher (built) links.
  *
  * Duplicate paths collapse to one entry. `x-default` is the default locale path.
  * A single distinct path produces no alternates.
  *
  * @param items - Switcher links for one content path.
  * @param defaultCode - Unprefixed locale code.
+ * @see {@link https://developers.google.com/search/blog/2013/04/x-default-hreflang-for-international-pages}
  * @returns Alternate paths, or an empty list when there is no second URL.
  * @example
  * ```ts
@@ -188,7 +186,7 @@ export function buildLocaleAlternates(items: LocaleSwitcherItem[], defaultCode: 
   return alternates;
 }
 /**
- * Open Graph locale for an active language code.
+ * Resolves the Open Graph locale for an active language code.
  *
  * A configured value such as `en_US` stays when it names the same language as the default locale.
  * Any other active code replaces it. A region hyphen becomes an underscore (`pt-BR` becomes `pt_BR`).
@@ -214,8 +212,8 @@ export function resolveOpenGraphLocale(code: string, metadataLocale: unknown): s
  * @param code - Path segment or cookie value.
  * @returns Whether the code is allowlisted.
  */
-function checkLocaleCode(registry: LocaleRegistry, code: string): boolean {
-  return registry.codes.includes(code);
+function checkLocaleCode(code: string): boolean {
+  return localeRegistry.codes.includes(code);
 }
 /**
  * Keeps a query string only when it is a same-document search, not a second URL.
@@ -223,7 +221,7 @@ function checkLocaleCode(registry: LocaleRegistry, code: string): boolean {
  * @param search - Raw query string.
  * @returns Search to append, or an empty string.
  */
-function normalizeSearch(search: string | undefined): string {
+function normalizeSearchQuery(search: string | undefined): string {
   if (!search || search === '?' || !search.startsWith('?') || /[\r\n]/.test(search)) return '';
   return search;
 }

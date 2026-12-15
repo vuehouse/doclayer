@@ -9,8 +9,6 @@ import {
 } from '../src/runtime/helpers/locale/route';
 import stubbedLocaleRegistry from './stubs/locale';
 
-const registry = stubbedLocaleRegistry;
-
 describe('resolveLocalePath', () => {
   it('strips a non-default locale prefix', () => {
     expect(resolveLocalePath('/de/docs/guide')).toEqual({ code: 'de', path: '/docs/guide' });
@@ -28,7 +26,7 @@ describe('buildLocalePath', () => {
     expect(buildLocalePath('/docs/guide', 'pt-BR')).toBe('/pt-BR/docs/guide');
     expect(buildLocalePath('/docs/guide', 'en')).toBe('/docs/guide');
     expect(buildLocalePath('/', 'de')).toBe('/');
-    expect(resolveLocalePath('/', 'de')).toEqual({ code: 'de', path: '/' });
+    expect(resolveLocalePath('/')).toEqual({ code: 'en', path: '/' });
   });
 
   it('rejects codes that are not in dl.locale', () => {
@@ -59,38 +57,21 @@ describe('listLocale', () => {
 });
 
 describe('resolveLocaleRedirect', () => {
-  it('prefixes an unprefixed document path from an allowlisted cookie', () => {
-    expect(resolveLocaleRedirect({ path: '/docs/guide', cookie: 'de', registry })).toBe('/de/docs/guide');
-    expect(
-      resolveLocaleRedirect({
-        path: '/docs/guide',
-        search: '?q=1',
-        cookie: 'pt-BR',
-        registry,
-      }),
-    ).toBe('/pt-BR/docs/guide?q=1');
-    expect(resolveLocaleRedirect({ path: '/', cookie: 'de', registry })).toBeUndefined();
-    expect(resolveLocaleRedirect({ path: '/de', cookie: 'en', registry })).toBe('/');
-    expect(resolveLocaleRedirect({ path: '/pt-BR', search: '?q=1', registry })).toBe('/?q=1');
-    expect(
-      resolveLocaleRedirect({
-        path: '/docs/guide',
-        search: '?\r\nLocation:https://evil.example',
-        cookie: 'de',
-        registry,
-      }),
-    ).toBe('/de/docs/guide');
+  it('sends a non-default locale landing path back to /', () => {
+    expect(resolveLocaleRedirect({ path: '/' })).toBeUndefined();
+    expect(resolveLocaleRedirect({ path: '/de' })).toBe('/');
+    expect(resolveLocaleRedirect({ path: '/pt-BR', search: '?q=1' })).toBe('/?q=1');
+    expect(resolveLocaleRedirect({ path: '/de', search: '?\r\nLocation:https://evil.example' })).toBe('/');
   });
 
-  it('ignores the default locale, prefixed urls, unknown cookies, and non-document paths', () => {
-    expect(resolveLocaleRedirect({ path: '/docs/guide', cookie: 'en', registry })).toBeUndefined();
-    expect(resolveLocaleRedirect({ path: '/de/docs/guide', cookie: 'de', registry })).toBeUndefined();
-    expect(resolveLocaleRedirect({ path: '/docs/guide', cookie: 'v1', registry })).toBeUndefined();
-    expect(resolveLocaleRedirect({ path: '/docs/guide', cookie: 'fr', registry })).toBeUndefined();
-    expect(resolveLocaleRedirect({ path: '/_nuxt/entry.js', cookie: 'de', registry })).toBeUndefined();
-    expect(resolveLocaleRedirect({ path: '/api/adapter/resend', cookie: 'de', registry })).toBeUndefined();
-    expect(resolveLocaleRedirect({ path: '//evil.example', cookie: 'de', registry })).toBeUndefined();
-    expect(resolveLocaleRedirect({ path: '/docs/../secret', cookie: 'de', registry })).toBeUndefined();
+  it('ignores the default locale, prefixed urls, search queries, and non-document paths', () => {
+    expect(resolveLocaleRedirect({ path: '/docs/guide' })).toBeUndefined();
+    expect(resolveLocaleRedirect({ path: '/de/docs/guide' })).toBeUndefined();
+    expect(resolveLocaleRedirect({ path: '/docs/guide', search: '?q=1' })).toBeUndefined();
+    expect(resolveLocaleRedirect({ path: '/_nuxt/entry.js', search: '?q=1' })).toBeUndefined();
+    expect(resolveLocaleRedirect({ path: '/api/adapter/resend', search: '?q=1' })).toBeUndefined();
+    expect(resolveLocaleRedirect({ path: '//evil.example', search: '?q=1' })).toBeUndefined();
+    expect(resolveLocaleRedirect({ path: '/docs/../secret', search: '?q=1' })).toBeUndefined();
   });
 });
 

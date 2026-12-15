@@ -1,4 +1,4 @@
-import { appHelpers, localeConfig, useAppConfig, useCookie, useRoute, utilCastItem } from '#imports';
+import { appHelpers, useAppConfig, useRoute, utilCastItem } from '#imports';
 import { computed } from 'vue';
 
 import type { InitialAppConfig } from '@vuehouse/dl/types';
@@ -30,8 +30,7 @@ export default function useLocale(): {
   const {
     dl: { locale },
   } = utilCastItem<InitialAppConfig>(useAppConfig());
-  const resolvedLocaleCookie = useCookie<string | null>(locale?.cookie ?? '', localeConfig.cookieOptions);
-  const resolvedLocale = computed(() => appHelpers.resolveLocalePath(route.path, resolvedLocaleCookie.value));
+  const resolvedLocale = computed(() => appHelpers.resolveLocalePath(route.path));
   const isLocaleEnabled = (locale?.locales?.length ?? 0) > 1;
 
   return {
