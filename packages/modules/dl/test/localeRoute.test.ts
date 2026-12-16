@@ -64,9 +64,19 @@ describe('resolveLocaleRedirect', () => {
     expect(resolveLocaleRedirect({ path: '/de', search: '?\r\nLocation:https://evil.example' })).toBe('/');
   });
 
+  it('prefixes an unprefixed document when the cookie names another locale', () => {
+    expect(resolveLocaleRedirect({ path: '/docs/guide', cookie: 'de' })).toBe('/de/docs/guide');
+    expect(resolveLocaleRedirect({ path: '/docs/guide', search: '?q=1', hash: '#top', cookie: 'pt-BR' })).toBe(
+      '/pt-BR/docs/guide?q=1#top',
+    );
+    expect(resolveLocaleRedirect({ path: '/de', hash: '#section' })).toBe('/#section');
+    expect(resolveLocaleRedirect({ path: '/', cookie: 'de' })).toBeUndefined();
+  });
+
   it('ignores the default locale, prefixed urls, search queries, and non-document paths', () => {
     expect(resolveLocaleRedirect({ path: '/docs/guide' })).toBeUndefined();
-    expect(resolveLocaleRedirect({ path: '/de/docs/guide' })).toBeUndefined();
+    expect(resolveLocaleRedirect({ path: '/docs/guide', cookie: 'en' })).toBeUndefined();
+    expect(resolveLocaleRedirect({ path: '/de/docs/guide', cookie: 'de' })).toBeUndefined();
     expect(resolveLocaleRedirect({ path: '/docs/guide', search: '?q=1' })).toBeUndefined();
     expect(resolveLocaleRedirect({ path: '/_nuxt/entry.js', search: '?q=1' })).toBeUndefined();
     expect(resolveLocaleRedirect({ path: '/api/adapter/resend', search: '?q=1' })).toBeUndefined();

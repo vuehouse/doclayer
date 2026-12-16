@@ -30,13 +30,15 @@ const router = useRouter();
 const locale = useLocale();
 const { data: inDocData } = useInDocData();
 
-const contentRoute = router.resolve({ path: locale.barePath.value }) as RouteLocationNormalizedLoaded;
+const contentPath = computed(() => locale.barePath.value.replace(/\/$/, ''));
+const contentRoute = router.resolve({ path: contentPath.value }) as RouteLocationNormalizedLoaded;
 // Collection is the first segment of the content path. A locale prefix is not a collection.
 const collection = toValue(await utilCollectionName<CollectionName>(contentRoute));
-const pageData = useState<Collections[CollectionName]>(`dl-collection-${utilSlugGen(route?.path || utilUID())}-data`);
+const pageData = useState<Collections[CollectionName]>(
+  `dl-collection-${utilSlugGen(contentPath.value || utilUID())}-data`,
+);
 if (utilCollectionCheck(collection) && !utilContentBody(pageData)) {
   // If the route is `/de/docs/guide`, loads the `/docs/guide` document.
-  const contentPath = computed(() => locale.barePath.value.replace(/\/$/, ''));
   const { data: page } = utilCastItem<Awaited<{ data: Ref<Collections[CollectionName]> }>>(
     await useAsyncData(
       contentPath.value,

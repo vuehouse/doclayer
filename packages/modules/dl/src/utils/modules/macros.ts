@@ -2,8 +2,7 @@ import { utilCastItem } from '#exports';
 import { dlConfig } from '#exports/server';
 import * as nuxtKit from '@nuxt/kit';
 import { logger } from '@vuehouse/dl-core/exports';
-import { existsSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { hooks } from '../hooks';
 
 import type { Nuxt } from '@nuxt/schema';
@@ -97,7 +96,7 @@ type DlModuleReturn<Meta extends MetaRecord> = Omit<DlModule<Meta>, 'setup'> & {
  * ```
  */
 export function defineDoclayerModule<Meta extends MetaRecord>(module: DlModule<Meta>): DlModuleReturn<Meta>;
- 
+
 export function defineDoclayerModule<Meta extends MetaRecord>(module: DlModuleCall<Meta>): DlModuleReturn<Meta>;
 export function defineDoclayerModule<Meta extends MetaRecord>(
   module: DlModule<Meta> | DlModuleCall<Meta>,
@@ -112,7 +111,10 @@ export function defineDoclayerModule<Meta extends MetaRecord>(
       const resolvePath = nuxtKit.createResolver(import.meta.url).resolve;
       // As this file is `src/utils/modules/macros.ts` under prepare, and `dist/module.mjs` once bundled,
       // `--dldev` keeps the source tree. A plain prepare reads `dist/runtime` from that same source file.
-      const runtimeLoc = existsSync(resolvePath('./../../runtime')) ? './../../runtime' : './runtime';
+      const runtimeLoc = (await stat(resolvePath('./../../runtime')).then(
+        () => './../../runtime',
+        () => './runtime',
+      )) as Awaited<Context['runtimeLoc']>;
       return await module.setup(nuxtKit, {
         nuxt,
         options,

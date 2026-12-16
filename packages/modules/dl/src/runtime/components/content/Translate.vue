@@ -56,7 +56,7 @@ const renderedSlot = computed(() => resolveTranslationSlot(code.value, dl.locale
 /**
  * Picks the single slot that renders for the active locale.
  *
- * @param localeCode - Active locale from the URL.
+ * @param code - Active locale from the URL.
  * @param locale - `dl.locale` from the app config.
  * @param slotNames - Slot names.
  * @returns The slot name to render and the language of that slot.
@@ -69,16 +69,18 @@ const renderedSlot = computed(() => resolveTranslationSlot(code.value, dl.locale
  * );
  * ```
  */
-function resolveTranslationSlot(localeCode: string, locale: Locale | undefined, slotNames: string[]): TranslationSlot {
-  const defaultCode = typeof locale?.default === 'string' && locale.default ? locale.default : 'en';
+function resolveTranslationSlot(code: string, locale: Locale | undefined, slotNames: string[]): TranslationSlot {
   const locales = locale?.locales;
-  const isLocaleConfigured = Array.isArray(locales) && locales.some((entry) => entry?.code === localeCode);
-  if (isLocaleConfigured && slotNames.includes(localeCode)) return { name: localeCode, lang: localeCode };
-  // Strict mode does not substitute the default slot. The missing name renders nothing.
-  if (dl.locale?.untranslated === 'strict' && isLocaleConfigured && localeCode !== defaultCode) {
-    return { name: localeCode, lang: localeCode };
+  const defaultLocaleCode = typeof locale?.default === 'string' && locale.default ? locale.default : 'en';
+  const isLocaleConfigured = Array.isArray(locales) && locales.some((entry) => entry?.code === code);
+  // If the locale is configured and the slot name is included, return the slot name and the locale code.
+  if (
+    isLocaleConfigured &&
+    (slotNames.includes(code) || (dl.locale?.untranslated === 'strict' && code !== defaultLocaleCode))
+  ) {
+    return { name: code, lang: code };
   }
-  return { name: 'default', lang: defaultCode };
+  return { name: 'default', lang: defaultLocaleCode };
 }
 </script>
 

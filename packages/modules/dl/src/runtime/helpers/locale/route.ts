@@ -34,6 +34,10 @@ export type LocaleRedirectInput = {
   path: string;
   /** Raw search query string, including the leading `?`, when the request has one. */
   search?: string;
+  /** Hash fragment, including the leading `#`, when the request has one. */
+  hash?: string;
+  /** Locale cookie. An allowlisted non-default code prefixes the document path. */
+  cookie?: string | null;
 };
 
 /**
@@ -82,7 +86,10 @@ export function buildLocalePath(contentPath: string, code: string): string | und
 /**
  * Resolves a redirect for an unprefixed document request.
  *
- * @param input - Request path, query, cookie, and locale registry.
+ * An unprefixed document stays on the default locale unless the cookie names another allowlisted language.
+ * A path that already has that prefix is left alone. The landing path stays `/`. The hash is kept on the target.
+ *
+ * @param input - Request path, query, and locale cookie.
  * @returns Redirect path, or `undefined` when the request should stay put.
  * @example
  * ```ts
@@ -99,16 +106,16 @@ export function resolveLocaleRedirect(input: LocaleRedirectInput): string | unde
   const resolvedLocalPath = resolveLocalePath(routePath);
   if (resolvedLocalPath.path === '/') {
     if (resolvedLocalPath.code === localeRegistry.config.default || routePath === '/') return undefined;
-    return `/${normalizeSearchQuery(input.search)}`;
+    return `/${normalizeSearchQuery(input.search)}${normalizeHash(input.hash)}`;
   }
-
-  const code = resolvedLocalPath.code;
-  if (!code || code === localeRegistry.config.default || !checkLocaleCode(code)) return undefined;
   if (resolvedLocalPath.code !== localeRegistry.config.default) return undefined;
+
+  const code = input.cookie;
+  if (!code || code === localeRegistry.config.default || !checkLocaleCode(code)) return undefined;
 
   const target = buildLocalePath(resolvedLocalPath.path, code);
   if (!target || target === routePath || !isAppPath(target)) return undefined;
-  return `${target}${normalizeSearchQuery(input.search)}`;
+  return `${target}${normalizeSearchQuery(input.search)}${normalizeHash(input.hash)}`;
 }
 /**
  * Lists the header switcher links.
@@ -200,9 +207,9 @@ export function buildLocaleAlternates(items: LocaleSwitcherItem[], defaultCode: 
  * ```
  */
 export function resolveOpenGraphLocale(code: string, metadataLocale: unknown): string {
-  const configured = typeof metadataLocale === 'string' ? metadataLocale : '';
-  const configuredLanguage = configured.split('_').at(0)?.toLowerCase();
-  if (code === localeRegistry.config.default && configuredLanguage === code) return configured;
+  const configuredLocale = typeof metadataLocale === 'string' ? metadataLocale : '';
+  const configuredLanguage = configuredLocale.split('_').at(0)?.toLowerCase();
+  if (code === localeRegistry.config.default && configuredLanguage === code) return configuredLocale;
   return code.replace('-', '_');
 }
 /**
@@ -218,10 +225,22 @@ function checkLocaleCode(code: string): boolean {
 /**
  * Keeps a query string only when it is a same-document search, not a second URL.
  *
- * @param search - Raw query string.
+ * @param searchQuery - Raw query string.
  * @returns Search to append, or an empty string.
  */
-function normalizeSearchQuery(search: string | undefined): string {
-  if (!search || search === '?' || !search.startsWith('?') || /[\r\n]/.test(search)) return '';
-  return search;
+function normalizeSearchQuery(searchQuery: string | undefined): string {
+  if (!searchQuery || searchQuery === '?' || !searchQuery.startsWith('?') || /[\r\n]/.test(searchQuery)) return '';
+  return searchQuery;
+}
+/**
+ * Keeps a hash fragment only when it stays on the same document.
+ *
+ * @param hash - Raw hash, with or without the leading `#`.
+ * @returns Hash to append, or an empty string.
+ */
+function normalizeHash(hash: string | undefined): string {
+  if (!hash || hash === '#') return '';
+  const value = hash.startsWith('#') ? hash : `#${hash}`;
+  if (/[\r\n]/.test(value)) return '';
+  return value;
 }

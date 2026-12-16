@@ -46,7 +46,7 @@ type LocaleRegistry =
  */
 export default {
   names: ['DL003', 'dl-translation-slot-check'],
-  description: 'Ensure dl-t slot names are locale codes from app.config.ts',
+  description: 'Ensure dl-t slot names are locale codes from .nuxt/doclayer/locale.json',
   tags: ['doclayer', 'custom', 'content', 'component', 'dl-t', 'locale', 'rule'],
   parser: 'micromark',
   function: (params, onError) => {
@@ -97,77 +97,7 @@ export default {
     });
   },
 } as Rule;
-/**
- * Reports one setup error when `locale.json` is missing. Later fences in the file stay quiet.
- *
- * @param onError - Markdownlint error callback.
- * @param reported - Whether this file already reported a missing registry.
- * @param lineNumber - 1-based line of the translation fence.
- * @param column - 1-based column of the fence.
- * @param length - Fence length, including the component name.
- * @param detail - Setup message from the failed registry load.
- * @returns `true` once this file has reported the missing registry.
- */
-function reportMissingRegistry(
-  onError: RuleOnError,
-  reported: boolean,
-  lineNumber: number,
-  column: number,
-  length: number,
-  detail: string,
-): boolean {
-  if (reported) return true;
-  onError({
-    lineNumber,
-    range: [column, length],
-    detail,
-  });
-  return true;
-}
-/**
- * Flags a slot that is not an allowlisted locale code, or that repeats one in the same fence.
- *
- * @param onError - Markdownlint error callback.
- * @param lineNumber - 1-based slot line.
- * @param slot - Code and source range.
- * @param codes - Allowlist from `locale.json`.
- * @param codeSet - Codes already opened in this translation fence.
- */
-function reportSlot(
-  onError: RuleOnError,
-  lineNumber: number,
-  slot: { code: string; column: number; length: number },
-  codes: ReadonlySet<string>,
-  codeSet: Set<string>,
-): void {
-  const duplicate = codeSet.has(slot.code);
-  codeSet.add(slot.code);
-  if (!codes.has(slot.code)) {
-    onError({
-      lineNumber,
-      range: [slot.column, slot.length],
-      detail: `"${slot.code}" is not a locale code in app.config.ts`,
-    });
-    return;
-  }
-  if (!duplicate) return;
 
-  onError({
-    lineNumber,
-    range: [slot.column, slot.length],
-    detail: `"${slot.code}" locale slot is duplicated`,
-  });
-}
-/**
- * Loads the locale allowlist the first time a translation fence appears in this file.
- *
- * @param filePath - Markdown file being linted.
- * @param cached - Registry already loaded for this file.
- * @returns Cached registry for the file's app.
- */
-function resolveLocaleRegistry(filePath: string, cached: LocaleRegistry | undefined): LocaleRegistry {
-  return cached ?? getLocaleRegistry(filePath);
-}
 /**
  * Loads `codes` from `.nuxt/doclayer/locale.json` under the app that owns `filePath`.
  *
@@ -175,7 +105,7 @@ function resolveLocaleRegistry(filePath: string, cached: LocaleRegistry | undefi
  * @returns Allowlisted locale codes, or a single setup error when the file is missing.
  * @example
  * ```ts
- * const registry = readLocaleRegistry('/app/content/docs/guide.md');
+ * const localeRegistry = readLocaleRegistry('/app/content/docs/guide.md');
  * ```
  */
 function getLocaleRegistry(filePath: string): LocaleRegistry {
@@ -202,26 +132,40 @@ function loadLocaleRegistry(appRoot: string | null): LocaleRegistry {
 
   try {
     const parsedLocaleRegistry: unknown = JSON.parse(readFileSync(localeRegistryPath, 'utf8'));
-    const localeCodes = readLocaleCodes(parsedLocaleRegistry);
-    if (!localeCodes) return { ok: false, detail: MISSING_LOCALE_REGISTRY };
-    return { ok: true, codes: localeCodes };
+    const codes = readLocaleCodes(parsedLocaleRegistry);
+    if (!codes) return { ok: false, detail: MISSING_LOCALE_REGISTRY };
+    return { ok: true, codes: codes };
   } catch {
     return { ok: false, detail: MISSING_LOCALE_REGISTRY };
   }
 }
 /**
- * Reads the `codes` array from a locale registry payload.
+ * Reads allowlisted codes from a `locale.json` payload.
  *
- * @param registry - Parsed `.nuxt/doclayer/locale.json`.
- * @returns The code set, or `undefined` when `codes` is not a list of strings.
+ * Uses `codes` and `config.locales[].code` from the same file written by the locale-resolve module.
+ *
+ * @param localeRegistry - Parsed `.nuxt/doclayer/locale.json`.
+ * @returns The code set, or `undefined` when no codes were found.
  */
-function readLocaleCodes(registry: unknown): ReadonlySet<string> | undefined {
-  if (!registry || typeof registry !== 'object' || !('codes' in registry)) return undefined;
+function readLocaleCodes(localeRegistry: unknown): ReadonlySet<string> | undefined {
+  if (!localeRegistry || typeof localeRegistry !== 'object') return undefined;
 
-  const registryCodes = registry.codes;
-  if (!Array.isArray(registryCodes) || registryCodes.some((code) => typeof code !== 'string')) return undefined;
-
-  return new Set(registryCodes);
+  const codes = new Set<string>();
+  if ('codes' in localeRegistry && Array.isArray(localeRegistry.codes)) {
+    for (const code of localeRegistry.codes) {
+      if (typeof code === 'string' && code) codes.add(code);
+    }
+  }
+  const config = 'config' in localeRegistry ? localeRegistry.config : undefined;
+  if (config && typeof config === 'object' && 'locales' in config && Array.isArray(config.locales)) {
+    for (const locale of config.locales) {
+      if (!locale || typeof locale !== 'object' || !('code' in locale)) continue;
+      const code = locale.code;
+      if (typeof code === 'string' && code) codes.add(code);
+    }
+  }
+  if (!codes.size) return undefined;
+  return codes;
 }
 /**
  * Reads the locale code from a Markdown component slot line.
@@ -241,18 +185,53 @@ function readSlotCode(line: string, indent: number): { code: string; column: num
   if (indent > 0 && line.slice(0, indent) !== ' '.repeat(indent)) return undefined;
 
   const slotBody = line.slice(indent);
-  const codeMatch = /^#([A-Za-z][^{]*?)(?:\{[^}]*\})?\s*$/.exec(slotBody);
-  const sectionTitle = codeMatch?.at(1)?.trim();
-  if (!sectionTitle) return undefined;
-
-  const localeCode = sectionTitle.split('|').at(0)?.trim();
-  if (!localeCode) return undefined;
+  const codeMatch = /^#([A-Za-z][\w-]*)(?:\|[^\s{]+)?(?:\{[^}]*\})?\s*$/.exec(slotBody);
+  const code = codeMatch?.at(1)?.trim();
+  if (!code) return undefined;
 
   return {
-    code: localeCode,
+    code,
     column: indent + 1,
-    length: localeCode.length + 1,
+    length: code.length + 1,
   };
+}
+/**
+ * Resolves whether `code` is an allowlisted locale.
+ *
+ * The language-only form and the `lang-REGION` form match each other: `pt` and `pt-BR` are the same slot
+ * when either one is configured. A different region, such as `pt-PT`, does not match `pt-BR`.
+ *
+ * @param code - Slot code from a `#` line.
+ * @param codes - Allowlist from `.nuxt/doclayer/locale.json`.
+ * @returns Whether the slot names a configured locale.
+ * @example
+ * ```ts
+ * resolveAllowlistedLocale('pt-BR', new Set(['pt']));
+ * resolveAllowlistedLocale('pt', new Set(['pt-BR']));
+ * ```
+ */
+function resolveAllowlistedLocale(code: string, codes: ReadonlySet<string>): boolean {
+  if (codes.has(code)) return true;
+
+  const language = code.split('-').at(0) ?? '';
+  if (!language) return false;
+  if (code !== language && codes.has(language)) return true;
+  if (code !== language) return false;
+
+  for (const code of codes) {
+    if (code.startsWith(`${language}-`)) return true;
+  }
+  return false;
+}
+/**
+ * Loads the locale allowlist the first time a translation fence appears in this file.
+ *
+ * @param filePath - Markdown file being linted.
+ * @param cachedLocale - Registry already loaded for this file.
+ * @returns Cached registry for the file's app.
+ */
+function resolveLocaleRegistry(filePath: string, cachedLocale: LocaleRegistry | undefined): LocaleRegistry {
+  return cachedLocale ?? getLocaleRegistry(filePath);
 }
 /**
  * Opens a Markdown component fence (`::name`, with optional label and attributes/props).
@@ -301,9 +280,68 @@ function readFence(line: string): { marker: '`' | '~'; size: number; closer: boo
     closer: (codeOpener?.[2] ?? '').trim() === '',
   };
 }
+/**
+ * Reports one setup error when `locale.json` is missing. Later fences in the file stay quiet.
+ *
+ * @param onError - Markdownlint error callback.
+ * @param reported - Whether this file already reported a missing registry.
+ * @param lineNumber - 1-based line of the translation fence.
+ * @param column - 1-based column of the fence.
+ * @param length - Fence length, including the component name.
+ * @param detail - Setup message from the failed registry load.
+ * @returns `true` once this file has reported the missing registry.
+ */
+function reportMissingRegistry(
+  onError: RuleOnError,
+  reported: boolean,
+  lineNumber: number,
+  column: number,
+  length: number,
+  detail: string,
+): boolean {
+  if (reported) return true;
+  onError({
+    lineNumber,
+    range: [column, length],
+    detail,
+  });
+  return true;
+}
+/**
+ * Flags a slot that is not an allowlisted locale code, or that repeats one in the same fence.
+ *
+ * @param onError - Markdownlint error callback.
+ * @param lineNumber - 1-based slot line.
+ * @param slot - Code and source range.
+ * @param codes - Allowlist from `locale.json`.
+ * @param codeSet - Codes already opened in this translation fence.
+ */
+function reportSlot(
+  onError: RuleOnError,
+  lineNumber: number,
+  slot: { code: string; column: number; length: number },
+  codes: ReadonlySet<string>,
+  codeSet: Set<string>,
+): void {
+  const duplicate = codeSet.has(slot.code);
+  if (!resolveAllowlistedLocale(slot.code, codes)) {
+    onError({
+      lineNumber,
+      range: [slot.column, slot.length],
+      detail: `"${slot.code} ${codes}" is not a locale code in .nuxt/doclayer/locale.json`,
+    });
+    return;
+  }
+  if (!duplicate) return;
+
+  onError({
+    lineNumber,
+    range: [slot.column, slot.length],
+    detail: `"${slot.code}" locale slot is duplicated`,
+  });
+}
 // Define the translation component tags
 const TRANSLATION_TAGS = new Set(['dl-t', 'dl-translation', 'dl-translate']);
 // Define the missing locale registry error message
 const MISSING_LOCALE_REGISTRY = 'Module setup has not generated .nuxt/doclayer/locale.json';
-// Define the cache for the locale registry
 const localeRegistryCache = new Map<string, LocaleRegistry>();

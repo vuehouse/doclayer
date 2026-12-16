@@ -107,6 +107,9 @@
 }
 
 /* TEXT UTILITIES */
+@utility u-text-size-base {
+  font-size: var(--app-text-size);
+}
 @utility u-text-color {
   /* TODO: write how to change the main text color */
   color: var(--ui-text);

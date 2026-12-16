@@ -25,6 +25,8 @@ export default defineNuxtRouteMiddleware((to) => {
   const target = appHelpers.resolveLocaleRedirect({
     search,
     path: to.path,
+    hash: to.hash,
+    cookie: localeCookie.value,
   });
   if (!target || target === to.path || target === `${to.path}${search}`) return;
 

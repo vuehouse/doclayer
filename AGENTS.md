@@ -66,6 +66,7 @@ Read the matching `SKILL.md` from `.agents/skills/` when the task fits. Do not p
 - `write-doclayer-content-page` — create or edit Markdown in `apps/docs/content/`
 - `reuse-doclayer-content-component` — prefer existing `Dl*` components before custom markup
 - `create-doclayer-content-component` — new Vue content components in `apps/docs/app/components/content/` or module sources when extending `@vuehouse/dl`
+- `translate-doclayer-content` — wrap a Markdown fragment in `::dl-t`, read `dl.locale`, and fill locale slots with translations
 
 ## Commands
 

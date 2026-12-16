@@ -37,6 +37,21 @@ export default function useLocale(): {
     enabled: computed(() => isLocaleEnabled),
     code: computed(() => resolvedLocale.value.code),
     path: computed(() => resolvedLocale.value.path),
-    barePath: computed(() => resolvedLocale.value.path.replace(`/${resolvedLocale.value.code}`, '')),
+    barePath: computed(() => stripLeadingLocale(resolvedLocale.value.path, resolvedLocale.value.code)),
   };
+}
+/**
+ * Removes a locale code only when it is the first path segment.
+ *
+ * `/de/deployment` becomes `/deployment`. A later segment such as `/docs/deployment` stays intact.
+ *
+ * @param path - Content path, with or without a leading locale prefix.
+ * @param code - Active locale code.
+ * @returns Path without that leading prefix.
+ */
+function stripLeadingLocale(path: string, code: string): string {
+  const localePrefix = `/${code}`;
+  if (path === localePrefix) return '/';
+  if (path.startsWith(`${localePrefix}/`)) return path.slice(localePrefix.length) || '/';
+  return path;
 }
