@@ -82,4 +82,5 @@ export {
   utilAsyncMap,
   utilCastItem,
   utilLogMessage,
+  utilShortcut,
 } from '@vuehouse/dl-core/exports';

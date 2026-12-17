@@ -1,6 +1,6 @@
 {
   "name": "@vuehouse/dl-search",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "author": "@vuehouse",
   "description": "AI-powered Search Module for DocLayer (doclayer.dev)",
   "license": "MIT",
@@ -59,6 +59,7 @@
   },
   "dependencies": {
     "@nuxt/kit": "catalog:nuxt",
+    "@vuehouse/dl-core": "workspace:*",
     "consola": "catalog:global",
     "json5": "catalog:modules",
     "jsonrepair": "catalog:modules",

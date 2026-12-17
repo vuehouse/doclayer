@@ -45,15 +45,6 @@ import {
 } from '../../static/dict';
 import { clean } from '../../utils/text';
 
-const { SESSION_CLARIFICATION, SESSION_FRAGMENT_START, SESSION_ANAPHORA } = dictionary;
-// Minimum topical overlap (excluding brand/weak tokens) to treat prompts as the same topic.
-// TODO: make it configurable from the module config (both)
-const TOPIC_OVERLAP_THRESHOLD = 0.25;
-// Looser threshold used only for context-dump continuation checks.
-// const TOKEN_OVERLAP_THRESHOLD = 0.15;
-// Max intent-synonym phrases appended to a retrieval embedding query.
-const SYNONYM_EXPAND_LIMIT = 3;
-
 /**
  * Optional chat session state carried across follow-up turns.
  *
@@ -99,8 +90,19 @@ type SessionPromptOptions = {
   expandSynonyms?: boolean;
 };
 
+const { SESSION_CLARIFICATION, SESSION_FRAGMENT_START, SESSION_ANAPHORA } = dictionary;
+// Minimum topical overlap (excluding brand/weak tokens) to treat prompts as the same topic.
+// TODO: make it configurable from the module config (both)
+const TOPIC_OVERLAP_THRESHOLD = 0.25;
+// Looser threshold used only for context-dump continuation checks.
+// const TOKEN_OVERLAP_THRESHOLD = 0.15;
+// Max intent-synonym phrases appended to a retrieval embedding query.
+const SYNONYM_EXPAND_LIMIT = 3;
+
 /**
- * AI Assistant Session composables.
+ * `useAssistantSession` composable
+ *
+ * Handles assistant session state and prompt building.
  *
  * @return Assistant session toolkit.
  * @knipignore
@@ -121,7 +123,8 @@ export default function useAssistantSession() {
  * @param priorPrompts - Earlier user prompts, oldest first.
  * @param priorContext - Prior retrieved context dump.
  * @param options.aspectNarrow - When true, allow embedding the follow-up alone (retrieval).
- *   Generation should pass `false` so the model always sees the root subject for anaphora.
+ *                               Generation should pass `false` so the model always sees the
+ *                               root subject for anaphora.
  */
 function resolveAnchoredPrompt(
   prompt: string,
@@ -178,7 +181,7 @@ function buildSessionPrompt(prompt: string, session?: AssistantSession, options?
  * (aspect narrowing), the embedding query uses the follow-up alone so root nouns do not drown
  * retrieval - prior context is still merged for the model. Synonym peers are appended when
  * {@link SessionPromptOptions.expandSynonyms} is enabled (default).
- *
+
  * @param prompt - Current user prompt.
  * @param session - Chat session from the previous turn, if any.
  * @param options - Override defaults (`aspectNarrow: true`, `expandSynonyms: true`).

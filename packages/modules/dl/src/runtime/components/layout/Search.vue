@@ -1,26 +1,30 @@
 <script setup lang="ts">
 // TODO [next]: set consistent definition of the Icons
 // TODO [next]: exchange pure styles with variables
-// TODO [next][dependent]: scroll window when new content is streamed in
 import {
+  appHelpers,
   useCookie,
+  useLocale,
   useModuleOptions,
   useNavigationData,
-  useRoute,
+  useRouter,
   useURLResolver,
   utilCastItem,
   utilCollectionName,
   utilMDtoHAST,
   utilMDtoHTML,
   utilSafeHTML,
+  utilShortcut,
   utilWindowWidth,
 } from '#imports';
+import { shortcutMeta } from '@vuehouse/dl-core/utils';
 import { useDlSearch } from '@vuehouse/dl-search/exports';
 import { computed, nextTick, ref, shallowRef, toValue, useTemplateRef, watch } from 'vue';
 
 import type { ContentNavigationItem } from '@nuxt/content';
 import type { AssistantOutput, AssistantStatus, SearchResult } from '@vuehouse/dl-search/types';
 import type { MinimarkTreeNode } from '@vuehouse/dl/types';
+import type { RouteLocationNormalizedLoaded } from 'vue-router';
 
 /**
  * Search results object.
@@ -57,10 +61,13 @@ const props = withDefaults(
   },
 );
 
-const route = useRoute();
+const router = useRouter();
+const locale = useLocale();
 const moduleOptions = useModuleOptions();
 const { search: searchInit, prompt } = useDlSearch();
-const { getFlatNavigationData } = useNavigationData(toValue(await utilCollectionName(route)));
+// Collection is the first segment of the content path. A locale prefix is not a collection.
+const contentRoute = router.resolve({ path: locale.path.value }) as RouteLocationNormalizedLoaded;
+const { getFlatNavigationData } = useNavigationData(toValue(await utilCollectionName(contentRoute)));
 const { data: navigation } = await getFlatNavigationData();
 
 const searchInput = shallowRef('');
@@ -280,7 +287,7 @@ function handleSearchResult(result: SearchResult<string>): ResultFromSearch | nu
   `;
   return {
     content: resultMarkup,
-    url: detectSearchResultURL(_url?.trim()!),
+    url: resolveSearchResultURL(_url?.trim()!),
   };
 }
 /**
@@ -308,27 +315,62 @@ function cleanSearchResult(content: string): string {
  * @returns Object with the matching link object and the section name.
  */
 // TODO [next]: provide exclusion for the navigation items, like landing page
-function detectSearchResultURL(url: string | undefined): ResultFromSearch['url'] {
-  // Get the URL and section from the search result URL
-  const [_url, _section] = url?.replace(/\/$/, '').split('/#') ?? [];
-  const _page = _url?.split('/').at(-1);
-  const matchingLink = navigation.value?.find((item) => item.path === _url);
+function resolveSearchResultURL(url: string | undefined): ResultFromSearch['url'] {
+  // The index stores the content stem. Navigation already has the public path for that stem.
+  const [head, section] = url?.replace(/\/$/, '').split('/#') ?? [];
+  const indexedPath = head ? appHelpers.resolveLocalePath(head).path.replace(/\/$/, '') : undefined;
+  const stem = indexedPath?.replace(/^\//, '');
+  const resolvedLink = navigation.value?.find((item) => item.stem === stem || item.path === indexedPath);
   // Return the search result, enriching the matching link object with the section name.
   return {
-    ...matchingLink,
-    section: _section,
-    stem: _page, // used as the replacement
+    ...resolvedLink,
+    section,
+    path: resolvedLink?.path,
+    stem: resolvedLink?.path?.split('/').at(-1),
   };
 }
-
+/**
+ * Sets a search-result URL on the active locale.
+ *
+ * The indexed path is unprefixed. A missing path stays on `/` instead of becoming a relative `undefined` segment.
+ *
+ * @param url - Resolved search result URL.
+ * @returns Locale path plus the section hash, when the result has one.
+ */
+function setSearchResultURL(url: ResultFromSearch['url']): string {
+  const contentPath = url.path?.startsWith('/') ? url.path : '/';
+  const href = appHelpers.buildLocalePath(contentPath, locale.code.value) || contentPath;
+  if (!url.section) return href;
+  return `${href}#${url.section}`;
+}
+/**
+ * Handles the opening/closing of the search modal.
+ */
+function handleModalOpen(event: Event | boolean = true) {
+  modal.value = typeof event === 'boolean' ? event : !modal.value;
+  if (modal.value && isAssistantEnabled.value) isAssistantEnabled.value = false;
+  searchInput.value = '';
+  searchResults.value = [];
+}
 /**
  * Handles the keydown event to open and close the Search Modal\.
  * It's built natively since Nuxt's `useShortcut` doesn't work well on returning focus event.
  */
-globalThis.document?.addEventListener('keydown', (event) => {
-  if (event.key === 'i' && event.metaKey) initializeAssistant();
-  if (event.key === 'k' && event.metaKey) handleModalOpen();
-  if (event.key === 'Escape' && modal.value) handleModalOpen(false);
+utilShortcut({
+  eventType: 'keydown',
+  shortcut: 'assistantOpen',
+  fallback: () => initializeAssistant(),
+});
+utilShortcut({
+  eventType: 'keydown',
+  shortcut: 'searchOpen',
+  fallback: () => handleModalOpen(),
+});
+utilShortcut({
+  eventType: 'keydown',
+  shortcut: 'escape',
+  preventDefault: false,
+  fallback: () => handleModalOpen(false),
 });
 
 // Set the visibility state of the modal
@@ -350,15 +392,6 @@ const modalUi = {
   content: 'u-background-blur! u-border-color shadow-xl light:shadow-gray-300 dark:shadow-black overflow-visible!',
   overlay: 'light:bg-white/70 dark:bg-black/70',
 };
-/**
- * Handles the opening/closing of the search modal.
- */
-function handleModalOpen(event: Event | boolean = true) {
-  modal.value = typeof event === 'boolean' ? event : !modal.value;
-  if (modal.value && isAssistantEnabled.value) isAssistantEnabled.value = false;
-  searchInput.value = '';
-  searchResults.value = [];
-}
 </script>
 
 <template>
@@ -370,11 +403,17 @@ function handleModalOpen(event: Event | boolean = true) {
     :title="modalMetadata.title"
     :ui="modalUi"
     aria-modal="true"
-    aria-keyshortcuts="A"
+    :aria-keyshortcuts="shortcutMeta.search.aria"
     class="relative"
     @after:leave="handleModalOpen(false)"
   >
-    <NuxtTooltip id="open-search" :delay-duration="0" :kbds="['⌘', 'K']" text="Search Content" role="tooltip">
+    <NuxtTooltip
+      id="open-search"
+      :delay-duration="0"
+      :kbds="[...shortcutMeta.search.kbs]"
+      text="Search Content"
+      role="tooltip"
+    >
       <Icon
         aria-describedby="open-search"
         aria-label="Open Search"
@@ -387,7 +426,7 @@ function handleModalOpen(event: Event | boolean = true) {
       v-if="isAssistantAvailable && utilWindowWidth(768)"
       key="dl-header-icon-ai-assistant"
       :delay-duration="0"
-      :kbds="['⌘', 'I']"
+      :kbds="[...shortcutMeta.assistant.kbs]"
       aria-describedby="open-ai-assistant"
       aria-label="Ask AI Assistant"
       text="Ask AI Assistant"
@@ -470,7 +509,7 @@ function handleModalOpen(event: Event | boolean = true) {
               class="uc-search-result"
             >
               <NuxtLink
-                :to="`${result.url.path}#${result.url.section}`"
+                :to="setSearchResultURL(result.url)"
                 class="uc-search-result-preview cursor-pointer inline-block w-full"
                 @click="handleModalOpen(false)"
               >

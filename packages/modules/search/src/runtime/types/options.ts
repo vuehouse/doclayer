@@ -424,3 +424,7 @@ export type ModuleRuntimeConfig = {
   useAsyncData?: GenericFunction;
   assistant?: GenericFunction;
 };
+/** Locale public runtime configuration. */
+export type LocaleRuntimeConfig = {
+  default?: unknown;
+};

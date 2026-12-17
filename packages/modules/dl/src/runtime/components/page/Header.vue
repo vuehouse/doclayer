@@ -2,9 +2,9 @@
 import {
   onMounted,
   shallowRef,
+  useLocale,
   useModuleOptions,
   useNavigationData,
-  useRoute,
   useTemplateRef,
   utilMDtoHTML,
   utilSafeHTML,
@@ -42,7 +42,7 @@ const props = withDefaults(
 );
 
 const moduleOptions = useModuleOptions().value;
-const route = useRoute();
+const locale = useLocale();
 
 const { getFlatNavigationData } = useNavigationData(props.collection);
 const { data: navigation } = await getFlatNavigationData();
@@ -53,7 +53,7 @@ const sectionIcon = shallowRef<string | null>(null);
  */
 (async function (): Promise<void> {
   if (navigation.value?.length === 0) return;
-  const section = navigation.value?.find((item) => item?.path === route?.path);
+  const section = navigation.value?.find((item) => item?.path === locale.path.value);
   sectionIcon.value = section?.icon as string;
 })();
 onMounted(() => setTimeout(() => figureRef.value?.classList.add('u-slide-in'), moduleOptions.baseTimeout / 5));

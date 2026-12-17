@@ -1,6 +1,6 @@
 {
   "name": "@vuehouse/dl",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "author": "@vuehouse",
   "description": "DocLayer - Smart Content Framework powered by Nuxt",
   "license": "MIT",
@@ -64,7 +64,7 @@
     "lint": "pnpm lint:eslint && pnpm lint:typecheck",
     "lint:eslint": "eslint . --fix",
     "lint:typecheck": "vue-tsc --noEmit",
-    "test": "vitest run || true",
+    "test": "vitest run",
     "test:watch": "vitest watch",
     "npm:stage": "pnpm stage publish --access public"
   },

@@ -219,7 +219,6 @@ function resolveTileLink(link: string | undefined): string | undefined {
  */
 function handleTileClick(link: Nullable<string>): ReturnType<typeof navigateTo> | undefined {
   if (!link) return;
-  console.log('link', link);
   return navigateTo(link, { external: link.startsWith('http') });
 }
 /**

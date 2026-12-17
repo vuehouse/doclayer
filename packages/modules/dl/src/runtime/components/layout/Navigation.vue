@@ -4,6 +4,7 @@ import {
   useAppConfig,
   useContentGuard,
   useCookie,
+  useLocale,
   useModuleOptions,
   useNavigationData,
   useRoute,
@@ -20,6 +21,7 @@ import { computed, nextTick, ref, shallowRef, toValue, watch } from 'vue';
 import type { ContentNavigationItem } from '@nuxt/content';
 import type { TooltipProps } from '@nuxt/ui';
 import type { InitialAppConfig, NavigationBlock } from '@vuehouse/dl/types';
+import type { RouteLocationNormalizedLoaded } from 'vue-router';
 
 const {
   dl: {
@@ -30,8 +32,10 @@ const {
 const moduleOptions = useModuleOptions().value;
 const router = useRouter();
 const route = useRoute();
+const locale = useLocale();
 
-const collectionName = await utilCollectionName(route);
+const contentRoute = router.resolve({ path: locale.path.value }) as RouteLocationNormalizedLoaded;
+const collectionName = await utilCollectionName(contentRoute);
 const { getNavigationData } = useNavigationData(collectionName.value);
 
 const previewTooltipConfig: TooltipProps['content'] = {
@@ -42,6 +46,7 @@ const previewTooltipConfig: TooltipProps['content'] = {
   avoidCollisions: true,
 };
 
+const contentPath = computed(() => locale.path.value);
 const navigation = ref((await getNavigationData()).data.value || []);
 const isNavigationAvailable = computed(() => navigation.value && navigation.value.length !== 0);
 const isOneLevelNavigation = shallowRef(false);
@@ -51,7 +56,7 @@ const activeSection = shallowRef<string | undefined>(activeSectionCookie.value?.
 
 const resolvePageTitle = (page: NavigationBlock['pages'][number]): string => page.label || page.title;
 const transformURL = (path: string) => utilTransformers.transformURL(path, { stripTrailingSlash: true });
-const getCurrentPath = (path: string) => transformURL(route.path) === transformURL(path);
+const getCurrentPath = (path: string) => transformURL(contentPath.value) === transformURL(path);
 const isNavigationLoading = (routePath: string) => transformURL(nextRoutePath.value || '') === transformURL(routePath);
 /**
  * Builds navigation sections based on the current route.
@@ -59,7 +64,7 @@ const isNavigationLoading = (routePath: string) => transformURL(nextRoutePath.va
  * @param forceFetch - Forces to build navigation sections at start.
  */
 async function buildSections(forceFetch: boolean = false) {
-  const newCollectionName = toValue(await utilCollectionName(route));
+  const newCollectionName = toValue(await utilCollectionName(contentRoute));
   if (newCollectionName !== collectionName.value || forceFetch) {
     navigation.value = (await getNavigationData(newCollectionName)).data.value || [];
     collectionName.value = newCollectionName;
@@ -144,7 +149,7 @@ function handleDataPreview(pages: NavigationBlock['pages']) {
  */
 function handleActiveSection() {
   const sectionIndex = builtSections.value.findIndex((section) =>
-    section.pages.some((page) => transformURL(page.path) === transformURL(route.path)),
+    section.pages.some((page) => transformURL(page.path) === transformURL(contentPath.value)),
   );
   activeSection.value = sectionIndex !== -1 ? sectionIndex.toString() : '0';
   if (!activeSectionCookie.value || activeSectionCookie.value !== activeSection.value) handleActiveSectionUpdate();

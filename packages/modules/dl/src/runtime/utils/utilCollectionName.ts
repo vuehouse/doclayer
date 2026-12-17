@@ -17,9 +17,11 @@ import type { RouteLocationNormalizedLoaded } from 'vue-router';
  * @returns Collection name.
  */
 export default async function utilCollectionName<Collection extends string = keyof PageCollections>(
-  route: RouteLocationNormalizedLoaded,
+  route: RouteLocationNormalizedLoaded | null,
   routesWildcard: Array<RouteLocationNormalizedLoaded['name']> = ['index'],
 ): Promise<Ref<Collection | undefined>> {
+  if (!route) return ref(undefined);
+
   const { matched: routeMatchers, name: routeName, query: routeQuery, params: routeParams } = route;
   // Set/get default collection state
   const collection = ref<Collection>();

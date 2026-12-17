@@ -15,7 +15,7 @@ import type { AppConfig, ModuleOptions, RuntimeConfig } from '@vuehouse/dl/types
  * Initializes the DocLayer engine and all associates.
  * Injects components, composables, and utilities, and manages data loading as well as content resolution.
  *
- * @license AGPL
+ * @license MIT
  * @author vue.house
  * @copyright vue.house
  * @preserve

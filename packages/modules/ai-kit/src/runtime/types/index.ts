@@ -4,12 +4,12 @@ import type {
   DatabaseInitialSchema,
   DeepLimited,
   HastNodes,
-  MinimarkTreeNode,
+  MinimarkTree,
 } from '@vuehouse/dl/types';
 
 /** Chat history meta. */
 export type Meta = Pick<
-  Exclude<AssistantOutput<MinimarkTreeNode | null>[number]['meta'], undefined>,
+  Exclude<AssistantOutput<MinimarkTree | null>[number]['meta'], undefined>,
   'paths' | 'topicShift' | 'confidence' | 'contextDump' | 'digest'
 >;
 /** Chat history entity. */
@@ -59,7 +59,7 @@ export type ChatMessageEntity = {
       }
     | {
         type: 'hast';
-        hast: DeepLimited<HastNodes | MinimarkTreeNode | ComarkTree['nodes']>;
+        hast: DeepLimited<HastNodes | MinimarkTree | ComarkTree['nodes']>;
       }
   )[];
 };

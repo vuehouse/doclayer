@@ -49,6 +49,11 @@ export default defineDoclayerModule({
         filePath: resolvePath(dlConfig.dirs.components, 'content/CodeInline.vue'),
         global: true,
       });
+      kit.addComponent({
+        name: 'DlT',
+        filePath: resolvePath(dlConfig.dirs.components, 'content/Translate.vue'),
+        global: true,
+      });
       kit.addComponentsDir({
         path: resolvePath(dlConfig.dirs.components, 'ui/placeholder'),
         prefix: 'DlUi',

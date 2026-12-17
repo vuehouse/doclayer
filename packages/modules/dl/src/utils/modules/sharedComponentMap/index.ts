@@ -3,8 +3,7 @@ import { dlConfig } from '#exports/server';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { composeModuleMeta } from '../../meta';
-import { addTemplates } from '../../nitro';
-import { collectFiles } from './../../app';
+import { addTemplates, collectFiles } from '../../nitro';
 import { defineDoclayerModule } from './../macros';
 
 import type { FileAfterParseHook } from '@nuxt/content';
