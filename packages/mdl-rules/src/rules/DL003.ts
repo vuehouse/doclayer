@@ -194,12 +194,30 @@ function resolveComponentOpening(line: string): Component | undefined {
   const componentOpener = /^( *)(:{2,})([A-Za-z][\w-]*)(\[[^\]]*\])?(\{[^}]*\})?\s*$/.exec(line);
   if (!componentOpener?.at(2) || !componentOpener.at(3)) return undefined;
 
+  const tag = resolveComponentTag(componentOpener.at(3) ?? '');
   return {
     colons: componentOpener.at(2)?.length ?? 0,
     indent: componentOpener.at(1)?.length ?? 0,
-    translation: TRANSLATION_TAGS.has(componentOpener.at(3)?.toLowerCase() ?? ''),
+    translation: TRANSLATION_TAGS.has(tag),
     slots: new Set(),
   };
+}
+/**
+ * Resolves an Markdown Component fence tag the way Nuxt Content does (PascalCase to kebab-case).
+ *
+ * @param name - Tag from the opening fence, for example `DlTranslate` or `dl-t`.
+ * @returns Normalized tag, for example `dl-translate`.
+ * @example
+ * ```ts
+ * resolveComponentTag('DlTranslate');
+ * resolveComponentTag('DlT');
+ * ```
+ */
+function resolveComponentTag(name: string): string {
+  return name
+    .replace(/([a-z\d])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1-$2')
+    .toLowerCase();
 }
 /**
  * Reads the colon count of a Markdown component closer (`::` alone on the line).
@@ -287,11 +305,11 @@ function reportSlot(
   onError({
     lineNumber,
     range: [slot.column, slot.length],
-    detail: `"${slot.code}" is not a locale code in app.config.ts`,
+    detail: `"${slot.code}" is not a locale code in .nuxt/doclayer/locale.json`,
   });
 }
 // Define the translation component tags
-const TRANSLATION_TAGS = new Set(['dl-t', 'dl-translate']);
+const TRANSLATION_TAGS = new Set(['dl-t', 'dl-translate', 'dl-translation']);
 // Define the missing locale registry error message
 const LOCALE_REGISTRY_RELATIVE = '.nuxt/doclayer/locale.json';
 const MISSING_LOCALE_REGISTRY = `Module setup has not generated ${LOCALE_REGISTRY_RELATIVE}`;

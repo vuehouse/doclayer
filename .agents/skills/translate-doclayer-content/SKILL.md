@@ -8,7 +8,7 @@ description: >-
 
 # Translate DocLayer content with `DlTranslate`
 
-Typical flow: the user **selects a fragment** in a Markdown file, adds it to the agent, and asks for **translation**. Produce an edit that wraps that fragment in `::dl-t` (alias: `::dl-translate`, `::dl-translation`) and fills **one slot per configured locale**.
+Typical flow: the user **selects a fragment** in a Markdown file, adds it to the agent, and asks for **translation**. Produce an edit that wraps that fragment in `::dl-t` (alias: `::dl-translate`) and fills **one slot per configured locale**.
 
 Read first:
 
@@ -42,12 +42,11 @@ Fallback when the app has not been dev-built: read `.nuxt/doclayer/locale.json` 
 
 ## 3. Decide wrap vs extend
 
-| Situation                     | Action                                                                   |
-| ----------------------------- | ------------------------------------------------------------------------ |
-| Plain Markdown, no `::dl-t`   | Wrap the fragment in a new `::dl-t` block.                               |
-| Fragment already in `::dl-t`  | Keep the fence; add or update `#code` sections only.                     |
-| Only some locales requested   | Add those slots; leave existing slots unchanged.                         |
-| Default-language body missing | Put the current source language text in the default body (unnamed slot). |
+| Situation                    | Action                                               |
+| ---------------------------- | ---------------------------------------------------- |
+| Plain Markdown, no `::dl-t`  | Wrap the fragment in a new `::dl-t` block.           |
+| Fragment already in `::dl-t` | Keep the fence; add or update `#code` sections only. |
+| Only some locales requested  | Add those slots; leave existing slots unchanged.     |
 
 ## 4. Apply `::dl-t` markup
 

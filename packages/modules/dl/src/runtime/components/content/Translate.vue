@@ -87,7 +87,7 @@ function resolveTranslationSlot(code: string, locale: Locale | undefined, slotNa
 
 <template>
   <DlWrapper v-slot="{ ui: $ui }" :ui="resolvePropsUi(props)">
-    <div :lang="renderedSlot.lang" :class="['dl-translation', $ui.base]" aria-label="DlTranslation">
+    <div :class="['dl-translation', $ui.base]" :key="code" :lang="renderedSlot.lang" aria-label="DlTranslation">
       <slot :name="renderedSlot.name"></slot>
     </div>
   </DlWrapper>

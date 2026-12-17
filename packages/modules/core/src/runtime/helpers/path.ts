@@ -15,6 +15,7 @@ export function isDocumentPath(path: string): boolean {
   if (leadingSegment === 'api') return false;
 
   const trailingSegment = segments.at(-1) ?? '';
+  // TODO [next]: revisit this as dotted files can be also documents like `0.1.md`
   return !trailingSegment.includes('.');
 }
 /**
