@@ -73,8 +73,7 @@
       "cache": false
     },
     "test": {
-      "cache": true,
-      "dependsOn": ["module:prepack"]
+      "cache": true
     },
     "test:watch": {
       "cache": false
