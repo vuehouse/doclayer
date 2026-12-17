@@ -64,7 +64,7 @@
     "lint": "pnpm lint:eslint && pnpm lint:typecheck",
     "lint:eslint": "eslint . --fix",
     "lint:typecheck": "vue-tsc --noEmit",
-    "test": "vitest run || true",
+    "test": "vitest run",
     "test:watch": "vitest watch",
     "npm:stage": "pnpm stage publish --access public"
   },

@@ -107,6 +107,9 @@
 }
 
 /* TEXT UTILITIES */
+@utility u-text-size-base {
+  font-size: var(--app-text-size);
+}
 @utility u-text-color {
   /* TODO: write how to change the main text color */
   color: var(--ui-text);
@@ -223,7 +226,7 @@
 @utility u-background-blur {
   @apply u-background-color;
   @supports (backdrop-filter: blur()) or (-webkit-backdrop-filter: blur()) {
-    @apply bg-none! bg-transparent backdrop-blur-lg;
+    @apply u-background-disabled backdrop-blur-lg;
   }
 }
 @utility u-background-grain {

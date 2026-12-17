@@ -12,6 +12,12 @@ export const config = {
     robots: process.env.DL_META_ROBOTS || 'noindex, nofollow',
     locale: 'en_US',
   },
+  locale: {
+    default: 'en',
+    locales: [{ code: 'en', label: 'English' }],
+    cookie: 'dl-locale',
+    untranslated: 'fallback',
+  },
   schemaOrg: {
     inLanguage: 'en',
     publisher: {

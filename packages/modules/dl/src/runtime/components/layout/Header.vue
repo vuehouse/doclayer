@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { navigateTo, useAppConfig, useColorMode, useImage, useRoute, useRuntimeConfig, utilCastItem } from '#imports';
+import { navigateTo, useAppConfig, useColorMode, useImage, useLocale, useRuntimeConfig, utilCastItem } from '#imports';
 import { useDlSearchPrepare } from '@vuehouse/dl-search/exports';
 import { computed, onMounted, ref, shallowRef, watch } from 'vue';
 
@@ -15,7 +15,7 @@ const {
 } = utilCastItem<InitialAppConfig>(useAppConfig());
 const { dlAiKit, dlSearch } = useRuntimeConfig().public;
 const colorMode = useColorMode();
-const route = useRoute();
+const locale = useLocale();
 const $img = useImage();
 
 const assistantStatus = shallowRef<AssistantStatus | null>(null);
@@ -24,7 +24,7 @@ const isAssistantAvailable = computed(
     dlSearch.assistant?.enabled && (assistantStatus.value === 'finished' || assistantStatus.value === 'initialized'),
 );
 const isChatKitEnabled = computed(() => dlAiKit && ['remote', 'dl'].includes(dlSearch.assistant?.model?.type || ''));
-const isCollectionPage = computed(() => route?.path !== '/');
+const isCollectionPage = computed(() => locale.path.value !== '/');
 
 const resolvedLogoPath = ref<ColorMode | undefined>(
   typeof ui.headerLogoPath === 'string' ? normalizeLogoPath(ui.headerLogoPath) : undefined,
@@ -85,14 +85,17 @@ function handleLogoPath($colorMode?: ColorMode): Nullable<string> {
 /**
  * Evaluates the header navigation active link.
  *
+ * Compares the content path with the locale prefix removed, so `/de/docs` still matches `/docs`.
+ *
  * @param link - Navigation link to check if it is active.
  * @return Active link state.
  */
 function handleActiveLink(link: NavLink) {
   const [_, collectionName] = link?.url?.split('/') || [undefined, undefined];
+  const contentPath = locale.path.value;
   return (
-    link.url === route?.path ||
-    (collectionName && collectionName.length !== 0 && route.path.includes(collectionName) && route?.path !== '/')
+    link.url === contentPath ||
+    (collectionName && collectionName.length !== 0 && contentPath.includes(collectionName) && contentPath !== '/')
   );
 }
 /**
@@ -199,6 +202,7 @@ watch(
           />
           <LazyLayoutSearch :dl-chat-kit="isChatKitEnabled" :assistant-status="assistantStatus" />
         </template>
+        <LayoutLocale v-if="locale.enabled" />
         <LayoutThemeToggle />
         <Icon
           v-if="isCollectionPage"

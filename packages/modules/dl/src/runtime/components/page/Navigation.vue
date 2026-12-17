@@ -3,8 +3,9 @@ import {
   queryCollectionItemSurroundings,
   useAppConfig,
   useAsyncData,
+  useLocale,
   useNavigationData,
-  useRoute,
+  useRouter,
   useState,
   utilCastItem,
   utilCollectionCheck,
@@ -13,34 +14,41 @@ import {
 } from '#imports';
 import { computed, toValue } from 'vue';
 
-import type { ContentNavigationItem, PageCollections } from '@nuxt/content';
-import type { InitialAppConfig, Nullable } from '@vuehouse/dl/types';
-
-type DynamicPageCollections = Omit<PageCollections, 'landing'>;
+import type { ContentNavigationItem } from '@nuxt/content';
+import type { CollectionName, InitialAppConfig, Nullable, QueryCollectionItemSurroundings } from '@vuehouse/dl/types';
+import type { RouteLocationNormalizedLoaded } from 'vue-router';
 
 const {
   dl: {
     ui: { truncatePageNavigationDescription: truncateDescription, truncatePageNavigationTitle: truncateTitle },
   },
 } = utilCastItem<InitialAppConfig>(useAppConfig());
-const route = useRoute();
+const router = useRouter();
+const locale = useLocale();
 
-const collection = toValue(await utilCollectionName<keyof DynamicPageCollections>(route));
+const contentPath = computed(() => locale.path.value.replace(/\/$/, ''));
+const contentRoute = router.resolve({ path: contentPath.value }) as RouteLocationNormalizedLoaded;
+// Collection is the first segment of the content path. A locale prefix is not a collection.
+const collection = toValue(await utilCollectionName<CollectionName>(contentRoute));
 const { getFlatNavigationData } = useNavigationData(collection);
 const { data: navigation } = await getFlatNavigationData();
 // Fetch surroundings (previous and next pages) for current path
 const surroundingsData = useState<Nullable<ContentNavigationItem[]>>(
-  `dl-surroundings-${utilSlugGen(route.path, 'path')}`,
+  `dl-surroundings-${utilSlugGen(contentPath.value, 'path')}`,
 );
 if (utilCollectionCheck(collection) && !surroundingsData.value) {
   const { data: surroundings } = await useAsyncData<ContentNavigationItem[]>(
-    `surroundings-${route.path}`,
+    `surroundings-${contentPath.value}`,
     async () =>
-      await queryCollectionItemSurroundings(collection!, route.path, {
-        before: 2,
-        after: 2,
-        fields: ['title', 'path', 'description'],
-      }),
+      utilCastItem<QueryCollectionItemSurroundings<CollectionName>>(queryCollectionItemSurroundings)(
+        collection!,
+        contentPath.value,
+        {
+          before: 2,
+          after: 2,
+          fields: ['title', 'path', 'description'],
+        },
+      ),
   );
   surroundingsData.value = surroundings.value;
 }

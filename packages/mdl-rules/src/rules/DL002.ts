@@ -4,10 +4,18 @@ import { findAppRootPath } from './utils';
 
 import type { Rule } from 'markdownlint';
 
-/** Ensures DlRenderer (:dl-renderer) component markers are properly defined and registered. */
+/**
+ * DL002 Markdownlint Rule
+ *
+ * Ensures DlRenderer (:dl-renderer) component markers are properly defined and registered.
+ *
+ * @license MIT
+ * @author vue.house
+ * @preserve
+ */
 export default {
   names: ['DL002', 'dl-renderer-check'],
-  description: 'Ensure :dl-renderer component is properly defined',
+  description: 'Ensure ":dl-renderer" component is properly defined',
   tags: ['doclayer', 'custom', 'content', 'component', 'dl-renderer', 'rule'],
   parser: 'micromark',
   function: (params, onError) => {

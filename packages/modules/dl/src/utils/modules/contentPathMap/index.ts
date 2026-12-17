@@ -1,8 +1,7 @@
-import { dlConfig } from '#exports/server';
 import { utilCastItem, utilLogMessage, utilSlugGen } from '#exports';
+import { dlConfig } from '#exports/server';
 import { composeModuleMeta } from '../../meta';
-import { addTemplates } from '../../nitro';
-import { collectFiles } from './../../app';
+import { addTemplates, collectFiles } from '../../nitro';
 import { defineDoclayerModule } from './../macros';
 
 import type { PathMapRecord, PathMapUrl } from '@vuehouse/dl/types';

@@ -128,7 +128,7 @@ function handleStepTitle(slotDefinition: string): SlotTransform {
 
 .dl-stepper {
   :deep(p) {
-    @apply u-text-color u-text-line-height-default text-base;
+    @apply u-text-color u-text-line-height-default;
   }
   ._fn-s-c:deep(div) {
     > .group {
@@ -140,6 +140,9 @@ function handleStepTitle(slotDefinition: string): SlotTransform {
     div + div {
       @apply md:w-full!;
       width: calc(100vw - 5.5rem);
+      p:last-of-type {
+        @apply mb-0;
+      }
     }
     div:not(.dl-callout):has(h4) {
       @apply mt-0;

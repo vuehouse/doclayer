@@ -59,6 +59,7 @@
   },
   "dependencies": {
     "@nuxt/kit": "catalog:nuxt",
+    "@vuehouse/dl-core": "workspace:*",
     "consola": "catalog:global",
     "json5": "catalog:modules",
     "jsonrepair": "catalog:modules",

@@ -66,6 +66,7 @@ Read the matching `SKILL.md` from `.agents/skills/` when the task fits. Do not p
 - `write-doclayer-content-page` — create or edit Markdown in `apps/docs/content/`
 - `reuse-doclayer-content-component` — prefer existing `Dl*` components before custom markup
 - `create-doclayer-content-component` — new Vue content components in `apps/docs/app/components/content/` or module sources when extending `@vuehouse/dl`
+- `translate-doclayer-content` — wrap a Markdown fragment in `::dl-t`, read `dl.locale`, and fill locale slots with translations
 
 ## Commands
 
@@ -85,7 +86,7 @@ Match the nearest file of the same type. Prefer reuse over new code.
 - Do not add new layers or abstractions unless asked (KISS).
 - Use design and architecture patterns when they fit the context.
 - Always try to reuse existing types, utilities (utils, composables, macros, etc.), and components before adding new ones; especially within the package context.
-- Keep code compact and aligned with nearby files; apply discoverable style; use one-liners for simple logic when they stay readable; never use one-liners for if/else statements.
+- Keep code compact and aligned with nearby files; apply discoverable style; use one-liners for simple logic when they stay readable; never use one-liners for if/else statements; never drop brackets for if/else statements.
 - Create a variable only when it is reused or when the expression is otherwise unclear; variables should be named in a way that is easy to understand and predict the value; don't use single word names unless they are truly self-explanatory.
 - Prefer native array methods over native loops if not necessary.
 - Always seek for natural, most performant platform (browser, Node.js, etc.) APIs.

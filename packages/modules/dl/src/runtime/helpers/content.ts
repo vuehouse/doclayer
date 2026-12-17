@@ -39,21 +39,21 @@ export function wrapMarkdownSections(markdown: string): string {
     }
     // If the fence ticks are 0, enter a fenced code block.
     if (fenceTicks === 0) {
-      const fenceOpening = resolveMDCOpen(line);
+      const fenceOpening = resolveComponentOpening(line);
       if (fenceOpening) {
         componentStack.push(fenceOpening.colons);
         buildFinalResult(line);
         continue;
       }
       // If the line is an MDC close, close the MDC stack
-      const closeColons = resolveMDCClose(line);
+      const closeColons = resolveComponentClosing(line);
       if (closeColons !== null) {
-        resolveMDCStackClose(componentStack, closeColons);
+        resolveComponentStackClose(componentStack, closeColons);
         buildFinalResult(line);
         continue;
       }
       // If the line is a section heading, open a new section
-      if (componentStack.length === 0 && resolveSectionHeading(line)) {
+      if (componentStack.length === 0 && checkSectionHeading(line)) {
         if (isSectionOpen) {
           if (finalResult.length > 0 && finalResult[finalResult.length - 1] !== '') finalResult.push('');
           // Add the section fence and a newline
@@ -62,7 +62,7 @@ export function wrapMarkdownSections(markdown: string): string {
         } else if (finalResult.length > 0 && finalResult[finalResult.length - 1] !== '') {
           finalResult.push('');
         }
-        finalResult.push(`${sectionColon}dl-section{id="${resolveSectionID(resolveHeading(line), idSet)}"}`);
+        finalResult.push(`${sectionColon}dl-section{id="${resolveSectionID(getSectionHeading(line), idSet)}"}`);
         isSectionOpen = true;
         buildFinalResult(line);
         continue;
@@ -95,12 +95,12 @@ function resolveSectionDepth(contentLines: string[]): string {
     }
     if (fenceTicks !== 0) continue;
     // If the line is an MDC open, update the max colons
-    const fenceOpening = resolveMDCOpen(line);
+    const fenceOpening = resolveComponentOpening(line);
     if (fenceOpening) {
       colonCount = Math.max(colonCount, fenceOpening.colons);
       continue;
     }
-    const closingColons = resolveMDCClose(line);
+    const closingColons = resolveComponentClosing(line);
     // If the line is an MDC close, update the max colons
     if (closingColons !== null) colonCount = Math.max(colonCount, closingColons);
   }
@@ -116,30 +116,30 @@ function resolveFenceTicks(line: string): number {
   return line.match(/^(`{3,})/)?.at(1)?.length ?? 0;
 }
 /**
- * Parses an MDC block open (`::name`, `:::name{...}`, ...).
+ * Parses a Markdown component opening (`::name`, `:::name{...}`, ...).
  *
  * @param line - Markdown line to inspect.
  */
-function resolveMDCOpen(line: string): { colons: number; name: string } | null {
+function resolveComponentOpening(line: string): { colons: number; name: string } | null {
   const match = line.match(/^(:{2,})([a-zA-Z][\w-]*)/);
   if (!match?.at(1) || !match.at(2)) return null;
   return { colons: match.at(1)?.length ?? 0, name: match.at(2) ?? '' };
 }
 /**
- * Parses an MDC block close (`::`, `:::`, ...). Returns the colon count, or `null`.
+ * Parses a Markdown component closing (`::`, `:::`, ...). Returns the colon count, or `null`.
  *
  * @param line - Markdown line to inspect.
  */
-function resolveMDCClose(line: string): number | null {
+function resolveComponentClosing(line: string): number | null {
   return line.match(/^(:{2,})\s*$/)?.at(1)?.length ?? null;
 }
 /**
- * Closes the matching MDC open (and anything nested inside it) on the colon stack.
+ * Closes the matching Markdown component open (and anything nested inside it) on the colon stack.
  *
- * @param stack - Open MDC colon counts (outer → inner).
+ * @param stack - Open Markdown component colon counts (outer → inner).
  * @param closingColons - Colon count of the closing fence.
  */
-function resolveMDCStackClose(stack: number[], closingColons: number): void {
+function resolveComponentStackClose(stack: number[], closingColons: number): void {
   const closingIndex = stack.lastIndexOf(closingColons);
   if (closingIndex !== -1) stack.length = closingIndex;
 }
@@ -148,7 +148,7 @@ function resolveMDCStackClose(stack: number[], closingColons: number): void {
  *
  * @param line - Markdown line to inspect.
  */
-function resolveSectionHeading(line: string): boolean {
+function checkSectionHeading(line: string): boolean {
   return /^#{2,3} /.test(line);
 }
 /**
@@ -156,7 +156,7 @@ function resolveSectionHeading(line: string): boolean {
  *
  * @param line - Heading line (`## ...` / `### ...`).
  */
-function resolveHeading(line: string): string {
+function getSectionHeading(line: string): string {
   return line.replace(/^#{2,3} /, '').trim();
 }
 /**

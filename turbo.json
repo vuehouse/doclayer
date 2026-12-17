@@ -73,7 +73,7 @@
       "cache": false
     },
     "test": {
-      "cache": false
+      "cache": true
     },
     "test:watch": {
       "cache": false

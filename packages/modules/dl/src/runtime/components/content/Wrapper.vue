@@ -79,7 +79,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div v-if="lazy" ref="dlWrapperRef" class="dl-wrapper dl-lazy-wrapper">
+  <div v-if="lazy" ref="dlWrapperRef" class="dl-wrapper dl-lazy-wrapper w-full">
     <template v-if="isVisible">
       <slot :ui="ui"></slot>
     </template>

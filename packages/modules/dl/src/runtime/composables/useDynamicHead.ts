@@ -1,4 +1,14 @@
-import { defineWebPage, useAppConfig, useHead, useRoute, useRuntimeConfig, useSchemaOrg, utilCastItem } from '#imports';
+import {
+  appHelpers,
+  defineWebPage,
+  useAppConfig,
+  useHead,
+  useLocale,
+  useRoute,
+  useRuntimeConfig,
+  useSchemaOrg,
+  utilCastItem,
+} from '#imports';
 
 import type { PageCollectionItemBase } from '@nuxt/content';
 import type { CollectionName, Collections, InitialAppConfig, RuntimeConfig } from '@vuehouse/dl/types';
@@ -23,6 +33,7 @@ type MetaTagInsert = {
  */
 export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Meta) {
   const route = useRoute();
+  const locale = useLocale();
   const runtimeConfig = utilCastItem<RuntimeConfig>(useRuntimeConfig());
   const appDomain =
     process.env.DL_META_DOMAIN ||
@@ -46,6 +57,12 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
     '',
   );
   const resolvedCanonical = resolvedMetadata.canonical || resolvedPageURL;
+  const openGraphLocale = appHelpers.resolveOpenGraphLocale(locale.code.value, resolvedMetadata.locale);
+  const alternateLinks = appHelpers.listLocaleAlternates(locale.path.value).flatMap((alternate) => {
+    if (!alternate.href.startsWith('/') || alternate.href.startsWith('//')) return [];
+    const path = alternate.href === '/' ? '' : alternate.href;
+    return [{ rel: 'alternate' as const, hreflang: alternate.hreflang, href: `${resolvedAppDomain}${path}` }];
+  });
   const defaultOGData = [
     {
       property: 'og:title',
@@ -57,7 +74,7 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
     },
     {
       property: 'og:locale',
-      content: resolvedMetadata.locale || 'en_US',
+      content: openGraphLocale,
     },
     {
       property: 'og:type',
@@ -112,7 +129,7 @@ export default function useDynamicHead<Meta extends MetaExtend>(pageMetadata: Me
    */
   useHead({
     title: resolvedTitle,
-    link: [{ rel: 'canonical', href: resolvedCanonical }],
+    link: [{ rel: 'canonical', href: resolvedCanonical }, ...alternateLinks],
     meta: [
       {
         name: 'description',

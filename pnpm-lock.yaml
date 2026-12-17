@@ -655,6 +655,9 @@ importers:
       '@vuehouse/dl-ai-kit':
         specifier: workspace:*
         version: link:../ai-kit
+      '@vuehouse/dl-core':
+        specifier: workspace:*
+        version: link:../core
       consola:
         specifier: catalog:global
         version: 3.4.2

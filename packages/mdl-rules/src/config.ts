@@ -1,9 +1,10 @@
 import DL001 from './rules/DL001';
 import DL002 from './rules/DL002';
+import DL003 from './rules/DL003';
 
 import type { Configuration } from 'markdownlint';
 
-const customRules = [DL001, DL002];
+const customRules = [DL001, DL002, DL003];
 
 /**
  * Markdownlint configuration for the DocLayer-based application.
@@ -133,7 +134,12 @@ export default {
   DL001: true,
   /**
    * DL002 - Checks if the DlRenderer component uses the correct syntax (:dl-renderer component name is properly defined).
-   * @see ./rules/DL001
+   * @see ./rules/DL002
    */
   DL002: true,
+  /**
+   * DL003 - Checks that slot lines inside `dl-t` and `dl-translation` are locale codes from `.nuxt/doclayer/locale.json`.
+   * @see ./rules/DL003
+   */
+  DL003: true,
 } as Configuration;

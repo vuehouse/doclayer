@@ -31,6 +31,7 @@ export default defineDoclayerAppConfig<
       footerClaim: true,
     },
     pathMap: Object.keys(pathMap) as PathMap,
+    locale: config.locale,
     transformers: {
       code: (code: string) => utilTransformers.transformCode(code),
       content: {

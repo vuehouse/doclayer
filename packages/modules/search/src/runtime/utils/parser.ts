@@ -1,3 +1,5 @@
+import { stripInactiveLocaleSlots } from '@vuehouse/dl-core/exports';
+
 import {
   asyncGZIP,
   codeProcessor,
@@ -21,6 +23,7 @@ import type {
   ModuleOptions,
   ParserInput,
 } from '@vuehouse/dl-search/types';
+import type { RuntimeConfig } from 'nuxt/schema';
 
 /** Heading pattern. */
 type Heading = `h${number}`;
@@ -53,6 +56,7 @@ export async function generateContentFromParsedAST(
     'exclusions' | 'debug'
   >;
   const { ast, collection, sharedContent }: ParserInput = data;
+  const defaultLocale = getDefaultLocale(nuxt.options.runtimeConfig);
   const parseSharedContent = typeof sharedContent === 'boolean' && !sharedContent;
   // Extract code exclusions
   const exclusions = typeof defaultExclusions === 'function' ? defaultExclusions() : defaultExclusions || {};
@@ -236,7 +240,14 @@ export async function generateContentFromParsedAST(
                           }
                         });
                       };
-                      astBlock.value.forEach((data: Block['value'][number]) => parseASTBlock(data));
+                      // Keep the default translation and drop every other locale slot
+                      const resolvedValue = stripInactiveLocaleSlots(astBlock.value, defaultLocale, {
+                        codes: [defaultLocale],
+                        defaultCode: defaultLocale,
+                        untranslated: 'fallback',
+                      });
+                      const indexedNodes = Array.isArray(resolvedValue) ? resolvedValue : astBlock.value;
+                      indexedNodes.forEach((data: Block['value'][number]) => parseASTBlock(data));
                     }
                   }
                 } catch (error) {
@@ -462,6 +473,18 @@ function flattenASTBlock(block: unknown[], parentNodeType?: string): string {
     .join('');
 }
 
+/**
+ * Reads the default translation locale from runtime config.
+ *
+ * Locale resolve writes `public.locale`. Search keeps that code and drops every other slot.
+ *
+ * @param runtimeConfig - Nuxt runtime config.
+ * @returns Default locale code, or `en` when the config has none.
+ */
+function getDefaultLocale(runtimeConfig: RuntimeConfig): string {
+  const code = runtimeConfig.public?.locale?.default;
+  return typeof code === 'string' && code ? code : 'en';
+}
 /**
  * Indexes visible tooltip trigger text (`label` or default slot) and skips `#props` template bodies.
  *
