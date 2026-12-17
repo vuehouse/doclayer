@@ -53,7 +53,7 @@ const sectionIcon = shallowRef<string | null>(null);
  */
 (async function (): Promise<void> {
   if (navigation.value?.length === 0) return;
-  const section = navigation.value?.find((item) => item?.path === locale.barePath.value);
+  const section = navigation.value?.find((item) => item?.path === locale.path.value);
   sectionIcon.value = section?.icon as string;
 })();
 onMounted(() => setTimeout(() => figureRef.value?.classList.add('u-slide-in'), moduleOptions.baseTimeout / 5));

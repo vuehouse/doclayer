@@ -1,19 +1,20 @@
 <script setup lang="ts">
 // TODO [next]: set consistent definition of the Icons
 // TODO [next]: exchange pure styles with variables
-// TODO [next][dependent]: scroll window when new content is streamed in
 import {
+  appHelpers,
   useCookie,
+  useLocale,
   useModuleOptions,
   useNavigationData,
-  useRoute,
+  useRouter,
   useURLResolver,
-  utilShortcut,
   utilCastItem,
   utilCollectionName,
   utilMDtoHAST,
   utilMDtoHTML,
   utilSafeHTML,
+  utilShortcut,
   utilWindowWidth,
 } from '#imports';
 import { shortcutMeta } from '@vuehouse/dl-core/utils';
@@ -23,6 +24,7 @@ import { computed, nextTick, ref, shallowRef, toValue, useTemplateRef, watch } f
 import type { ContentNavigationItem } from '@nuxt/content';
 import type { AssistantOutput, AssistantStatus, SearchResult } from '@vuehouse/dl-search/types';
 import type { MinimarkTreeNode } from '@vuehouse/dl/types';
+import type { RouteLocationNormalizedLoaded } from 'vue-router';
 
 /**
  * Search results object.
@@ -59,10 +61,13 @@ const props = withDefaults(
   },
 );
 
-const route = useRoute();
+const router = useRouter();
+const locale = useLocale();
 const moduleOptions = useModuleOptions();
 const { search: searchInit, prompt } = useDlSearch();
-const { getFlatNavigationData } = useNavigationData(toValue(await utilCollectionName(route)));
+// Collection is the first segment of the content path. A locale prefix is not a collection.
+const contentRoute = router.resolve({ path: locale.path.value }) as RouteLocationNormalizedLoaded;
+const { getFlatNavigationData } = useNavigationData(toValue(await utilCollectionName(contentRoute)));
 const { data: navigation } = await getFlatNavigationData();
 
 const searchInput = shallowRef('');
@@ -282,7 +287,7 @@ function handleSearchResult(result: SearchResult<string>): ResultFromSearch | nu
   `;
   return {
     content: resultMarkup,
-    url: detectSearchResultURL(_url?.trim()!),
+    url: resolveSearchResultURL(_url?.trim()!),
   };
 }
 /**
@@ -310,17 +315,33 @@ function cleanSearchResult(content: string): string {
  * @returns Object with the matching link object and the section name.
  */
 // TODO [next]: provide exclusion for the navigation items, like landing page
-function detectSearchResultURL(url: string | undefined): ResultFromSearch['url'] {
-  // Get the URL and section from the search result URL
-  const [_url, _section] = url?.replace(/\/$/, '').split('/#') ?? [];
-  const _page = _url?.split('/').at(-1);
-  const matchingLink = navigation.value?.find((item) => item.path === _url);
+function resolveSearchResultURL(url: string | undefined): ResultFromSearch['url'] {
+  // The index stores the content stem. Navigation already has the public path for that stem.
+  const [head, section] = url?.replace(/\/$/, '').split('/#') ?? [];
+  const indexedPath = head ? appHelpers.resolveLocalePath(head).path.replace(/\/$/, '') : undefined;
+  const stem = indexedPath?.replace(/^\//, '');
+  const resolvedLink = navigation.value?.find((item) => item.stem === stem || item.path === indexedPath);
   // Return the search result, enriching the matching link object with the section name.
   return {
-    ...matchingLink,
-    section: _section,
-    stem: _page, // used as the replacement
+    ...resolvedLink,
+    section,
+    path: resolvedLink?.path,
+    stem: resolvedLink?.path?.split('/').at(-1),
   };
+}
+/**
+ * Sets a search-result URL on the active locale.
+ *
+ * The indexed path is unprefixed. A missing path stays on `/` instead of becoming a relative `undefined` segment.
+ *
+ * @param url - Resolved search result URL.
+ * @returns Locale path plus the section hash, when the result has one.
+ */
+function setSearchResultURL(url: ResultFromSearch['url']): string {
+  const contentPath = url.path?.startsWith('/') ? url.path : '/';
+  const href = appHelpers.buildLocalePath(contentPath, locale.code.value) || contentPath;
+  if (!url.section) return href;
+  return `${href}#${url.section}`;
 }
 /**
  * Handles the opening/closing of the search modal.
@@ -488,7 +509,7 @@ const modalUi = {
               class="uc-search-result"
             >
               <NuxtLink
-                :to="`${result.url.path}#${result.url.section}`"
+                :to="setSearchResultURL(result.url)"
                 class="uc-search-result-preview cursor-pointer inline-block w-full"
                 @click="handleModalOpen(false)"
               >

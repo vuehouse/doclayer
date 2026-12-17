@@ -138,7 +138,7 @@ export default defineDoclayerAppConfig({
       { marker: '$claude-code', label: 'Claude Code', url: 'https://code.claude.com' },
       { marker: '$open-code', label: 'Open Code', url: 'https://open-code.ai/' },
       { marker: '$mdn', label: 'MDN', url: 'https://developer.mozilla.org/en-US' },
-      { marker: '$wikipedia', label: 'Wikipedia', url: 'https://en.wikipedia.org' },
+      { marker: '$wikipedia', label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki' },
       { marker: '$google-dev', label: 'Google Developers Guide', url: 'https://developers.google.com/' },
     ],
     headerNav: {

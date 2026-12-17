@@ -30,7 +30,7 @@ const router = useRouter();
 const locale = useLocale();
 const { data: inDocData } = useInDocData();
 
-const contentPath = computed(() => locale.barePath.value.replace(/\/$/, ''));
+const contentPath = computed(() => locale.path.value.replace(/\/$/, ''));
 const contentRoute = router.resolve({ path: contentPath.value }) as RouteLocationNormalizedLoaded;
 // Collection is the first segment of the content path. A locale prefix is not a collection.
 const collection = toValue(await utilCollectionName<CollectionName>(contentRoute));

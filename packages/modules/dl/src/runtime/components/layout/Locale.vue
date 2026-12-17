@@ -60,7 +60,14 @@ function handleLocaleSelect(code: string) {
     :ui="dropdownUi"
   >
     <NuxtTooltip :delay-duration="0" text="Language" role="tooltip">
-      <Icon aria-label="Language" name="lucide:languages" role="img" />
+      <button
+        aria-label="Change language"
+        data-dl-type="button-ghost"
+        class="flex cursor-pointer items-center"
+        type="button"
+      >
+        <Icon aria-hidden="true" name="lucide:languages" />
+      </button>
     </NuxtTooltip>
   </NuxtDropdownMenu>
 </template>
@@ -68,6 +75,9 @@ function handleLocaleSelect(code: string) {
 <style lang="css" scoped>
 @import '@vuehouse/dl/styles/utilities.css';
 
+[data-dl-type='button-ghost'] {
+  @apply u-text-color u-background-disabled;
+}
 .iconify {
   @apply w-[v-bind(ui.headerIconSize)] h-[v-bind(ui.headerIconSize)];
 }

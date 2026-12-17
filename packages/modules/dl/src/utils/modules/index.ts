@@ -29,7 +29,7 @@ import type { Nuxt } from 'nuxt/schema';
 // TODO [next]: move these checks to modules, it's not necessary here?
 export async function registerDoclayerModules(nuxtOptions: Nuxt['options'], modules: ModuleOptions['modules']) {
   // Initialize user-defined modules
-  modules && modules.length !== 0 && modules.forEach((module) => module(defineDoclayerModule).setup());
+  modules && modules.length !== 0 && modules.forEach(async (module) => await module(defineDoclayerModule).setup());
   // Initialize modules
   await resourceCleanup.setup();
   await templateResolve.setup();

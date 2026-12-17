@@ -73,12 +73,13 @@ function resolveTranslationSlot(code: string, locale: Locale | undefined, slotNa
   const locales = locale?.locales;
   const defaultLocaleCode = typeof locale?.default === 'string' && locale.default ? locale.default : 'en';
   const isLocaleConfigured = Array.isArray(locales) && locales.some((entry) => entry?.code === code);
+  const resolvedSlotNames = slotNames.map((slot) => (slot.includes('|') ? slot.split('|').at(0) : slot));
   // If the locale is configured and the slot name is included, return the slot name and the locale code.
   if (
     isLocaleConfigured &&
-    (slotNames.includes(code) || (dl.locale?.untranslated === 'strict' && code !== defaultLocaleCode))
+    (resolvedSlotNames.includes(code) || (dl.locale?.untranslated === 'strict' && code !== defaultLocaleCode))
   ) {
-    return { name: code, lang: code };
+    return { name: slotNames.find((slot) => slot.startsWith(code)) ?? code, lang: code };
   }
   return { name: 'default', lang: defaultLocaleCode };
 }

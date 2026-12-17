@@ -34,7 +34,7 @@ const router = useRouter();
 const route = useRoute();
 const locale = useLocale();
 
-const contentRoute = router.resolve({ path: locale.barePath.value }) as RouteLocationNormalizedLoaded;
+const contentRoute = router.resolve({ path: locale.path.value }) as RouteLocationNormalizedLoaded;
 const collectionName = await utilCollectionName(contentRoute);
 const { getNavigationData } = useNavigationData(collectionName.value);
 

@@ -3,8 +3,10 @@ import {
   buildLocaleAlternates,
   buildLocalePath,
   listLocale,
+  resolveLocaleCookie,
   resolveLocalePath,
   resolveLocaleRedirect,
+  resolveLocaleRoute,
   resolveOpenGraphLocale,
 } from '../src/runtime/helpers/locale/route';
 import stubbedLocaleRegistry from './stubs/locale';
@@ -20,12 +22,31 @@ describe('resolveLocalePath', () => {
   });
 });
 
+describe('resolveLocaleRoute', () => {
+  it('reads the locale cookie on the landing path', () => {
+    expect(resolveLocaleRoute('/')).toEqual({ code: 'en', path: '/' });
+    expect(resolveLocaleRoute('/', 'de')).toEqual({ code: 'de', path: '/' });
+    expect(resolveLocaleRoute('/', 'en')).toEqual({ code: 'en', path: '/' });
+    expect(resolveLocaleRoute('/', 'fr')).toEqual({ code: 'en', path: '/' });
+  });
+
+  it('keeps a prefixed locale from the URL on document paths', () => {
+    expect(resolveLocaleRoute('/de/docs/guide', 'pt-BR')).toEqual({ code: 'de', path: '/docs/guide' });
+    expect(resolveLocaleRoute('/docs/guide', 'de')).toEqual({ code: 'en', path: '/docs/guide' });
+  });
+
+  it('uses a prefixed landing segment before the cookie', () => {
+    expect(resolveLocaleRoute('/de', 'pt-BR')).toEqual({ code: 'de', path: '/' });
+  });
+});
+
 describe('buildLocalePath', () => {
   it('prefixes allowlisted locales and leaves the default unprefixed', () => {
     expect(buildLocalePath('/docs/guide', 'de')).toBe('/de/docs/guide');
     expect(buildLocalePath('/docs/guide', 'pt-BR')).toBe('/pt-BR/docs/guide');
     expect(buildLocalePath('/docs/guide', 'en')).toBe('/docs/guide');
     expect(buildLocalePath('/', 'de')).toBe('/');
+    expect(buildLocalePath('tutorials/my-page', 'de')).toBe('/de/tutorials/my-page');
     expect(resolveLocalePath('/')).toEqual({ code: 'en', path: '/' });
   });
 
@@ -82,6 +103,23 @@ describe('resolveLocaleRedirect', () => {
     expect(resolveLocaleRedirect({ path: '/api/adapter/resend', search: '?q=1' })).toBeUndefined();
     expect(resolveLocaleRedirect({ path: '//evil.example', search: '?q=1' })).toBeUndefined();
     expect(resolveLocaleRedirect({ path: '/docs/../secret', search: '?q=1' })).toBeUndefined();
+  });
+});
+
+describe('resolveLocaleCookie', () => {
+  it('stores a prefixed locale so the next unprefixed link does not fall back to the default', () => {
+    expect(resolveLocaleCookie('/de/docs/guide')).toBe('de');
+    expect(resolveLocaleCookie('/de/docs/guide', 'en')).toBe('de');
+    expect(resolveLocaleCookie('/de/docs/guide', null)).toBe('de');
+    expect(resolveLocaleCookie('/pt-BR/docs/guide', 'de')).toBe('pt-BR');
+    expect(resolveLocaleCookie('/de', 'en')).toBe('de');
+  });
+
+  it('leaves the cookie when it already matches, or the url has no locale prefix', () => {
+    expect(resolveLocaleCookie('/de/docs/guide', 'de')).toBeUndefined();
+    expect(resolveLocaleCookie('/docs/guide')).toBeUndefined();
+    expect(resolveLocaleCookie('/docs/guide', 'en')).toBeUndefined();
+    expect(resolveLocaleCookie('/', 'de')).toBeUndefined();
   });
 });
 

@@ -38,7 +38,7 @@ Fallback when the app has not been dev-built: read `.nuxt/doclayer/locale.json` 
 - `locale` is missing or `locales` has only one code (no second language to translate into).
 - The user asked for a language that is **not** in `locales`.
 
-**Slot codes:** use the exact `code` strings from config (e.g. `de`, `pt-BR`). Do not invent codes. `pt` and `pt-BR` can match the same slot when only one of them is configured (see DL003 allowlist rules in `packages/mdl-rules/src/rules/DL003.ts`).
+**Slot codes:** use the exact `code` strings from config (e.g. `de`, `pt-BR`). Do not invent codes.
 
 ## 3. Decide wrap vs extend
 

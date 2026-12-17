@@ -6,12 +6,16 @@
  */
 export function isDocumentPath(path: string): boolean {
   if (!isAppPath(path)) return false;
+
   const segments = path.split('/');
-  const head = segments.at(1) ?? '';
-  if (path !== '/' && (!head || head.startsWith('_') || head.startsWith('.'))) return false;
-  if (head === 'api') return false;
-  const leaf = segments.at(-1) ?? '';
-  return !leaf.includes('.');
+  const leadingSegment = segments.at(1) ?? '';
+  if (path !== '/' && (!leadingSegment || leadingSegment.startsWith('_') || leadingSegment.startsWith('.'))) {
+    return false;
+  }
+  if (leadingSegment === 'api') return false;
+
+  const trailingSegment = segments.at(-1) ?? '';
+  return !trailingSegment.includes('.');
 }
 /**
  * Detects a same-origin path that can be prefixed without becoming a URL.
@@ -22,5 +26,6 @@ export function isDocumentPath(path: string): boolean {
 export function isAppPath(path: string): boolean {
   if (!path.startsWith('/') || path.startsWith('//')) return false;
   if (path.includes('\\') || path.includes('\0') || path.includes('://')) return false;
+
   return !path.split('/').includes('..');
 }

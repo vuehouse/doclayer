@@ -15,7 +15,7 @@ import type { Rule } from 'markdownlint';
  */
 export default {
   names: ['DL002', 'dl-renderer-check'],
-  description: 'Ensure :dl-renderer component is properly defined',
+  description: 'Ensure ":dl-renderer" component is properly defined',
   tags: ['doclayer', 'custom', 'content', 'component', 'dl-renderer', 'rule'],
   parser: 'micromark',
   function: (params, onError) => {

@@ -64,6 +64,29 @@ export function resolveLocalePath(path: string): LocaleRoute {
   return { code: routePrefix, path: routePath.slice(routePrefix.length + 1) || '/' };
 }
 /**
+ * Resolves the active locale for rendering and content transforms.
+ *
+ * Prefixed document paths use the URL. The landing path `/` keeps that URL and reads an allowlisted
+ * non-default code from the locale cookie when the path has no prefix.
+ *
+ * @param path - Route path, without a query or hash.
+ * @param cookie - Locale cookie value.
+ * @returns Active code and the content path with any URL prefix removed.
+ * @example
+ * ```ts
+ * resolveLocaleRoute('/', 'de');
+ * ```
+ */
+export function resolveLocaleRoute(path: string, cookie?: string | null): LocaleRoute {
+  const resolvedLocalePath = resolveLocalePath(path);
+  if (resolvedLocalePath.path !== '/') return resolvedLocalePath;
+  if (resolvedLocalePath.code !== localeRegistry.config.default) return resolvedLocalePath;
+
+  const code = cookie;
+  if (!code || code === localeRegistry.config.default || !checkLocaleCode(code)) return resolvedLocalePath;
+  return { code, path: '/' };
+}
+/**
  * Builds a switcher or redirect target from a content path and an allowlisted code.
  *
  * @param contentPath - Content path with any locale prefix already removed.
@@ -77,7 +100,7 @@ export function resolveLocalePath(path: string): LocaleRoute {
 export function buildLocalePath(contentPath: string, code: string): string | undefined {
   if (!checkLocaleCode(code)) return undefined;
 
-  const path = resolveLocalePath(contentPath).path;
+  const path = contentPath.startsWith('/') ? contentPath : `/${contentPath}`;
   if (!isAppPath(path)) return undefined;
 
   if (code === localeRegistry.config.default || path === '/') return path;
@@ -116,6 +139,26 @@ export function resolveLocaleRedirect(input: LocaleRedirectInput): string | unde
   const target = buildLocalePath(resolvedLocalPath.path, code);
   if (!target || target === routePath || !isAppPath(target)) return undefined;
   return `${target}${normalizeSearchQuery(input.search)}${normalizeHash(input.hash)}`;
+}
+/**
+ * Locale code a prefixed URL should store, when the cookie does not already match it.
+ *
+ * Opening `/de/docs/guide` does not redirect, but the next unprefixed sidebar or pager link
+ * reads the cookie. An absent cookie, or one that still says the default language, would send
+ * that click back to the default locale. The landing path `/` does not clear a cookie.
+ *
+ * @param path - Request path, without a query or hash.
+ * @param cookie - Current locale cookie.
+ * @returns Code to store, or nothing when the cookie should stay as it is.
+ * @example
+ * ```ts
+ * resolveLocaleCookie('/de/docs/guide', 'en');
+ * ```
+ */
+export function resolveLocaleCookie(path: string, cookie?: string | null): string | undefined {
+  const resolvedLocalePath = resolveLocalePath(path);
+  if (resolvedLocalePath.code === localeRegistry.config.default || cookie === resolvedLocalePath.code) return undefined;
+  return resolvedLocalePath.code;
 }
 /**
  * Lists the header switcher links.

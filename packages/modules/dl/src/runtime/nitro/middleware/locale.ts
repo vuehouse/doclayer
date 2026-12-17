@@ -1,5 +1,3 @@
-// @ts-ignore :: Since this file is generated at runtime and may not be recognized by the TS compiler initially.
-import localeRegistry from '#build/doclayer/locale.json';
 import {
   appHelpers,
   defineNuxtRouteMiddleware,
@@ -15,6 +13,7 @@ import type { RuntimeConfig } from '@vuehouse/dl/types';
 
 /**
  * Redirects an unprefixed document request when the locale cookie names another allowlisted language.
+ * A prefixed URL stores that language first, so a later unprefixed link stays on it.
  */
 export default defineNuxtRouteMiddleware((to) => {
   if (isPrerenderRequest()) return;
@@ -22,6 +21,8 @@ export default defineNuxtRouteMiddleware((to) => {
   const locale = utilCastItem<RuntimeConfig['public']>(useRuntimeConfig().public).locale;
   const localeCookie = useCookie<string | null>(locale?.cookie ?? '', localeConfig.cookieOptions);
   const search = to.fullPath.slice(to.path.length).split('#').at(0) ?? '';
+  const nextCookie = appHelpers.resolveLocaleCookie(to.path, localeCookie.value);
+  if (nextCookie) localeCookie.value = nextCookie;
   const target = appHelpers.resolveLocaleRedirect({
     search,
     path: to.path,
@@ -30,8 +31,6 @@ export default defineNuxtRouteMiddleware((to) => {
   });
   if (!target || target === to.path || target === `${to.path}${search}`) return;
 
-  const resolved = appHelpers.resolveLocalePath(to.path);
-  if (resolved.path === '/' && resolved.code !== localeRegistry.config.default) localeCookie.value = resolved.code;
   return navigateTo(target, { redirectCode: 302 });
 });
 /**

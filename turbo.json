@@ -73,7 +73,8 @@
       "cache": false
     },
     "test": {
-      "cache": false
+      "cache": false,
+      "dependsOn": ["module:stub"]
     },
     "test:watch": {
       "cache": false
